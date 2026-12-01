@@ -1,7 +1,5 @@
 /* ============================================================
    CPB ADVENT CALENDAR 2026 — 14-Day Config (weekdays only)
-   Edit this file to update spotlights, trivia, and words.
-   Each entry's `day` is the actual December calendar date.
    Weekday dates: Dec 1–5, 8–12, 15–18 (skips Dec 6,7,13,14)
    14-word thank-you:
    "Thank you to every brilliant person on this CPB team
@@ -12,221 +10,221 @@ const ADVENT_DATA = [
   {
     day: 1,
     emoji: '📈',
-    teaser: 'Behind this door: a Sr. Strategy Manager who made dashboards look like art at the July AMA.',
+    teaser: 'Behind this door: a WLS strategist who makes data visualization look like an art form.',
     spotlight: {
-      title: 'Spotlight: Jonathan Hu',
+      title: 'Jonathan Hu',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: '<strong>Jonathan Hu</strong> is a Sr. Strategy Manager on Malcolm Pilgrim\'s WLS Planning team. Jonathan presented dashboard work at the July 2026 AMA meeting, showcasing how data visualization can tell a story as clearly as any slide deck. He\'s been a steady analytical force throughout a year full of pivotal decisions. 🧠'
+      body: 'Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to look at. At the July 2026 AMA he presented his dashboard work and genuinely got the room leaning forward — which is not a small feat for a planning meeting. Part of Malcolm\'s WLS team. Consistently solid, quietly impressive. 🧠'
     },
     trivia: {
       question: 'At which 2026 CPB meeting did Jonathan Hu present his dashboard work?',
       options: ['April Innovation Meeting', 'June Growth Meeting', 'July AMA Meeting', 'November Toronto Meeting'],
       answer: 2,
-      explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong>, where he showcased his dashboard work alongside fellow presenter Jonathan Lum.'
+      explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong> — and by all accounts, the dashboards were excellent.'
     },
     word: 'Thank'
   },
   {
     day: 2,
-    emoji: '🐾',
-    teaser: 'Behind this door: the CPB team\'s most beloved member. Hint — four paws, zero spreadsheets.',
+    emoji: '🎰',
+    teaser: 'Behind this door: a Price is Right winner, Jungle walk-up music, and genuinely good vibes.',
     spotlight: {
-      title: 'Spotlight: Ruff',
-      subtitle: 'Chief Barketing Officer, CPB S&P',
-      body: 'Ruff joined the CPB S&P team on September 8, 2025 and hasn\'t left Derek\'s side since. He specialises in <strong>morale-boosting zoomies</strong>, strategic napping, and unconditional positive regard. Currently negotiating for a treat allowance in the next budget cycle. His calendar is surprisingly full. 🐕'
+      title: 'Jonathan Lum',
+      subtitle: 'Sr. Strategy Manager, IoT Planning',
+      body: 'Yes, Jonathan actually won the Showcase Showdown on The Price is Right. No, we will never stop bringing it up. His walk-up song is "Back on 74" by Jungle, he\'s a Montreal local, he loves Korean short ribs, and he joined the IoT team in 2024. The energy he brings to that team is real and it shows. 🎙️'
     },
     trivia: {
-      question: 'What is Ruff\'s official job title on the CPB team?',
-      options: ['Chief Paw Officer', 'VP of Strategic Napping', 'Chief Barketing Officer', 'Director of Tail Operations'],
+      question: 'What did Jonathan Lum win on The Price is Right?',
+      options: ['Plinko jackpot', 'A new car', 'The Showcase Showdown', 'The Big Wheel spin'],
       answer: 2,
-      explanation: 'Ruff holds the distinguished title of <strong>Chief Barketing Officer</strong> — a role he takes very seriously.'
+      explanation: 'Jonathan won the <strong>Showcase Showdown</strong> — the actual TV show, not a simulation. Lifetime bragging rights, fully earned.'
     },
     word: 'you'
   },
   {
     day: 3,
-    emoji: '🎰',
-    teaser: 'Behind this door: a true TV game show legend on the IoT team. His walk-up song? Jungle. His win? Legendary.',
+    emoji: '⭐',
+    teaser: 'Behind this door: a cross-functional strategist and the proud owner of one very good dog.',
     spotlight: {
-      title: 'Spotlight: Jonathan Lum',
-      subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Jonathan Lum is a man of many talents: sharp strategist, Montreal local, devoted fan of Korean short ribs, and — most impressively — a <strong>winner of the Showcase Showdown on The Price is Right</strong>. His walk-up song is "Back on 74" by Jungle, which is exactly the energy the IoT team needs. Rookie year: 2024. 🎙️'
+      title: 'Kyle Sakaguchi',
+      subtitle: 'Sr. Strategy Manager, CPB S&P',
+      body: 'Kyle does a lot of the work that doesn\'t fit cleanly into any one team\'s lane — complex, cross-functional stuff that requires knowing how the whole machine works. If a tricky initiative got done this year, Kyle was probably involved somewhere. Also: his dog is named Karl. Karl is excellent. Karl would like you to know this. 🐾'
     },
     trivia: {
-      question: 'What did Jonathan Lum famously win on The Price is Right?',
-      options: ['The Big Wheel spin', 'A new car', 'The Showcase Showdown', 'Plinko jackpot'],
+      question: 'What is the name of Kyle Sakaguchi\'s dog?',
+      options: ['Remy', 'Coco', 'Karl', 'Ruff'],
       answer: 2,
-      explanation: 'Jonathan won the <strong>Showcase Showdown</strong> — an achievement that immediately earns him lifetime MVP status at any team event.'
+      explanation: '<strong>Karl</strong> is Kyle\'s dog — and an honorary member of the CPB pet roster.'
     },
     word: 'to'
   },
   {
     day: 4,
-    emoji: '🚀',
-    teaser: 'Behind this door: the starting gun moment — a number that launched a two-year growth story.',
+    emoji: '🌟',
+    teaser: 'Behind this door: a WLN standout — and the owner of two of the team\'s most beloved pets.',
     spotlight: {
-      title: 'Milestone: GM Launch',
-      subtitle: 'January 2024',
-      body: 'January 2024 marked the official start of the GM IoT program — the CPB team celebrated <strong>25,000 connections</strong>. It felt big at the time. It was only the beginning. What followed was two years of relentless growth, smart strategy, and a team that refused to settle. 📈'
+      title: 'Kaitlyne MacPherson',
+      subtitle: 'Sr. Strategy Manager, WLN Planning',
+      body: 'Kaitlyne is on Tyler\'s WLN Planning team and had a genuinely standout year in 2026 — the kind of year where her work quietly showed up in some of the team\'s strongest outputs. She\'s also the proud owner of <strong>Adora &amp; Vida</strong>. If you haven\'t seen their photos, that is a gap worth fixing immediately. 🐾'
     },
     trivia: {
-      question: 'How many connections marked the GM launch milestone in January 2024?',
-      options: ['10,000', '25,000', '50,000', '100,000'],
+      question: 'What are the names of Kaitlyne MacPherson\'s two pets?',
+      options: ['Remy & Karl', 'Adora & Vida', 'Coco & Ruff', 'Vida & Coco'],
       answer: 1,
-      explanation: 'The GM program launched with <strong>25,000 connections</strong> in January 2024 — a number that would grow more than 26× over the next two years.'
+      explanation: '<strong>Adora &amp; Vida</strong> — two beloved members of the extended CPB family.'
     },
     word: 'every'
   },
   {
     day: 5,
-    emoji: '⭐',
-    teaser: 'Behind this door: a Sr. Strategy Manager known for bridging strategy and delivery — and a famous CPB pet.',
+    emoji: '💫',
+    teaser: 'Behind this door: an IoT strategist at the heart of the connection growth story — and owner of Coco.',
     spotlight: {
-      title: 'Spotlight: Kyle Sakaguchi',
-      subtitle: 'Sr. Strategy Manager, CPB S&P',
-      body: '<strong>Kyle Sakaguchi</strong> is a Sr. Strategy Manager on the CPB S&P leadership team. Kyle\'s work spans the team\'s most complex cross-functional initiatives, bridging strategy and delivery in ways that make everything else possible. He\'s also the proud owner of <strong>Karl</strong> — a beloved member of the CPB pet family. 🐾'
+      title: 'Arleen Kyle Fernandez',
+      subtitle: 'Sr. Strategy Manager, IoT Planning',
+      body: 'Arleen has been right in the middle of the GM &amp; KDDI connection growth story — the program that defined what this team could actually do. As part of Windy\'s IoT team, she\'s helped push numbers that would have seemed wild just two years ago. Also: her dog Coco is the second most famous CPB pet. Ruff remains #1. 🐾'
     },
     trivia: {
-      question: 'Which CPB team member is the proud owner of Karl?',
-      options: ['Jonathan Lum', 'Kyle Sakaguchi', 'Malcolm Pilgrim', 'Arleen Kyle Fernandez'],
-      answer: 1,
-      explanation: '<strong>Kyle Sakaguchi</strong> is Karl\'s proud owner — making Karl an official (if unofficial) member of the CPB S&P team.'
+      question: 'What is the name of Arleen Kyle Fernandez\'s pet?',
+      options: ['Ruff', 'Karl', 'Remy', 'Coco'],
+      answer: 3,
+      explanation: '<strong>Coco</strong> is Arleen\'s dog — and firmly in the CPB pet Hall of Fame.'
     },
     word: 'brilliant'
   },
   {
     day: 8,
     emoji: '📡',
-    teaser: 'Behind this door: the leader of WLS Planning — and a proud pet owner you\'ll want to meet.',
+    teaser: 'Behind this door: the WLS Planning manager — steady, reliable, and accompanied by Remy.',
     spotlight: {
-      title: 'Spotlight: Malcolm Pilgrim',
+      title: 'Malcolm Pilgrim',
       subtitle: 'Manager, WLS Planning',
-      body: 'Malcolm Pilgrim leads the <strong>WLS Planning</strong> team, with Jonathan Hu, Kevin Mao, and Simrit Singh reporting to him. His portfolio covers Wireless planning — one of the most dynamic and high-stakes areas of the business. Malcolm is also a proud pet parent (Remy says hello 🐾).'
+      body: 'Malcolm leads the WLS Planning team — Jonathan Hu, Kevin Mao, and Simrit Singh all report to him, and that is genuinely a strong unit. Wireless planning is one of the more demanding areas of the business, and Malcolm keeps it running with the kind of calm competence that only looks easy from the outside. Also, his dog Remy is a very good boy. 🐾'
     },
     trivia: {
-      question: 'Which portfolio does Malcolm Pilgrim manage?',
-      options: ['IoT Planning', 'WLN Planning', 'WLS Planning', 'Strategy & Planning'],
+      question: 'Which of the following team members reports to Malcolm Pilgrim?',
+      options: ['Angie Panah', 'Sapna Datta', 'Kevin Mao', 'Cindy Ma'],
       answer: 2,
-      explanation: '<strong>WLS Planning</strong> (Wireless) is Malcolm\'s domain — a team known for rigorous analysis and consistent delivery.'
+      explanation: '<strong>Kevin Mao</strong> (along with Jonathan Hu and Simrit Singh) reports to Malcolm on the WLS Planning team.'
     },
     word: 'person'
   },
   {
     day: 9,
-    emoji: '🌐',
-    teaser: 'Behind this door: the leader of WLN Planning — whose team had one of the strongest years in 2026.',
+    emoji: '🧠',
+    teaser: 'Behind this door: a WLS Planning strategist who makes complex wireless work look manageable.',
     spotlight: {
-      title: 'Spotlight: Tyler Makhuza',
-      subtitle: 'Manager, WLN Planning',
-      body: 'Tyler Makhuza leads the <strong>WLN Planning</strong> team with Cindy Ma, Angie Panah, and Kaitlyne MacPherson. His team handles Wireline planning and has delivered some of the most impactful strategic insights of 2026 — including insights that changed how leadership views the business. 💡'
+      title: 'Kevin Mao',
+      subtitle: 'Sr. Strategy Manager, WLS Planning',
+      body: 'Kevin is a Sr. Strategy Manager on Malcolm\'s WLS Planning team and one of the people who actually keeps the wireless strategy work grounded in something rigorous. The best planning is often the kind that prevents problems before they happen — and Kevin is good at that. Data in, clarity out. 📊'
     },
     trivia: {
-      question: 'Which portfolio does Tyler Makhuza manage?',
-      options: ['WLS Planning', 'IoT Planning', 'WLN Planning', 'Market Intelligence'],
+      question: 'Kevin Mao is a Sr. Strategy Manager on which planning team?',
+      options: ['IoT Planning', 'WLN Planning', 'WLS Planning', 'Strategy & Planning'],
       answer: 2,
-      explanation: '<strong>WLN Planning</strong> (Wireline) is Tyler\'s team — producing insights that have been central to CPB\'s 2026 strategic story.'
+      explanation: 'Kevin is on <strong>WLS Planning</strong> — Malcolm Pilgrim\'s team, handling wireless strategy.'
     },
     word: 'on'
   },
   {
     day: 10,
-    emoji: '🌐',
-    teaser: 'Behind this door: the IoT team leader whose portfolio drove the connection growth story of the decade.',
+    emoji: '📊',
+    teaser: 'Behind this door: a WLS Planning strategist keeping the wireless machine running smoothly.',
     spotlight: {
-      title: 'Spotlight: Windy Wijaya',
-      subtitle: 'Manager, IoT Planning',
-      body: 'Windy Wijaya leads the <strong>IoT Planning</strong> team with Arleen Kyle Fernandez, Jonathan Lum, and Sapna Datta. Under Windy\'s leadership, the IoT team has been at the front lines of the GM and KDDI connection growth story — the program that redefined what CPB S&P is capable of. 🚀'
+      title: 'Simrit Singh',
+      subtitle: 'Sr. Strategy Manager, WLS Planning',
+      body: 'Simrit is a Sr. Strategy Manager on Malcolm\'s WLS Planning team, and part of the trio that makes that team work. Good wireless planning requires a lot of moving parts to line up — market data, timing, strategic context — and Simrit is one of the people making sure they do. Dependable work, consistently delivered. 📡'
     },
     trivia: {
-      question: 'Which portfolio does Windy Wijaya manage?',
-      options: ['WLS Planning', 'WLN Planning', 'IoT Planning', 'Customer Planning'],
-      answer: 2,
-      explanation: '<strong>IoT Planning</strong> is Windy\'s domain — ground zero for the connection growth story that defined 2026.'
+      question: 'Simrit Singh is a Sr. Strategy Manager on which planning team?',
+      options: ['WLN Planning', 'IoT Planning', 'Strategy & Planning', 'WLS Planning'],
+      answer: 3,
+      explanation: 'Simrit is on <strong>WLS Planning</strong> — one of three Sr. Strategy Managers on Malcolm Pilgrim\'s team.'
     },
     word: 'this'
   },
   {
     day: 11,
-    emoji: '💡',
-    teaser: 'Behind this door: the November 26 presenter who made us ask "what if planning planned itself?"',
+    emoji: '🌐',
+    teaser: 'Behind this door: the WLN Planning manager whose team had one of the strongest years on record.',
     spotlight: {
-      title: 'Spotlight: Angie Panah',
-      subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: 'At the November 26, 2026 Toronto team meeting, <strong>Angie Panah</strong> brought the house down with her presentation. She showed us what the future of planning could look like if automation does the heavy lifting — a genuinely thought-provoking vision for the team\'s next chapter. 🤖✨'
+      title: 'Tyler Makhuza',
+      subtitle: 'Manager, WLN Planning',
+      body: 'Tyler leads the WLN Planning team — Cindy Ma, Angie Panah, and Kaitlyne MacPherson all report to him. The WLN team had a phenomenal 2026: the kind of year where their insights actually shifted how leadership thinks about the wireline business. Tyler\'s not the loudest person in the room, but that team\'s output speaks for itself. 💡'
     },
     trivia: {
-      question: 'What was the title of Angie Panah\'s November 26, 2026 presentation?',
-      options: ['"What if the Data Cleaned Itself"', '"What if Month-End Checked Itself"', '"What if Planning Planned Itself"', '"What if Reports Wrote Themselves"'],
-      answer: 1,
-      explanation: 'Angie\'s presentation was titled <strong>"What if Month-End Checked Itself"</strong> — a question that got everyone thinking differently about automation in planning.'
+      question: 'Which of these team members is NOT part of Tyler Makhuza\'s WLN Planning team?',
+      options: ['Cindy Ma', 'Angie Panah', 'Kaitlyne MacPherson', 'Arleen Kyle Fernandez'],
+      answer: 3,
+      explanation: '<strong>Arleen Kyle Fernandez</strong> is on IoT Planning (Windy\'s team), not WLN. Cindy, Angie, and Kaitlyne are Tyler\'s crew.'
     },
     word: 'CPB'
   },
   {
     day: 12,
-    emoji: '📊',
-    teaser: 'Behind this door: the connection count that showed KDDI joining the party was a game-changer.',
+    emoji: '🔍',
+    teaser: 'Behind this door: the team\'s market intelligence expert — a title that sets her apart.',
     spotlight: {
-      title: 'Milestone: 212,843 Connections',
-      subtitle: 'December 2024',
-      body: 'By December 2024, the CPB team had reached <strong>212,843 connections</strong> — a massive leap from the 25,000 at launch. The addition of KDDI mid-year changed the trajectory of the entire program. What started as a GM story was now becoming something much bigger. The rocket ship had found its boosters. 🛸'
+      title: 'Cindy Ma',
+      subtitle: 'Sr. Market Intelligence Manager, WLN Planning',
+      body: 'Everyone else is a Sr. Strategy Manager. Cindy is a Sr. <strong>Market Intelligence</strong> Manager — and that distinction actually means something. She brings the external view: what competitors are doing, what the market is signalling, what the data says about where things are heading. That perspective is genuinely rare, and Tyler\'s team is better for having it. 🌟'
     },
     trivia: {
-      question: 'How many total connections had been reached by December 2024?',
-      options: ['100,000', '150,000', '212,843', '300,000'],
+      question: 'What is Cindy Ma\'s specific job title?',
+      options: ['Sr. Strategy Manager', 'Sr. Market Research Manager', 'Sr. Market Intelligence Manager', 'Sr. Business Intelligence Manager'],
       answer: 2,
-      explanation: '<strong>212,843 connections</strong> by December 2024 — nearly 9× the launch number in under a year, thanks in large part to KDDI joining mid-year.'
+      explanation: 'Cindy\'s title is <strong>Sr. Market Intelligence Manager</strong> — the only one on the team, and a distinction she\'s earned.'
     },
     word: 'team'
   },
   {
     day: 15,
-    emoji: '🐾',
-    teaser: 'Behind this door: the extended CPB family — four-legged edition. Prepare for peak cuteness.',
+    emoji: '🚀',
+    teaser: 'Behind this door: the leader of the IoT team that drove the connection growth story of the decade.',
     spotlight: {
-      title: 'Furry Friends Friday 🐾',
-      subtitle: 'The Real MVPs',
-      body: 'The CPB team is home to some truly legendary pets: <strong>Ruff</strong> (Chief Barketing Officer), <strong>Coco</strong> (Arleen\'s), <strong>Remy</strong> (Malcolm\'s), <strong>Adora & Vida</strong> (Kaitlyne\'s), and <strong>Karl</strong> (Kyle\'s). They\'ve provided emotional support through every tight deadline and budget cycle. Here\'s to the real MVPs. 🏆'
+      title: 'Windy Wijaya',
+      subtitle: 'Manager, IoT Planning',
+      body: 'Windy leads IoT Planning — the team that took a 25,000-connection GM program and turned it into a 667,000+ connection story over two years. That doesn\'t happen without serious leadership and a team that trusts each other. She created the conditions for Arleen, Jonathan Lum, and Sapna to do their best work. That\'s what good management looks like. 🌟'
     },
     trivia: {
-      question: 'How many team pets are featured in the EPB Team Site\'s Furry Friends section?',
-      options: ['3', '4', '5 or more', '2'],
-      answer: 2,
-      explanation: 'The site features <strong>5+ team pets</strong>: Ruff, Coco, Remy, Adora & Vida, and Karl — a full starting lineup of furry CPB talent.'
+      question: 'Under Windy\'s leadership, approximately how many connections did the IoT team reach?',
+      options: ['100,000', '350,000', '500,000', '667,000+'],
+      answer: 3,
+      explanation: 'The IoT team reached <strong>667,000+ connections</strong> — growing from 25,000 at launch in just over two years. Remarkable.'
     },
     word: 'for'
   },
   {
     day: 16,
-    emoji: '🗺️',
-    teaser: 'Behind this door: a city, a gathering, a land acknowledgement, and a legendary scavenger hunt.',
+    emoji: '💡',
+    teaser: 'Behind this door: the presenter who asked a question the team is still thinking about.',
     spotlight: {
-      title: 'Toronto All-Hands: Nov 26, 2026',
-      subtitle: 'Toronto, Ontario',
-      body: 'The November 26, 2026 team meeting brought CPB S&P together <strong>in-person in Toronto</strong>. The day included a land acknowledgement, Angie\'s standout presentation, key planning dates, budget highlights, and of course — a team scavenger hunt hosted by Derek. One of the best days of the year. 🏆'
+      title: 'Angie Panah',
+      subtitle: 'Sr. Strategy Manager, WLN Planning',
+      body: 'At the November 26 Toronto meeting, Angie stood up and asked: <em>what if month-end checked itself?</em> Not hypothetically — she had actually thought it through. The room got quiet in the good way. That\'s the kind of presentation that changes how people think about what\'s possible. She\'s part of Tyler\'s WLN team and genuinely one of the team\'s most original thinkers. 🤖'
     },
     trivia: {
-      question: 'Where was the November 2026 CPB team all-hands meeting held?',
-      options: ['Vancouver, BC', 'Calgary, AB', 'Toronto, ON', 'Montréal, QC'],
+      question: 'What was the title of Angie Panah\'s November 26, 2026 presentation?',
+      options: ['"What if the Data Cleaned Itself"', '"What if Planning Planned Itself"', '"What if Month-End Checked Itself"', '"What if Reports Wrote Themselves"'],
       answer: 2,
-      explanation: 'The November 2026 all-hands was held in <strong>Toronto, Ontario</strong> — bringing the full team together in person for a memorable day.'
+      explanation: '<strong>"What if Month-End Checked Itself"</strong> — a question that reframed what automation in planning could look like.'
     },
     word: 'an'
   },
   {
     day: 17,
-    emoji: '💫',
-    teaser: 'Behind this door: a frontline IoT strategist and proud owner of team pet Coco.',
+    emoji: '🌺',
+    teaser: 'Behind this door: an IoT strategist who helped drive one of the most ambitious programs in CPB history.',
     spotlight: {
-      title: 'Spotlight: Arleen Kyle Fernandez',
+      title: 'Sapna Datta',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: '<strong>Arleen Kyle Fernandez</strong> is a Sr. Strategy Manager on Windy Wijaya\'s IoT Planning team. Arleen has been at the front lines of the GM and KDDI connection growth story — the program that defined what CPB S&P could achieve. She\'s also the proud owner of Coco, the second most famous CPB pet. 🐾'
+      body: 'Sapna is a Sr. Strategy Manager on Windy\'s IoT Planning team — which means she\'s been part of the GM &amp; KDDI connection story from the inside. When people talk about how the team got from 25,000 to 667,000+ connections, that work didn\'t happen in a vacuum. Sapna\'s been in that room, contributing to the strategy that made it happen. 📊'
     },
     trivia: {
-      question: 'Arleen Kyle Fernandez is part of which CPB planning team?',
-      options: ['WLS Planning', 'WLN Planning', 'IoT Planning', 'Digital Planning'],
-      answer: 2,
-      explanation: 'Arleen is on <strong>IoT Planning</strong> under Windy Wijaya — the team at the core of the GM & KDDI connection growth story.'
+      question: 'Sapna Datta is a Sr. Strategy Manager on which planning team?',
+      options: ['WLS Planning', 'WLN Planning', 'Strategy & Planning', 'IoT Planning'],
+      answer: 3,
+      explanation: 'Sapna is on <strong>IoT Planning</strong> — Windy Wijaya\'s team, right at the centre of the connection growth story.'
     },
     word: 'unforgettable'
   },
@@ -235,15 +233,15 @@ const ADVENT_DATA = [
     emoji: '🎄',
     teaser: 'The final door. The last word. The complete 14-word thank-you message. Open it.',
     spotlight: {
-      title: '🎄 The Message Is Complete',
-      subtitle: 'From Derek & the CPB S&P Leadership Team',
-      body: 'You\'ve opened all 14 doors and collected every word. And now the message is whole. <br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You built four arcade games, delivered three major team meetings, presented to leadership, automated month-end, and kept finding humour in the chaos. <br><br>Thank you. Genuinely. Have a wonderful holiday season. ❤️'
+      title: '🎄 That\'s the whole message.',
+      subtitle: 'From the CPB S&P leadership team',
+      body: 'That\'s the message. All 14 words, all 14 doors, all 14 people on this team.<br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You delivered three major team meetings, presented to leadership, automated month-end, did a scavenger hunt in Toronto, and still had time to introduce your pets to the whole group.<br><br>It\'s been a genuinely unforgettable year. ❤️'
     },
     trivia: {
-      question: 'Over approximately how many years did the CPB team grow from 25,000 to 667,000+ connections?',
-      options: ['1 year', '2 years', '3 years', '4 years'],
-      answer: 1,
-      explanation: 'The CPB team achieved this growth over <strong>approximately 2 years</strong> — from January 2024 to October 2026. An incredible feat by an incredible team. 🏆'
+      question: 'How many connections did the CPB team reach by the end of 2026?',
+      options: ['212,843', '450,000', '667,197', '750,000'],
+      answer: 2,
+      explanation: '<strong>667,197 connections</strong> — the number that capped off two extraordinary years of work by an extraordinary team.'
     },
     word: 'year!'
   }

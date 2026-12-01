@@ -695,7 +695,7 @@
     </nav>
     <div class="eyebrow">CPB S&amp;P &middot; December 2026</div>
     <h1 class="header-title">🎄 Advent Calendar</h1>
-    <p class="header-sub">14 doors. 14 team spotlights, fun facts, and trivia questions. Collect all 14 words to reveal a secret thank-you message — one weekday door per day, Dec 1–18.</p>
+    <p class="header-sub">14 doors. 14 team spotlights, fun facts, and trivia questions. Collect all 14 mystery words to complete the hidden message — one door per weekday, Dec 1–18.</p>
   </header>
 
   <!-- Name bar -->
@@ -710,7 +710,7 @@
 
   <!-- Thank-you banner -->
   <div class="message-banner">
-    <div class="banner-label">🎁 Assemble the thank-you message — one word per door</div>
+    <div class="banner-label">🧩 One mystery word per door — what does the message say?</div>
     <div class="banner-words" id="banner-words"></div>
   </div>
 
@@ -856,8 +856,8 @@ function renderNameBar() {
 function renderBanner() {
   const container = document.getElementById('banner-words');
   container.innerHTML = '';
-  ADVENT_DATA.forEach(entry => {
-    const revealed = !!state.words[entry.day];
+  ADVENT_DATA.forEach((entry, idx) => {
+    const revealed = idx === 0 || !!state.words[entry.day]; // Word 1 always shown as starting hint
     const span = document.createElement('span');
     span.className = `word-slot ${revealed ? 'filled' : 'empty'}`;
     span.textContent = revealed ? entry.word : entry.word.replace(/\S/g, '·');
