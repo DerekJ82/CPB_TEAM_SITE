@@ -1,0 +1,159 @@
+name: Advent Calendar — Daily Google Chat Notification
+
+# Fires daily at 9:00 AM ET (14:00 UTC) throughout December.
+# Manual trigger supports dry-run preview of any day's payload.
+on:
+  schedule:
+    - cron: '0 14 1-24 12 *'   # 9 AM ET, Dec 1–24 only
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run — print payload but do NOT post to Google Chat'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      override_day:
+        description: 'Override day (1–24). Leave blank to use today.'
+        required: false
+        default: ''
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Determine door number
+        id: date
+        run: |
+          if [ -n "${{ github.event.inputs.override_day }}" ]; then
+            DAY="${{ github.event.inputs.override_day }}"
+          else
+            DAY=$(date -u +%-d)
+          fi
+
+          MONTH=$(date -u +%-m)
+
+          if [ "$MONTH" != "12" ] || [ "$DAY" -lt 1 ] || [ "$DAY" -gt 24 ]; then
+            echo "Not a December advent day — skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "day=$DAY"    >> "$GITHUB_OUTPUT"
+          echo "skip=false"  >> "$GITHUB_OUTPUT"
+
+      - name: Build and send Google Chat card
+        if: steps.date.outputs.skip != 'true'
+        env:
+          TEAM_WEBHOOK_URL: ${{ secrets.TEAM_WEBHOOK_URL }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          ADVENT_DAY: ${{ steps.date.outputs.day }}
+          SITE_URL: 'https://derekj82.github.io/CPB_TEAM_SITE/arcade/advent/'
+        run: |
+          DAY="$ADVENT_DAY"
+          DEEP_LINK="${SITE_URL}?day=${DAY}"
+
+          # ── Teaser copy for each door (without spoiling trivia answer or word) ──
+          case "$DAY" in
+            1)  EMOJI="🏒";  TEASER="A spotlight on the person who started it all — and a hidden athletic secret from 1993." ;;
+            2)  EMOJI="🐾";  TEASER="The CPB team's most beloved member makes an appearance. Hint: four paws, zero spreadsheets." ;;
+            3)  EMOJI="🎰";  TEASER="A TV game show legend on the IoT team. His walk-up song is Jungle. His win is legendary." ;;
+            4)  EMOJI="🚀";  TEASER="The number that launched a two-year growth story — and started everything." ;;
+            5)  EMOJI="⭐";  TEASER="A Sr. Strategy Manager who reports directly to the top and keeps the whole machine running." ;;
+            6)  EMOJI="📡";  TEASER="The leader of WLS Planning opens his door today — and brings a furry friend." ;;
+            7)  EMOJI="🌐";  TEASER="The WLN Planning leader whose team had one of the strongest years in 2026." ;;
+            8)  EMOJI="🌐";  TEASER="The IoT team leader whose portfolio drove the connection growth story of the decade." ;;
+            9)  EMOJI="💡";  TEASER="The November 26 presenter who made us ask: what if month-end checked itself?" ;;
+            10) EMOJI="📊";  TEASER="A milestone that proved the KDDI addition was a genuine game-changer." ;;
+            11) EMOJI="🐾";  TEASER="Furry Friends Friday — the extended CPB family (four-legged edition)." ;;
+            12) EMOJI="🗺️";  TEASER="A city, a gathering, a land acknowledgement, and a legendary scavenger hunt." ;;
+            13) EMOJI="📈";  TEASER="A Sr. Strategy Manager who made dashboards look like art at the July AMA." ;;
+            14) EMOJI="🧠";  TEASER="A sharp mind on WLS who turns data complexity into actionable wireless strategy." ;;
+            15) EMOJI="🔍";  TEASER="The team's market intelligence expert — with a unique title to match." ;;
+            16) EMOJI="🌟";  TEASER="A Sr. Strategy Manager on Tyler's WLN team who had a standout 2026." ;;
+            17) EMOJI="💫";  TEASER="A frontline IoT strategist and proud owner of one of the team's famous pets." ;;
+            18) EMOJI="🌺";  TEASER="A sharp IoT analyst who helped the team navigate a rapidly scaling portfolio." ;;
+            19) EMOJI="🎯";  TEASER="The CPB team's product thinker — a rare role that blends planning and product strategy." ;;
+            20) EMOJI="🛸";  TEASER="The milestone that proved this wasn't a fluke — over half a million and still climbing." ;;
+            21) EMOJI="🕹️";  TEASER="A fun fact about this very site — did you know four full games are hidden inside?" ;;
+            22) EMOJI="🤖";  TEASER="The spring meeting that put AI on the agenda and challenged the team to think differently." ;;
+            23) EMOJI="🏁";  TEASER="The finish line — a connection count that capped off an extraordinary two-year run." ;;
+            24) EMOJI="🎄";  TEASER="The final door. The last word. The full 24-word message is now complete. Open it." ;;
+          esac
+
+          # Ordinal suffix
+          case "$DAY" in
+            1|21) SUFFIX="st" ;; 2|22) SUFFIX="nd" ;; 3|23) SUFFIX="rd" ;; *) SUFFIX="th" ;;
+          esac
+
+          PAYLOAD=$(cat <<EOF
+          {
+            "cardsV2": [{
+              "cardId": "advent-door-${DAY}",
+              "card": {
+                "header": {
+                  "title": "${EMOJI}  Door #${DAY} Is Open — Dec ${DAY}${SUFFIX}",
+                  "subtitle": "CPB Team Advent Calendar 2026"
+                },
+                "sections": [{
+                  "widgets": [
+                    {
+                      "textParagraph": {
+                        "text": "<b>${TEASER}</b>"
+                      }
+                    },
+                    {
+                      "textParagraph": {
+                        "text": "Open the door to find today's team spotlight, a quick trivia question (+10 pts!), and your mystery word — one of 24 that build a special thank-you message."
+                      }
+                    },
+                    {
+                      "buttonList": {
+                        "buttons": [{
+                          "text": "OPEN DOOR #${DAY} →",
+                          "onClick": {
+                            "openLink": {
+                              "url": "${DEEP_LINK}"
+                            }
+                          },
+                          "color": {
+                            "red": 1.0,
+                            "green": 0.843,
+                            "blue": 0.0,
+                            "alpha": 1.0
+                          }
+                        }]
+                      }
+                    }
+                  ]
+                }]
+              }
+            }]
+          }
+          EOF
+          )
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "=== DRY RUN — payload that would be sent ==="
+            echo "$PAYLOAD" | python3 -m json.tool
+            echo "=== Deep-link URL: ${DEEP_LINK} ==="
+          else
+            if [ -z "$TEAM_WEBHOOK_URL" ]; then
+              echo "ERROR: TEAM_WEBHOOK_URL secret is not set."
+              exit 1
+            fi
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              -X POST \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD" \
+              "$TEAM_WEBHOOK_URL")
+
+            if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+              echo "✓ Posted Door #${DAY} to Google Chat (HTTP ${HTTP_STATUS})"
+            else
+              echo "✗ Google Chat returned HTTP ${HTTP_STATUS}"
+              exit 1
+            fi
+          fi
