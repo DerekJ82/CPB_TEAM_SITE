@@ -50,7 +50,7 @@ jobs:
           TEAM_WEBHOOK_URL: ${{ secrets.TEAM_WEBHOOK_URL }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           ADVENT_DAY: ${{ steps.date.outputs.day }}
-          SITE_URL: 'https://derekj82.github.io/CPB_TEAM_SITE/arcade/advent/'
+          SITE_URL: 'https://derekj82.github.io/CPB_TEAM_SITE/advent/'
         run: |
           DAY="$ADVENT_DAY"
           DEEP_LINK="${SITE_URL}?day=${DAY}"

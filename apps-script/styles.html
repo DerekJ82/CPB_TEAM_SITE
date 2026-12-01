@@ -562,7 +562,6 @@ a{color:var(--purple)}
 .arcade-banner--runner{background:linear-gradient(135deg,#0a2410 0%,#1b6b3a 55%,#3aa063 100%)}
 .arcade-banner--frogger{background:linear-gradient(135deg,#0a1828 0%,#1a4a72 55%,#2e7ab0 100%)}
 .arcade-banner--trail{background:linear-gradient(135deg,#1a0a00 0%,#7a3800 55%,#c46000 100%)}
-.arcade-banner--advent{background:linear-gradient(135deg,#0a1a0a 0%,#8b1a1a 45%,#c8a000 100%)}
 .arcade-body{padding:18px 20px 20px}
 .arcade-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .arcade-name{font-family:var(--disp);font-weight:800;font-size:14px;
@@ -576,6 +575,39 @@ a{color:var(--purple)}
 .arcade-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .arcade-tag{font-family:var(--micro);font-size:10px;font-weight:600;
   background:var(--tint2);color:var(--grey-l);border-radius:100px;padding:3px 10px}
+
+/* --------------------------------------- ADVENT CALENDAR */
+.ws-card--advent{border-color:rgba(200,144,10,.35);background:linear-gradient(135deg,var(--tint) 0%,#FFF8E6 100%)}
+.ws-card--advent:hover{border-color:#C8900A;box-shadow:0 12px 32px rgba(200,144,10,.14)}
+.hero--advent{background:linear-gradient(135deg,var(--purple-d) 0%,var(--purple) 60%,#8b4a1a 100%)}
+.hero--advent .eyebrow{color:rgba(255,255,255,.65)}
+.hero--advent .hero-t,.hero--advent .hero-l{color:#fff}
+.advent-today{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;
+  border:1px solid var(--line);border-radius:14px;padding:28px 32px;background:#fff}
+.advent-today-left{}
+.advent-today-right{}
+.advent-cta{display:inline-block;font-family:var(--text);font-size:13px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#fff;
+  background:var(--purple);padding:11px 22px;border-radius:7px;
+  transition:background .15s}
+.advent-cta:hover{background:var(--purple-d)}
+.advent-cta--lg{font-size:14px;padding:13px 28px}
+.advent-how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;margin-bottom:40px}
+.advent-how-card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.advent-how-icon{font-size:28px;margin-bottom:10px}
+.advent-how-title{font-family:var(--disp);font-weight:800;font-size:14px;
+  color:var(--ink);margin-bottom:6px}
+.advent-how-desc{font-size:13px;color:var(--grey);line-height:1.55;margin:0}
+.advent-cta-block{text-align:center;padding:32px 0 8px}
+.advent-arcade-note{border:1px solid var(--line);border-radius:12px;padding:24px;
+  background:var(--tint);margin-top:40px}
+.advent-arcade-desc{font-size:14px;color:var(--grey);line-height:1.55;margin:8px 0 14px}
+.advent-game-pills{display:flex;flex-wrap:wrap;gap:8px}
+.advent-game-pill{display:inline-block;font-size:12px;font-weight:600;text-decoration:none;
+  padding:5px 14px;border-radius:100px;border:1px solid var(--line-d);
+  color:var(--purple);background:#fff;transition:background .15s,border-color .15s}
+.advent-game-pill:hover{background:var(--tint2);border-color:var(--purple)}
 
 /* --------------------------------------- PIPELINE LOADING */
 .pipe-loading{padding:clamp(60px,8vw,100px) var(--gut);text-align:center}

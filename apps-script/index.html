@@ -107,6 +107,12 @@
         <span class="ws-blurb">Presentations and archive for all S&amp;P team meeting sessions.</span>
         <span class="ws-go">Open <i>&rarr;</i></span>
       </a>
+      <button class="ws-card ws-card--advent" data-section="advent">
+        <span class="ws-num">Section 07</span>
+        <span class="ws-title">🎄 Advent Calendar</span>
+        <span class="ws-blurb">24 doors, 24 team spotlights, trivia points, and a secret 24-word thank-you message. December 2026.</span>
+        <span class="ws-go">Open <i>&rarr;</i></span>
+      </button>
     </div>
   </section>
 </div>
@@ -132,6 +138,8 @@
   <i data-section="engagement" data-tab="eng-trends"    data-label="Trends"></i>
   <i data-section="engagement" data-tab="eng-reports"   data-label="Reports"></i>
   <i data-section="engagement" data-tab="eng-archive"   data-label="Archive"></i>
+  <!-- Advent -->
+  <i data-section="advent" data-tab="advent-cal" data-label="December 2026"></i>
 </div>
 
 
@@ -583,7 +591,7 @@
               <div class="link-icon" style="background:var(--purple);color:#fff">&#128377;</div>
               <div class="link-body">
                 <span class="link-title">Arcade</span>
-                <p class="link-desc">Four GM milestone games plus a December Advent Calendar — race, run, courier, trail, or open a door.</p>
+                <p class="link-desc">Four GM milestone games — race, run, courier, or trail your way through the connection story. 🎄 Advent is its own section.</p>
               </div>
             </div>
           </div>
@@ -689,7 +697,7 @@
       <div class="hero-in">
         <span class="eyebrow">Playground &middot; Arcade</span>
         <h1 class="hero-t">Game Room.</h1>
-        <p class="hero-l">Take a break, crush some milestones. Four games plus a December Advent Calendar — all CPB themed.</p>
+        <p class="hero-l">Take a break, crush some milestones. Four games, all built around the real GM &amp; KDDI connection story. The 🎄 Advent Calendar has its own section.</p>
       </div>
     </header>
 
@@ -766,23 +774,6 @@
               <div class="arcade-tags">
                 <span class="arcade-tag">Oregon Trail</span>
                 <span class="arcade-tag">60 Seconds</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="arcade-card" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/advent/" target="_blank" rel="noopener">
-            <div class="arcade-banner arcade-banner--advent">
-              <span class="arcade-banner-icon">&#127876;</span>
-            </div>
-            <div class="arcade-body">
-              <div class="arcade-row">
-                <span class="arcade-name">CPB Advent Calendar</span>
-                <span class="arcade-play">Open &rarr;</span>
-              </div>
-              <p class="arcade-desc">24 doors, 24 team spotlights, trivia points, and a secret 24-word thank-you message. One door per day in December.</p>
-              <div class="arcade-tags">
-                <span class="arcade-tag">December 2026</span>
-                <span class="arcade-tag">Trivia</span>
               </div>
             </div>
           </a>
@@ -864,6 +855,130 @@
       </div>
     </section>
   </div>
+
+
+  <!-- ═══════════════════ ADVENT CALENDAR ═══════════════════ -->
+  <div class="tabview" id="view-advent-cal" hidden>
+    <header class="hero hero--advent">
+      <div class="hero-in">
+        <span class="eyebrow">Advent &middot; December 2026</span>
+        <h1 class="hero-t">🎄 CPB Advent Calendar.</h1>
+        <p class="hero-l">24 doors. 24 team spotlights, fun facts, and trivia questions. Collect all 24 words to reveal a secret thank-you message &mdash; one door per day through December 24.</p>
+      </div>
+    </header>
+
+    <section class="sect">
+      <div class="pad">
+
+        <!-- Today's door highlight -->
+        <div class="advent-today reveal" id="adventTodayWrap">
+          <div class="advent-today-left">
+            <div class="eyebrow" style="margin-bottom:6px">Today &mdash; December <span id="adventDayNum">—</span></div>
+            <h2 class="h3" id="adventDoorLabel" style="margin-bottom:8px">Door <span id="adventDoorNumH">—</span></h2>
+            <p class="lede" id="adventDoorTeaser" style="font-size:15px;margin-bottom:20px"></p>
+            <a class="advent-cta" id="adventCTA" href="https://derekj82.github.io/CPB_TEAM_SITE/advent/" target="_blank" rel="noopener">
+              Open Calendar &rarr;
+            </a>
+          </div>
+          <div class="advent-today-right" id="adventNotDecember" hidden>
+            <p style="color:var(--grey-l);font-size:14px;">The advent calendar runs December 1&ndash;24. Come back then to open your first door!</p>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="sect-hd" style="margin-top:52px">
+          <h2 class="h3">How it works.</h2>
+          <p class="sect-sub">Each December day unlocks one door. Open it to find a team spotlight, a trivia question worth up to 10 points, and one mystery word. Collect all 24 words and the thank-you message is complete.</p>
+        </div>
+
+        <div class="advent-how-grid reveal">
+          <div class="advent-how-card">
+            <div class="advent-how-icon">🔍</div>
+            <div class="advent-how-title">Part A &mdash; Spotlight</div>
+            <p class="advent-how-desc">A team member profile, real fun fact, or milestone from the CPB S&amp;P year — all pulled from actual site content.</p>
+          </div>
+          <div class="advent-how-card">
+            <div class="advent-how-icon">🏆</div>
+            <div class="advent-how-title">Part B &mdash; Trivia</div>
+            <p class="advent-how-desc">A multiple-choice question based on the spotlight. Answer correctly on the first try for 10 points, the second try for 5.</p>
+          </div>
+          <div class="advent-how-card">
+            <div class="advent-how-icon">🎁</div>
+            <div class="advent-how-title">Part C &mdash; Mystery Word</div>
+            <p class="advent-how-desc">Every opened door reveals one word of a 24-word thank-you message. Complete all 24 to see the full message &amp; trigger the confetti.</p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="advent-cta-block reveal">
+          <a class="advent-cta advent-cta--lg" href="https://derekj82.github.io/CPB_TEAM_SITE/advent/" target="_blank" rel="noopener">
+            Open the Advent Calendar &rarr;
+          </a>
+          <p style="margin-top:10px;font-size:13px;color:var(--grey-l)">Opens in a new tab &middot; Your progress is saved automatically</p>
+        </div>
+
+        <!-- Arcade callout -->
+        <div class="advent-arcade-note reveal">
+          <span class="eyebrow" style="margin-bottom:8px;display:block">Also in the Playground</span>
+          <p class="advent-arcade-desc">The EPB Arcade has four games built around real CPB milestone numbers &mdash; from the 25,000 GM launch to 667,197 connections.</p>
+          <div class="advent-game-pills">
+            <a class="advent-game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/cpb-racer/" target="_blank" rel="noopener">🚗 GM Connections Rally</a>
+            <a class="advent-game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/endless-runner/" target="_blank" rel="noopener">🏃 CPB Endless Runner</a>
+            <a class="advent-game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/frogger/" target="_blank" rel="noopener">🐸 Data Courier</a>
+            <a class="advent-game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/connection-trail/" target="_blank" rel="noopener">🚐 The Connection Trail</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    var TEASERS = {
+      1:  'A spotlight on the person who started it all — and a hidden athletic secret from 1993.',
+      2:  'The CPB team\'s most beloved member. Hint: four paws, zero spreadsheets.',
+      3:  'A TV game show legend on the IoT team. His walk-up song is Jungle. His win is legendary.',
+      4:  'The number that launched a two-year growth story — and started everything.',
+      5:  'A Sr. Strategy Manager who reports directly to the top and keeps the whole machine running.',
+      6:  'The leader of WLS Planning opens his door today — and brings a furry friend.',
+      7:  'The WLN Planning leader whose team had one of the strongest years in 2026.',
+      8:  'The IoT team leader whose portfolio drove the connection growth story of the decade.',
+      9:  'The November 26 presenter who made us ask: what if month-end checked itself?',
+      10: 'A milestone that proved the KDDI addition was a genuine game-changer.',
+      11: 'Furry Friends Friday — the extended CPB family (four-legged edition).',
+      12: 'A city, a gathering, a land acknowledgement, and a legendary scavenger hunt.',
+      13: 'A Sr. Strategy Manager who made dashboards look like art at the July AMA.',
+      14: 'A sharp mind on WLS who turns data complexity into actionable wireless strategy.',
+      15: 'The team\'s market intelligence expert — with a unique title to match.',
+      16: 'A Sr. Strategy Manager on Tyler\'s WLN team who had a standout 2026.',
+      17: 'A frontline IoT strategist and proud owner of one of the team\'s famous pets.',
+      18: 'A sharp IoT analyst who helped the team navigate a rapidly scaling portfolio.',
+      19: 'The CPB team\'s product thinker — a rare role that blends planning and product strategy.',
+      20: 'The milestone that proved this wasn\'t a fluke — over half a million and still climbing.',
+      21: 'A fun fact about this very site — did you know four full games are hidden inside?',
+      22: 'The spring meeting that put AI on the agenda and challenged the team to think differently.',
+      23: 'The finish line — a connection count that capped off an extraordinary two-year run.',
+      24: 'The final door. The last word. The full 24-word message is now complete. Open it.'
+    };
+
+    var now   = new Date();
+    var month = now.getMonth();  // 11 = December
+    var dom   = now.getDate();
+    var day   = (month === 11 && dom >= 1 && dom <= 24) ? dom : null;
+
+    if (day) {
+      document.getElementById('adventDayNum').textContent   = day;
+      document.getElementById('adventDoorNumH').textContent = '#' + day;
+      document.getElementById('adventDoorTeaser').textContent = TEASERS[day] || '';
+      document.getElementById('adventCTA').href =
+        'https://derekj82.github.io/CPB_TEAM_SITE/advent/?day=' + day;
+    } else {
+      document.getElementById('adventTodayWrap').querySelector('.advent-today-left').style.display = 'none';
+      document.getElementById('adventNotDecember').hidden = false;
+    }
+  })();
+  </script>
 
 
   <button class="scroll-btn" id="scrollBtn" aria-label="Back to top">
