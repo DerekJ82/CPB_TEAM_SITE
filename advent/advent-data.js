@@ -1,6 +1,7 @@
 /* ============================================================
    CPB ADVENT CALENDAR 2026 — 14-Day Config (weekdays only)
-   Weekday dates: Dec 1–5, 8–12, 15–18 (skips Dec 6,7,13,14)
+   Dec 1 = Tuesday. Weekday dates: Dec 1–4, 7–11, 14–18
+   (skips Dec 5–6 Sat–Sun and Dec 12–13 Sat–Sun)
    14-word thank-you:
    "Thank you to every brilliant person on this CPB team
     for an unforgettable year!"
@@ -76,7 +77,7 @@ const ADVENT_DATA = [
     word: 'every'
   },
   {
-    day: 5,
+    day: 7,
     emoji: '💫',
     teaser: 'Behind this door: a multi-product strategist at the heart of the Multi-Suite, CBS and Intello growth story — and owner of Coco.',
     spotlight: {
@@ -161,7 +162,7 @@ const ADVENT_DATA = [
     word: 'CPB'
   },
   {
-    day: 12,
+    day: 14,
     emoji: '🔍',
     teaser: 'Behind this door: someone with a perfect sense of direction in cities she\'s never visited — and a talent for getting lost at home.',
     spotlight: {

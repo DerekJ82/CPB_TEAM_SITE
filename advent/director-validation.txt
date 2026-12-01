@@ -1,16 +1,21 @@
 CPB ADVENT CALENDAR 2026 — DIRECTOR VALIDATION
-14 Doors · Weekdays Only · Dec 1–5, 8–12, 15–18
+14 Doors · Weekdays Only · Dec 1–4, 7–11, 14–18
+Dec 1 = Tuesday. Skips: Dec 5–6 (Sat–Sun), Dec 12–13 (Sat–Sun).
 14-word message: "Thank you to every brilliant person on this CPB team for an unforgettable year!"
 ================================================================
 
 
-DOOR 1 — Monday, December 1
+DOOR 1 — Tuesday, December 1
 Word: Thank
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 📈
 Teaser: A Sr. Strategy Manager who made dashboards look like art at the July team meeting.
+[Day 1 also includes opening intro: "The CPB Team Advent Calendar is here! Each weekday
+through Dec 18, a new door opens — spotlighting one of your teammates and a daily trivia
+question. Get it right for your chance to earn Bravo points. 14 doors. 14 people. One
+mystery message. Let's kick off the season!"]
 
 CALENDAR DOOR
 Calendar Teaser: Behind this door: a WLS strategist who makes data visualization look like an art form.
@@ -23,7 +28,7 @@ Body:
   look at. At the July 2026 team meeting he presented his dashboard work and genuinely got
   the room leaning forward — which is not a small feat for a planning meeting. Walk-up song:
   "All-Star" by Smash Mouth. Fun fact: Jonathan almost became an American Citizen on two
-  separate occasions. Very happy to be in Canada. 🧠
+  separate occasions. Very happy to be in Canada.
 
 PART B — TRIVIA
 Question: What is Jonathan Hu's baseball card fun fact?
@@ -39,11 +44,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 2 — Tuesday, December 2
+DOOR 2 — Wednesday, December 2
 Word: you
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🎰
 Teaser: A CPB team member won a major TV game show.
 
@@ -73,11 +78,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 3 — Wednesday, December 3
+DOOR 3 — Thursday, December 3
 Word: to
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: ⭐
 Teaser: A cross-functional strategist who keeps complex initiatives on track -- and has a famous dog.
 
@@ -109,11 +114,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 4 — Thursday, December 4
+DOOR 4 — Friday, December 4
 Word: every
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🌟
 Teaser: A WLN standout who had one of the strongest individual years on the team -- and two very photogenic pets.
 
@@ -145,11 +150,13 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 5 — Friday, December 5
+DOOR 7 — Monday, December 7
 Word: brilliant
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+NOTE: Dec 5–6 (Sat–Sun) are skipped -- no webhook fires on weekends.
+
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 💫
 Teaser: A multi-product strategist at the centre of the connection growth story -- and owner of one cute furry friend.
 
@@ -182,13 +189,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 8 — Monday, December 8
+DOOR 8 — Tuesday, December 8
 Word: person
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-NOTE: Doors 6 & 7 (Sat Dec 6, Sun Dec 7) are skipped -- no webhook fires on weekends.
-
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 📡
 Teaser: The leader of WLS Planning opens his door today -- and brings a furry friend.
 
@@ -221,11 +226,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 9 — Tuesday, December 9
+DOOR 9 — Wednesday, December 9
 Word: on
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🧠
 Teaser: GOAT vacation: Antarctica. Pre-game meal: McDonald's. Walk-up song: Taylor Swift. Rookie year: 2026.
 
@@ -255,11 +260,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 10 — Wednesday, December 10
+DOOR 10 — Thursday, December 10
 Word: this
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 📊
 Teaser: A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea.
 
@@ -292,11 +297,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 11 — Thursday, December 11
+DOOR 11 — Friday, December 11
 Word: CPB
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🌐
 Teaser: Someone who swam at the edge of Victoria Falls -- then bungee jumped the same day.
   It's been spreadsheets and safe bets ever since.
@@ -329,11 +334,13 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 12 — Friday, December 12
+DOOR 14 — Monday, December 14
 Word: team
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+NOTE: Dec 12–13 (Sat–Sun) are skipped -- no webhook fires on weekends.
+
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🔍
 Teaser: Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones.
 
@@ -367,13 +374,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 15 — Monday, December 15
+DOOR 15 — Tuesday, December 15
 Word: for
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-NOTE: Doors 13 & 14 (Sat Dec 13, Sun Dec 14) are skipped -- no webhook fires on weekends.
-
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🚀
 Teaser: Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching
   something grow from almost nothing.
@@ -407,11 +412,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 16 — Tuesday, December 16
+DOOR 16 — Wednesday, December 16
 Word: an
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 💡
 Teaser: Constantly snacking. Has a cat with an official job title. Asked a question in November
   nobody's stopped thinking about.
@@ -446,11 +451,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 17 — Wednesday, December 17
+DOOR 17 — Thursday, December 17
 Word: unforgettable
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🌺
 Teaser: Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012.
 
@@ -482,11 +487,11 @@ Guess recorded in sheet.
 
 
 ================================================================
-DOOR 18 — Thursday, December 18
+DOOR 18 — Friday, December 18
 Word: year!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
 Emoji: 🎄
 Teaser: The final door. The last word. The full 14-word message is now complete. Open it.
 
@@ -533,6 +538,25 @@ a scorecard showing:
 
 The complete message:
   "Thank you to every brilliant person on this CPB team for an unforgettable year!"
+
+================================================================
+WEBHOOK SCHEDULE SUMMARY
+14 webhooks total -- one per weekday Dec 1–18 (skipping Dec 5–6 and Dec 12–13)
+
+  Dec 1  (Tue) — Door 1  — Jonathan Hu          — Word: Thank
+  Dec 2  (Wed) — Door 2  — Jonathan Lum         — Word: you
+  Dec 3  (Thu) — Door 3  — Kyle Sakaguchi       — Word: to
+  Dec 4  (Fri) — Door 4  — Kaitlyne MacPherson  — Word: every
+  Dec 7  (Mon) — Door 7  — Arleen Fernandez     — Word: brilliant
+  Dec 8  (Tue) — Door 8  — Malcolm Pilgrim      — Word: person
+  Dec 9  (Wed) — Door 9  — Kevin Mao            — Word: on
+  Dec 10 (Thu) — Door 10 — Simrit Singh         — Word: this
+  Dec 11 (Fri) — Door 11 — Tyler Makhuza        — Word: CPB
+  Dec 14 (Mon) — Door 14 — Cindy Ma             — Word: team
+  Dec 15 (Tue) — Door 15 — Windy Wijaya         — Word: for
+  Dec 16 (Wed) — Door 16 — Angie Panah          — Word: an
+  Dec 17 (Thu) — Door 17 — Sapna Datta          — Word: unforgettable
+  Dec 18 (Fri) — Door 18 — Finale               — Word: year!
 
 ================================================================
 END OF VALIDATION DOCUMENT
