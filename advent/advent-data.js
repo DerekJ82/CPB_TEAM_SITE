@@ -14,13 +14,13 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Jonathan Hu',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: 'Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to look at. At the July 2026 AMA he presented his dashboard work and genuinely got the room leaning forward — which is not a small feat for a planning meeting. Part of Malcolm\'s WLS team. Consistently solid, quietly impressive. 🧠'
+      body: 'Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to look at. At the July 2026 team meeting he presented his dashboard work and genuinely got the room leaning forward — which is not a small feat for a planning meeting! 🧠'
     },
     trivia: {
       question: 'At which 2026 CPB meeting did Jonathan Hu present his dashboard work?',
-      options: ['April Innovation Meeting', 'June Growth Meeting', 'July AMA Meeting', 'November Toronto Meeting'],
+      options: ['April Innovation Meeting', 'June Growth Meeting', 'July Team Meeting', 'November Toronto Meeting'],
       answer: 2,
-      explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong> — and by all accounts, the dashboards were excellent.'
+      explanation: 'Jonathan presented at the <strong>July 2026 Team Meeting</strong> — and by all accounts, the dashboards were excellent.'
     },
     word: 'Thank'
   },
@@ -31,7 +31,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Jonathan Lum',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Yes, Jonathan actually won the Showcase Showdown on The Price is Right. No, we will never stop bringing it up. His walk-up song is "Back on 74" by Jungle, he\'s a Montreal local, he loves Korean short ribs, and he joined the IoT team in 2024. The energy he brings to that team is real and it shows. 🎙️'
+      body: 'Yes, Jonathan actually won the Showcase Showdown on The Price is Right. His walk-up song is "Back on 74" by Jungle, he\'s a Montreal local, he loves Korean short ribs, and he joined the IoT team in 2024. The energy he brings to that team is real and it shows. 🎙️'
     },
     trivia: {
       question: 'What did Jonathan Lum win on The Price is Right?',
@@ -65,7 +65,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Kaitlyne MacPherson',
       subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: 'Kaitlyne is on Tyler\'s WLN Planning team and had a genuinely standout year in 2026 — the kind of year where her work quietly showed up in some of the team\'s strongest outputs. She\'s also the proud owner of <strong>Adora &amp; Vida</strong>. If you haven\'t seen their photos, that is a gap worth fixing immediately. 🐾'
+      body: 'Kaitlyne is on the WLN Planning team and had a genuinely standout year in 2026 — the kind of year where her work quietly showed up in some of the team\'s strongest outputs. She\'s also the proud owner of <strong>Adora &amp; Vida</strong>. If you haven\'t seen their photos, that is a gap worth fixing immediately. 🐾'
     },
     trivia: {
       question: 'What are the names of Kaitlyne MacPherson\'s two pets?',
@@ -78,11 +78,11 @@ const ADVENT_DATA = [
   {
     day: 5,
     emoji: '💫',
-    teaser: 'Behind this door: an IoT strategist at the heart of the connection growth story — and owner of Coco.',
+    teaser: 'Behind this door: a multi-product strategist at the heart of the Multi-Suite, CBS and Intello growth story — and owner of Coco.',
     spotlight: {
       title: 'Arleen Kyle Fernandez',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Arleen has been right in the middle of the GM &amp; KDDI connection growth story — the program that defined what this team could actually do. As part of Windy\'s IoT team, she\'s helped push numbers that would have seemed wild just two years ago. Also: her dog Coco is the second most famous CPB pet. Ruff remains #1. 🐾'
+      body: 'Arleen has been right in the middle of some of our adjacent portfolios\' growth stories — the kind of multi-product work that defined what this team could actually do. She\'s helped push numbers that would have seemed wild just two years ago. Also: her dog Coco is adorable. 🐾'
     },
     trivia: {
       question: 'What is the name of Arleen Kyle Fernandez\'s pet?',
@@ -99,7 +99,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Malcolm Pilgrim',
       subtitle: 'Manager, WLS Planning',
-      body: 'Malcolm leads the WLS Planning team — Jonathan Hu, Kevin Mao, and Simrit Singh all report to him, and that is genuinely a strong unit. Wireless planning is one of the more demanding areas of the business, and Malcolm keeps it running with the kind of calm competence that only looks easy from the outside. Also, his dog Remy is a very good boy. 🐾'
+      body: 'Malcolm brings the kind of calm to wireless planning that makes difficult work look routine. WLS is one of the most demanding parts of the CPB portfolio — high volume, high stakes — and Malcolm navigates it without drama. That\'s rarer than it sounds. Also, his dog Remy is a very good boy and absolutely knows it. 🐾'
     },
     trivia: {
       question: 'Which of the following team members reports to Malcolm Pilgrim?',
@@ -133,7 +133,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Simrit Singh',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: 'Simrit is a Sr. Strategy Manager on Malcolm\'s WLS Planning team, and part of the trio that makes that team work. Good wireless planning requires a lot of moving parts to line up — market data, timing, strategic context — and Simrit is one of the people making sure they do. Dependable work, consistently delivered. 📡'
+      body: 'Simrit keeps the wireless strategy work honest — in a space where the data can go in a lot of directions, she\'s one of the people who makes sure the analysis lines up with what\'s actually happening in the market. Consistently solid, never flashy, exactly the kind of work that keeps everything else on track. 📡'
     },
     trivia: {
       question: 'Simrit Singh is a Sr. Strategy Manager on which planning team?',
@@ -150,7 +150,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Tyler Makhuza',
       subtitle: 'Manager, WLN Planning',
-      body: 'Tyler leads the WLN Planning team — Cindy Ma, Angie Panah, and Kaitlyne MacPherson all report to him. The WLN team had a phenomenal 2026: the kind of year where their insights actually shifted how leadership thinks about the wireline business. Tyler\'s not the loudest person in the room, but that team\'s output speaks for itself. 💡'
+      body: 'Tyler doesn\'t need to be the loudest person in the room to have an outsized impact — which is a genuinely rare quality in a manager. The WLN team had one of its best years ever in 2026, and a big part of that is because Tyler creates the kind of environment where good ideas can surface and actually get done. 💡'
     },
     trivia: {
       question: 'Which of these team members is NOT part of Tyler Makhuza\'s WLN Planning team?',
@@ -167,7 +167,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Cindy Ma',
       subtitle: 'Sr. Market Intelligence Manager, WLN Planning',
-      body: 'Everyone else is a Sr. Strategy Manager. Cindy is a Sr. <strong>Market Intelligence</strong> Manager — and that distinction actually means something. She brings the external view: what competitors are doing, what the market is signalling, what the data says about where things are heading. That perspective is genuinely rare, and Tyler\'s team is better for having it. 🌟'
+      body: 'Everyone else is a Sr. Strategy Manager. Cindy is a Sr. <strong>Market Intelligence</strong> Manager — and that distinction actually means something. She brings the external view: what competitors are doing, what the market is signalling, what the data says about where things are heading. That perspective is genuinely rare, and she\'s built a real edge in knowing where to look. 🌟'
     },
     trivia: {
       question: 'What is Cindy Ma\'s specific job title?',
@@ -184,7 +184,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Windy Wijaya',
       subtitle: 'Manager, IoT Planning',
-      body: 'Windy leads IoT Planning — the team that took a 25,000-connection GM program and turned it into a 667,000+ connection story over two years. That doesn\'t happen without serious leadership and a team that trusts each other. She created the conditions for Arleen, Jonathan Lum, and Sapna to do their best work. That\'s what good management looks like. 🌟'
+      body: 'Windy leads the IoT team that took a 25,000-connection program and turned it into a 667,000+ connection story in just two years. That doesn\'t happen by accident — it happens when someone creates the right conditions for people to do their best work, and that\'s exactly what Windy does. It\'s one of the better CPB stories of the decade. 🌟'
     },
     trivia: {
       question: 'Under Windy\'s leadership, approximately how many connections did the IoT team reach?',
@@ -201,7 +201,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Angie Panah',
       subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: 'At the November 26 Toronto meeting, Angie stood up and asked: <em>what if month-end checked itself?</em> Not hypothetically — she had actually thought it through. The room got quiet in the good way. That\'s the kind of presentation that changes how people think about what\'s possible. She\'s part of Tyler\'s WLN team and genuinely one of the team\'s most original thinkers. 🤖'
+      body: 'At the November 26 Toronto meeting, Angie stood up and asked: <em>what if month-end checked itself?</em> Not hypothetically — she had actually thought it through. The room got quiet in the good way. That\'s the kind of presentation that changes how people think about what\'s possible. Genuinely one of the team\'s most original thinkers — and owner of Ms Mew, who reportedly has no opinions about month-end close. 🐱'
     },
     trivia: {
       question: 'What was the title of Angie Panah\'s November 26, 2026 presentation?',
@@ -218,7 +218,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Sapna Datta',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Sapna is a Sr. Strategy Manager on Windy\'s IoT Planning team — which means she\'s been part of the GM &amp; KDDI connection story from the inside. When people talk about how the team got from 25,000 to 667,000+ connections, that work didn\'t happen in a vacuum. Sapna\'s been in that room, contributing to the strategy that made it happen. 📊'
+      body: 'Sapna has been part of the IoT connection story from the inside — the kind of work that shows up in the numbers but rarely gets called out by name. Getting from 25,000 to 667,000+ connections is a headline, but behind that headline is a lot of detailed, careful strategy work, and Sapna\'s been contributing to it from the start. 📊'
     },
     trivia: {
       question: 'Sapna Datta is a Sr. Strategy Manager on which planning team?',
