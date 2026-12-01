@@ -1,414 +1,540 @@
 CPB ADVENT CALENDAR 2026 — DIRECTOR VALIDATION
-14 Weekday Doors: Dec 1–5, 8–12, 15–18
-14-Word Message: "Thank you to every brilliant person on this CPB team for an unforgettable year!"
-===============================================================================
+14 Doors · Weekdays Only · Dec 1–5, 8–12, 15–18
+14-word message: "Thank you to every brilliant person on this CPB team for an unforgettable year!"
+================================================================
 
-Each door has two teasers:
-  GOOGLE CHAT TEASER — posted to the team space at 1:30 PM PT on the door's date
-  CALENDAR TEASER    — shown on the closed door tile in the calendar
 
-Both are intentionally vague — they hint at the person without naming them.
-The spotlight, trivia, and mystery word are only revealed after clicking Open.
+DOOR 1 — Monday, December 1
+Word: Thank
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-===============================================================================
-DOOR 1  |  Mon Dec 1  |  Mystery Word #1: "Thank"
-===============================================================================
-GOOGLE CHAT TEASER
-  📈  "A Sr. Strategy Manager who made dashboards look like art at the July AMA."
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 📈
+Teaser: A Sr. Strategy Manager who made dashboards look like art at the July team meeting.
 
-CALENDAR TEASER
-  "Behind this door: a WLS strategist who makes data visualization look like an art form."
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a WLS strategist who makes data visualization look like an art form.
 
 PART A — SPOTLIGHT
-  Name:     Jonathan Hu
-  Title:    Sr. Strategy Manager, WLS Planning
-  Body:     Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable
-            to look at. At the July 2026 team meeting he presented his dashboard work and genuinely
-            got the room leaning forward — which is not a small feat for a planning meeting! 🧠
+Name: Jonathan Hu
+Title: Sr. Strategy Manager, WLS Planning
+Body:
+  Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to
+  look at. At the July 2026 team meeting he presented his dashboard work and genuinely got
+  the room leaning forward — which is not a small feat for a planning meeting. Walk-up song:
+  "All-Star" by Smash Mouth. Fun fact: Jonathan almost became an American Citizen on two
+  separate occasions. Very happy to be in Canada. 🧠
 
 PART B — TRIVIA
-  Question: At which 2026 CPB meeting did Jonathan Hu present his dashboard work?
-  A) April Innovation Meeting
-  B) June Growth Meeting
-  C) July Team Meeting        ← CORRECT
-  D) November Toronto Meeting
-  Explanation: Jonathan presented at the July 2026 Team Meeting — and by all accounts,
-               the dashboards were excellent.
+Question: What is Jonathan Hu's baseball card fun fact?
+  A) He once drove across Canada in a weekend
+  B) He almost became an American Citizen on two separate occasions  <- CORRECT
+  C) He holds a black belt in taekwondo
+  D) He once ran a marathon on three hours of sleep
+Explanation: Jonathan almost became an American Citizen -- twice. Very happy to be in Canada.
 
--------------------------------------------------------------------------------
-DOOR 2  |  Tue Dec 2  |  Mystery Word #2: "you"
-===============================================================================
-GOOGLE CHAT TEASER
-  🎰  "A CPB team member won a major TV game show."
+PART C — MYSTERY WORD
+Word revealed on open: Thank
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a Price is Right winner, Jungle walk-up music, and genuinely good vibes."
+
+================================================================
+DOOR 2 — Tuesday, December 2
+Word: you
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🎰
+Teaser: A CPB team member won a major TV game show.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a Price is Right winner, Jungle walk-up music, and genuinely good vibes.
 
 PART A — SPOTLIGHT
-  Name:     Jonathan Lum
-  Title:    Sr. Strategy Manager, IoT Planning
-  Body:     Yes, Jonathan actually won the Showcase Showdown on The Price is Right. His walk-up
-            song is "Back on 74" by Jungle, he's a Montreal local, he loves Korean short ribs,
-            and he joined the IoT team in 2024. The energy he brings to that team is real and
-            it shows. 🎙️
+Name: Jonathan Lum
+Title: Sr. Strategy Manager, IoT Planning
+Body:
+  Yes, Jonathan actually won the Showcase Showdown on The Price is Right. His walk-up song
+  is "Back on 74" by Jungle, he's a Montreal local, he loves Korean short ribs, and he joined
+  the IoT team in 2024. The energy he brings to that team is real and it shows.
 
 PART B — TRIVIA
-  Question: What did Jonathan Lum win on The Price is Right?
+Question: What did Jonathan Lum win on The Price is Right?
   A) Plinko jackpot
   B) A new car
-  C) The Showcase Showdown    ← CORRECT
+  C) The Showcase Showdown  <- CORRECT
   D) The Big Wheel spin
-  Explanation: Jonathan won the Showcase Showdown — the actual TV show, not a simulation.
-               Lifetime bragging rights, fully earned.
+Explanation: Jonathan won the Showcase Showdown -- the actual TV show, not a simulation.
+  Lifetime bragging rights, fully earned.
 
--------------------------------------------------------------------------------
-DOOR 3  |  Wed Dec 3  |  Mystery Word #3: "to"
-===============================================================================
-GOOGLE CHAT TEASER
-  ⭐  "A cross-functional strategist who keeps complex initiatives on track — and has a famous dog."
+PART C — MYSTERY WORD
+Word revealed on open: you
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a cross-functional strategist and the proud owner of one very good dog."
 
-PART A — SPOTLIGHT
-  Name:     Kyle Sakaguchi
-  Title:    Sr. Strategy Manager, CPB S&P
-  Body:     Kyle does a lot of the work that doesn't fit cleanly into any one team's lane —
-            complex, cross-functional stuff that requires knowing how the whole machine works.
-            If a tricky initiative got done this year, Kyle was probably involved somewhere.
-            Also: his dog is named Karl. Karl is excellent. Karl would like you to know this. 🐾
+================================================================
+DOOR 3 — Wednesday, December 3
+Word: to
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-PART B — TRIVIA
-  Question: What is the name of Kyle Sakaguchi's dog?
-  A) Remy
-  B) Coco
-  C) Karl                     ← CORRECT
-  D) Ruff
-  Explanation: Karl is Kyle's dog — and an honorary member of the CPB pet roster.
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: ⭐
+Teaser: A cross-functional strategist who keeps complex initiatives on track -- and has a famous dog.
 
--------------------------------------------------------------------------------
-DOOR 4  |  Thu Dec 4  |  Mystery Word #4: "every"
-===============================================================================
-GOOGLE CHAT TEASER
-  🌟  "A WLN standout who had one of the strongest individual years on the team — and two very photogenic pets."
-
-CALENDAR TEASER
-  "Behind this door: a WLN standout — and the owner of two of the team's most beloved pets."
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a cross-functional strategist and the proud owner of one very good dog.
 
 PART A — SPOTLIGHT
-  Name:     Kaitlyne MacPherson
-  Title:    Sr. Strategy Manager, WLN Planning
-  Body:     Kaitlyne is on the WLN Planning team and had a genuinely standout year in 2026 —
-            the kind of year where her work quietly showed up in some of the team's strongest
-            outputs. She's also the proud owner of Adora & Vida. If you haven't seen their
-            photos, that is a gap worth fixing immediately. 🐾
+Name: Kyle Sakaguchi
+Title: Sr. Strategy Manager, CPB S&P
+Body:
+  Kyle does a lot of the work that doesn't fit cleanly into any one team's lane -- complex,
+  cross-functional stuff that requires knowing how the whole machine works. If a tricky
+  initiative got done this year, Kyle was probably involved somewhere. Walk-up song: "Burn It
+  to the Ground." Fun fact: Kyle witnessed the Blue Jays win and lose a World Series in
+  person -- both sides of history. Also: his dog is named Karl.
 
 PART B — TRIVIA
-  Question: What are the names of Kaitlyne MacPherson's two pets?
-  A) Remy & Karl
-  B) Adora & Vida             ← CORRECT
-  C) Coco & Ruff
-  D) Vida & Coco
-  Explanation: Adora & Vida — two beloved members of the extended CPB family.
+Question: What is Kyle Sakaguchi's baseball card fun fact?
+  A) He once hit a hole-in-one at St Andrews Links
+  B) He's hiked every major trail in Bromont QC
+  C) He witnessed the Blue Jays win and lose a World Series in person  <- CORRECT
+  D) He once caught a foul ball at three consecutive games
+Explanation: Kyle witnessed the Blue Jays win and lose a World Series in person --
+  both sides of the coin, in the building.
 
--------------------------------------------------------------------------------
-DOOR 5  |  Fri Dec 5  |  Mystery Word #5: "brilliant"
-===============================================================================
-GOOGLE CHAT TEASER
-  💫  "A multi-product strategist at the centre of the connection growth story — and owner of one cute furry friend."
+PART C — MYSTERY WORD
+Word revealed on open: to
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a multi-product strategist at the heart of the Multi-Suite, CBS and Intello
-  growth story — and owner of Coco."
+
+================================================================
+DOOR 4 — Thursday, December 4
+Word: every
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🌟
+Teaser: A WLN standout who had one of the strongest individual years on the team -- and two very photogenic pets.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a WLN standout -- and the owner of two of the team's most beloved pets.
 
 PART A — SPOTLIGHT
-  Name:     Arleen Kyle Fernandez
-  Title:    Sr. Strategy Manager, IoT Planning
-  Body:     Arleen has been right in the middle of some of our adjacent portfolios' growth
-            stories — the kind of multi-product work that defined what this team could actually
-            do. She's helped push numbers that would have seemed wild just two years ago.
-            Also: her dog Coco is adorable. 🐾
+Name: Kaitlyne MacPherson
+Title: Sr. Strategy Manager, WLN Planning
+Body:
+  Kaitlyne had a genuinely standout year in 2026 -- the kind of year where her work quietly
+  showed up in some of the team's strongest outputs. Walk-up song: "Believer" by Imagine
+  Dragons. GOAT vacation: Greece. Fun fact: she has stood under and on top of 12.5 million
+  year old boulders. This is apparently just something Kaitlyne does. Also: she's the proud
+  owner of Adora & Vida.
 
 PART B — TRIVIA
-  Question: What is the name of Arleen Kyle Fernandez's pet?
-  A) Ruff
-  B) Karl
-  C) Remy
-  D) Coco                     ← CORRECT
-  Explanation: Coco is Arleen's dog — and firmly in the CPB pet Hall of Fame.
+Question: What is Kaitlyne MacPherson's most random fun fact?
+  A) She's hiked every UNESCO World Heritage Site in Europe
+  B) She can name every country's capital from memory
+  C) She's stood under and on top of 12.5 million year old boulders  <- CORRECT
+  D) She has completed the Camino de Santiago twice
+Explanation: Kaitlyne has stood under and on top of 12.5 million year old boulders.
+  As random fun facts go, that's hard to top.
 
--------------------------------------------------------------------------------
-DOOR 8  |  Mon Dec 8  |  Mystery Word #6: "person"
-===============================================================================
-GOOGLE CHAT TEASER
-  📡  "The leader of WLS Planning opens his door today — and brings a furry friend."
+PART C — MYSTERY WORD
+Word revealed on open: every
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: the WLS Planning manager — steady, reliable, and accompanied by Remy."
+
+================================================================
+DOOR 5 — Friday, December 5
+Word: brilliant
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 💫
+Teaser: A multi-product strategist at the centre of the connection growth story -- and owner of one cute furry friend.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a multi-product strategist at the heart of the Multi-Suite, CBS and Intello
+  growth story -- and owner of Coco.
 
 PART A — SPOTLIGHT
-  Name:     Malcolm Pilgrim
-  Title:    Manager, WLS Planning
-  Body:     Malcolm brings the kind of calm to wireless planning that makes difficult work look
-            routine. WLS is one of the most demanding parts of the CPB portfolio — high volume,
-            high stakes — and Malcolm navigates it without drama. That's rarer than it sounds.
-            Also, his dog Remy is a very good boy and absolutely knows it. 🐾
+Name: Arleen Kyle Fernandez
+Title: Sr. Strategy Manager, IoT Planning
+Body:
+  Arleen has been right in the middle of some of our adjacent portfolios' growth stories --
+  the kind of multi-product work that defined what this team could actually do. She's helped
+  push numbers that would have seemed wild just two years ago. Walk-up song: "Never Say Never"
+  by Justin Bieber. Fun fact: "once upon a time, a big cockroach kissed me" -- Arleen's exact
+  words. She has taken sensible precautions ever since. Also: her dog Coco is adorable.
 
 PART B — TRIVIA
-  Question: What is the name of Malcolm Pilgrim's dog?
-  A) Karl
-  B) Remy                     ← CORRECT
-  C) Coco
-  D) Ruff
-  Explanation: Remy is Malcolm's dog — and reportedly very aware of how good a boy he is.
+Question: What is Arleen Kyle Fernandez's most memorable fun fact?
+  A) She once found a four-leaf clover in every province she's visited
+  B) She can identify any coffee roast by taste alone
+  C) A cockroach once kissed her -- and she's never opened her mouth near a bug since  <- CORRECT
+  D) She once survived three days camping on just granola bars
+Explanation: "Once upon a time, a big cockroach kissed me!" -- Arleen's exact words.
+  She has taken sensible precautions ever since.
 
--------------------------------------------------------------------------------
-DOOR 9  |  Tue Dec 9  |  Mystery Word #7: "on"
-===============================================================================
-GOOGLE CHAT TEASER
-  🧠  "A WLS Planning strategist who keeps complex wireless work grounded in solid analysis."
+PART C — MYSTERY WORD
+Word revealed on open: brilliant
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a WLS Planning strategist who makes complex wireless work look manageable."
+
+================================================================
+DOOR 8 — Monday, December 8
+Word: person
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTE: Doors 6 & 7 (Sat Dec 6, Sun Dec 7) are skipped -- no webhook fires on weekends.
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 📡
+Teaser: The leader of WLS Planning opens his door today -- and brings a furry friend.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: the WLS Planning manager -- steady, reliable, and accompanied by Remy.
 
 PART A — SPOTLIGHT
-  Name:     Kevin Mao
-  Title:    Sr. Strategy Manager, WLS Planning
-  Body:     Kevin is a Sr. Strategy Manager on Malcolm's WLS Planning team and one of the people
-            who actually keeps the wireless strategy work grounded in something rigorous. The best
-            planning is often the kind that prevents problems before they happen — and Kevin is
-            good at that. Data in, clarity out. 📊
+Name: Malcolm Pilgrim
+Title: Manager, WLS Planning
+Body:
+  Malcolm brings the kind of calm to wireless planning that makes difficult work look routine.
+  WLS is one of the most demanding parts of the CPB portfolio -- high volume, high stakes --
+  and Malcolm navigates it without drama. That's rarer than it sounds. Walk-up song: "Self
+  Care" by Mac Miller. GOAT vacation: Kenyan Safari. Fun fact: Malcolm shares a birthday with
+  his son, and his daughter's birthday is three days later. Also: his dog Remy is a very good
+  boy.
 
 PART B — TRIVIA
-  Question: Kevin Mao is a Sr. Strategy Manager on which planning team?
-  A) IoT Planning
-  B) WLN Planning
-  C) WLS Planning             ← CORRECT
-  D) Strategy & Planning
-  Explanation: Kevin is on WLS Planning — Malcolm Pilgrim's team, handling wireless strategy.
+Question: What makes Malcolm Pilgrim's family birthday calendar uniquely chaotic?
+  A) His entire family was born in the same week in December
+  B) He shares a birthday with his son, and his daughter's is three days later  <- CORRECT
+  C) Every family member has a birthday in a different month
+  D) His birthday falls on February 29th
+Explanation: Malcolm shares a birthday with his son -- and his daughter's is three days later.
+  The birthday cake budget for that stretch must be substantial.
 
--------------------------------------------------------------------------------
-DOOR 10  |  Wed Dec 10  |  Mystery Word #8: "this"
-===============================================================================
-GOOGLE CHAT TEASER
-  📊  "A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea."
+PART C — MYSTERY WORD
+Word revealed on open: person
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a hidden gem hunter with Pocketful of Sunshine energy and the best travel
-  itinerary you've never seen."
+
+================================================================
+DOOR 9 — Tuesday, December 9
+Word: on
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🧠
+Teaser: GOAT vacation: Antarctica. Pre-game meal: McDonald's. Walk-up song: Taylor Swift. Rookie year: 2026.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a strategist whose GOAT vacation is Antarctica -- and whose pre-game meal is McDonald's.
 
 PART A — SPOTLIGHT
-  Name:     Simrit Singh
-  Title:    Sr. Strategy Manager, WLS Planning
-  Body:     Simrit keeps the wireless strategy work honest — data-driven, market-aware, never
-            flashy. Off the clock she's a dedicated traveller hunting down hidden gems with a
-            meticulously planned itinerary. Her GOAT vacation spot: Plitvice Lakes National Park
-            in Croatia. Walk-up song: "Pocketful of Sunshine" by Natasha Bedingfield. Pre-game
-            meal: tacos, followed by bubble tea. This is a person who has figured things out. 🌞
+Name: Kevin Mao
+Title: Sr. Strategy Manager, WLS Planning
+Body:
+  Kevin keeps the wireless strategy work grounded in rigorous analysis -- data in, clarity out.
+  Walk-up song: "Style" by Taylor Swift. GOAT vacation: Antarctica. Not the Maldives. Not
+  Tokyo. Antarctica. Pre-game meal: McDonald's, no notes. Rookie card year: 2026, which makes
+  the quality of his work even more impressive.
 
 PART B — TRIVIA
-  Question: What is Simrit Singh's GOAT vacation destination?
+Question: What is Kevin Mao's GOAT vacation destination?
+  A) The Maldives
+  B) Iceland
+  C) Patagonia
+  D) Antarctica  <- CORRECT
+Explanation: Antarctica. Not Cancun. Not Paris. Antarctica. Kevin Mao, everyone.
+
+PART C — MYSTERY WORD
+Word revealed on open: on
+Guess recorded in sheet.
+
+
+================================================================
+DOOR 10 — Wednesday, December 10
+Word: this
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 📊
+Teaser: A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a hidden gem hunter with Pocketful of Sunshine energy and the best travel itinerary
+  you've never seen.
+
+PART A — SPOTLIGHT
+Name: Simrit Singh
+Title: Sr. Strategy Manager, WLS Planning
+Body:
+  Simrit keeps the wireless strategy work honest -- data-driven, market-aware, never flashy.
+  Off the clock she's a dedicated traveller hunting down hidden gems with a meticulously
+  planned itinerary. Her GOAT vacation spot: Plitvice Lakes National Park in Croatia. Walk-up
+  song: "Pocketful of Sunshine" by Natasha Bedingfield. Pre-game meal: tacos, followed by
+  bubble tea. This is a person who has figured things out.
+
+PART B — TRIVIA
+Question: What is Simrit Singh's GOAT vacation destination?
   A) Santorini, Greece
   B) Bali, Indonesia
-  C) Plitvice Lakes National Park, Croatia   ← CORRECT
+  C) Plitvice Lakes National Park, Croatia  <- CORRECT
   D) The Amalfi Coast, Italy
-  Explanation: Plitvice Lakes National Park in Croatia — a genuinely stunning choice, and
-               exactly the kind of hidden gem Simrit seeks out.
+Explanation: Plitvice Lakes National Park in Croatia -- a genuinely stunning choice, and
+  exactly the kind of hidden gem Simrit seeks out.
 
--------------------------------------------------------------------------------
-DOOR 11  |  Thu Dec 11  |  Mystery Word #9: "CPB"
-===============================================================================
-GOOGLE CHAT TEASER
-  🌐  "Someone who swam at the edge of Victoria Falls — then bungee jumped the same day.
-       It's been spreadsheets and safe bets ever since."
+PART C — MYSTERY WORD
+Word revealed on open: this
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: someone who swam at the lip of Victoria Falls — then bungee jumped
-  the same afternoon."
+
+================================================================
+DOOR 11 — Thursday, December 11
+Word: CPB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🌐
+Teaser: Someone who swam at the edge of Victoria Falls -- then bungee jumped the same day.
+  It's been spreadsheets and safe bets ever since.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: someone who swam at the lip of Victoria Falls -- then bungee jumped the same afternoon.
 
 PART A — SPOTLIGHT
-  Name:     Tyler Makhuza
-  Title:    Manager, WLN Planning
-  Body:     Tyler once swam in Devil's Pool at the very edge of Victoria Falls — then bungee
-            jumped the same afternoon. His words: "it's been spreadsheets and safe bets ever
-            since." Walk-up song: "Viva la Vida." On big days he runs on adrenaline and coffee —
-            no pre-game meal required. The WLN team had one of its best years ever in 2026, and
-            Tyler creates the kind of environment where good ideas surface and actually get done. ☕
+Name: Tyler Makhuza
+Title: Manager, WLN Planning
+Body:
+  Tyler once swam in Devil's Pool at the very edge of Victoria Falls -- then bungee jumped
+  the same afternoon. His words: "it's been spreadsheets and safe bets ever since." Walk-up
+  song: "Viva la Vida." On big days he runs on adrenaline and coffee -- no pre-game meal
+  required. The WLN team had one of its best years ever in 2026, and Tyler creates the kind
+  of environment where good ideas surface and actually get done.
 
 PART B — TRIVIA
-  Question: After swimming at the lip of Victoria Falls, what did Tyler Makhuza do the same day?
+Question: After swimming at the lip of Victoria Falls, what did Tyler Makhuza do the same day?
   A) Took a helicopter tour
   B) Went zip-lining
-  C) Bungee jumped             ← CORRECT
+  C) Bungee jumped  <- CORRECT
   D) Went straight back to the hotel
-  Explanation: Tyler bungee jumped the same day — after already swimming in Devil's Pool at the
-               edge of Victoria Falls. It's been spreadsheets and safe bets ever since.
+Explanation: Tyler bungee jumped the same day -- after already swimming in Devil's Pool at
+  the edge of Victoria Falls. It's been spreadsheets and safe bets ever since.
 
--------------------------------------------------------------------------------
-DOOR 12  |  Fri Dec 12  |  Mystery Word #10: "team"
-===============================================================================
-GOOGLE CHAT TEASER
-  🔍  "Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones."
+PART C — MYSTERY WORD
+Word revealed on open: CPB
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: someone with a perfect sense of direction in cities she's never visited —
-  and a talent for getting lost at home."
+
+================================================================
+DOOR 12 — Friday, December 12
+Word: team
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🔍
+Teaser: Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: someone with a perfect sense of direction in cities she's never visited --
+  and a talent for getting lost at home.
 
 PART A — SPOTLIGHT
-  Name:     Cindy Ma
-  Title:    Sr. Market Intelligence Manager, WLN Planning
-  Body:     Everyone else is a Sr. Strategy Manager. Cindy is a Sr. Market Intelligence Manager —
-            and that distinction actually means something. She brings the external view: what
-            competitors are doing, what the market is signalling, what the data says about where
-            things are heading. Fun fact: Cindy has an extraordinary sense of direction in cities
-            she's never visited before — but somehow manages to get lost in places she knows well.
-            GOAT vacation: Machu Picchu. Walk-up song: "The Nights." 🗺️
+Name: Cindy Ma
+Title: Sr. Market Intelligence Manager, WLN Planning
+Body:
+  Everyone else is a Sr. Strategy Manager. Cindy is a Sr. Market Intelligence Manager -- and
+  that distinction actually means something. She brings the external view: what competitors
+  are doing, what the market is signalling, what the data says about where things are heading.
+  Fun fact: Cindy has an extraordinary sense of direction in cities she's never visited before
+  -- but somehow manages to get lost in places she knows well. GOAT vacation: Machu Picchu.
+  Walk-up song: "The Nights."
 
 PART B — TRIVIA
-  Question: What is Cindy Ma's curious navigation quirk?
+Question: What is Cindy Ma's curious navigation quirk?
   A) Gets lost everywhere equally
-  B) Perfect sense of direction in unfamiliar cities, but gets lost in familiar ones   ← CORRECT
+  B) Perfect sense of direction in unfamiliar cities, but gets lost in familiar ones  <- CORRECT
   C) Can only navigate using food landmarks
   D) Needs music playing to navigate correctly
-  Explanation: Perfect sense of direction in cities she's never visited — but gets lost in
-               places she knows well. Cindy contains multitudes.
+Explanation: Perfect sense of direction in cities she's never visited -- but gets lost in
+  places she knows well. Cindy contains multitudes.
 
--------------------------------------------------------------------------------
-DOOR 15  |  Mon Dec 15  |  Mystery Word #11: "for"
-===============================================================================
-GOOGLE CHAT TEASER
-  🚀  "Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching
-       something grow from almost nothing."
+PART C — MYSTERY WORD
+Word revealed on open: team
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: someone who grew up in a house surrounded by rice paddy farms — and knows
-  how to watch something grow."
+
+================================================================
+DOOR 15 — Monday, December 15
+Word: for
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTE: Doors 13 & 14 (Sat Dec 13, Sun Dec 14) are skipped -- no webhook fires on weekends.
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🚀
+Teaser: Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching
+  something grow from almost nothing.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: someone who grew up in a house surrounded by rice paddy farms -- and knows
+  how to watch something grow.
 
 PART A — SPOTLIGHT
-  Name:     Windy Wijaya
-  Title:    Manager, IoT Planning
-  Body:     Windy grew up in a house surrounded by rice paddy farms — which perhaps explains the
-            patience and perspective it takes to watch something grow from almost nothing into
-            something remarkable. Under her leadership, a 25,000-connection program became a
-            667,000+ connection story in just two years. Walk-up song: "Black Swan." GOAT
-            vacation: Tokyo. Pre-game meal: noodle. Home turf: Port Moody. 🌾
+Name: Windy Wijaya
+Title: Manager, IoT Planning
+Body:
+  Windy grew up in a house surrounded by rice paddy farms -- which perhaps explains the
+  patience and perspective it takes to watch something grow from almost nothing into something
+  remarkable. Under her leadership, a 25,000-connection program became a 667,000+ connection
+  story in just two years. Walk-up song: "Black Swan." GOAT vacation: Tokyo. Pre-game meal:
+  noodle. Home turf: Port Moody.
 
 PART B — TRIVIA
-  Question: What unique setting did Windy Wijaya grow up around?
+Question: What unique setting did Windy Wijaya grow up around?
   A) A coastal fishing village
   B) A mountain tea plantation
-  C) A house surrounded by rice paddy farms   ← CORRECT
+  C) A house surrounded by rice paddy farms  <- CORRECT
   D) A city night market district
-  Explanation: Windy grew up in a house surrounded by rice paddy farms — excellent context for
-               someone who knows how to grow something from scratch.
+Explanation: Windy grew up in a house surrounded by rice paddy farms -- excellent context
+  for someone who knows how to grow something from scratch.
 
--------------------------------------------------------------------------------
-DOOR 16  |  Tue Dec 16  |  Mystery Word #12: "an"
-===============================================================================
-GOOGLE CHAT TEASER
-  💡  "Constantly snacking. Has a cat with an official job title. Asked a question in November
-       nobody's stopped thinking about."
+PART C — MYSTERY WORD
+Word revealed on open: for
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: the presenter who asked a question the team is still thinking about —
-  and her cat has an official job title."
+
+================================================================
+DOOR 16 — Tuesday, December 16
+Word: an
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 💡
+Teaser: Constantly snacking. Has a cat with an official job title. Asked a question in November
+  nobody's stopped thinking about.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: the presenter who asked a question the team is still thinking about --
+  and her cat has an official job title.
 
 PART A — SPOTLIGHT
-  Name:     Angie Panah
-  Title:    Sr. Strategy Manager, WLN Planning
-  Body:     At the November 26 Toronto meeting, Angie stood up and asked: what if month-end
-            checked itself? Not hypothetically — she had actually thought it through. The room
-            got quiet in the good way. Fun fact: Angie is constantly snacking or eating something.
-            Her cat Ms Mew has taken full professional advantage of this — serving as Senior Snack
-            Strategic Advisor, aggressively lobbying for a third breakfast, and conducting ongoing
-            bowl-depth audits. Walk-up song: "Mi Chico" by DJ Goja. Home turf: Nun's Island. 🐱
+Name: Angie Panah
+Title: Sr. Strategy Manager, WLN Planning
+Body:
+  At the November 26 Toronto meeting, Angie stood up and asked: what if month-end checked
+  itself? Not hypothetically -- she had actually thought it through. The room got quiet in
+  the good way. Fun fact: Angie is constantly snacking or eating something. Her cat Ms Mew
+  has taken full professional advantage of this -- serving as Senior Snack Strategic Advisor,
+  aggressively lobbying for a third breakfast, and conducting ongoing bowl-depth audits.
+  Walk-up song: "Mi Chico" by DJ Goja. Home turf: Nun's Island.
 
 PART B — TRIVIA
-  Question: What is Ms Mew's official job title?
+Question: What is Ms Mew's official job title?
   A) Chief Treat Acquisition Officer
   B) Director of Feline Operations
-  C) Senior Snack Strategic Advisor   ← CORRECT
+  C) Senior Snack Strategic Advisor  <- CORRECT
   D) VP of Nap Compliance
-  Explanation: Senior Snack Strategic Advisor — a title Ms Mew takes very seriously, especially
-               the part about lobbying for a third breakfast.
+Explanation: Senior Snack Strategic Advisor -- a title Ms Mew takes very seriously, especially
+  the part about lobbying for a third breakfast.
 
--------------------------------------------------------------------------------
-DOOR 17  |  Wed Dec 17  |  Mystery Word #13: "unforgettable"
-===============================================================================
-GOOGLE CHAT TEASER
-  🌺  "Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012."
+PART C — MYSTERY WORD
+Word revealed on open: an
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "Behind this door: a strategist whose name means Dream — and whose walk-up song is
-  When Doves Cry."
+
+================================================================
+DOOR 17 — Wednesday, December 17
+Word: unforgettable
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🌺
+Teaser: Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012.
+
+CALENDAR DOOR
+Calendar Teaser: Behind this door: a strategist whose name means Dream -- and whose walk-up song is When Doves Cry.
 
 PART A — SPOTLIGHT
-  Name:     Sapna Datta
-  Title:    Sr. Strategy Manager, IoT Planning
-  Body:     Sapna has been part of the IoT connection story from the inside — the kind of work
-            that shows up in the numbers but rarely gets called out by name. Getting from 25,000
-            to 667,000+ connections is a headline, but behind that headline is a lot of careful
-            strategy work, and Sapna's been contributing to it since her rookie year: 2012.
-            Fun fact: her name means Dream. Walk-up song: "When Doves Cry" by Prince. GOAT
-            vacation: Hawaii. Home turf: Vaughan, ON. 🕊️
+Name: Sapna Datta
+Title: Sr. Strategy Manager, IoT Planning
+Body:
+  Sapna has been part of the IoT connection story from the inside -- the kind of work that
+  shows up in the numbers but rarely gets called out by name. Getting from 25,000 to 667,000+
+  connections is a headline, but behind that headline is a lot of careful strategy work, and
+  Sapna's been contributing to it since her rookie year: 2012. Fun fact: her name means Dream.
+  Walk-up song: "When Doves Cry" by Prince. GOAT vacation: Hawaii. Home turf: Vaughan, ON.
 
 PART B — TRIVIA
-  Question: What does Sapna Datta's name mean?
+Question: What does Sapna Datta's name mean?
   A) Star
   B) Joy
-  C) Dream                    ← CORRECT
+  C) Dream  <- CORRECT
   D) Light
-  Explanation: Sapna means Dream — and her walk-up song is "When Doves Cry" by Prince,
-               which only adds to the mystique.
+Explanation: Sapna means Dream -- and her walk-up song is "When Doves Cry" by Prince,
+  which only adds to the mystique.
 
--------------------------------------------------------------------------------
-DOOR 18  |  Thu Dec 18  |  Mystery Word #14: "year!"
-===============================================================================
-GOOGLE CHAT TEASER
-  🎄  "The final door. The last word. The full 14-word message is now complete. Open it."
+PART C — MYSTERY WORD
+Word revealed on open: unforgettable
+Guess recorded in sheet.
 
-CALENDAR TEASER
-  "The final door. The last word. The complete 14-word thank-you message. Open it."
+
+================================================================
+DOOR 18 — Thursday, December 18
+Word: year!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOOGLE CHAT WEBHOOK (fires 1:30 PM PT)
+Emoji: 🎄
+Teaser: The final door. The last word. The full 14-word message is now complete. Open it.
+
+CALENDAR DOOR
+Calendar Teaser: The final door. The last word. The complete 14-word thank-you message. Open it.
 
 PART A — SPOTLIGHT
-  Name:     🎄 That's the whole message.
-  Subtitle: From the CPB S&P leadership team
-  Body:     That's the message. All 14 words, all 14 doors, all 14 people on this team.
+Name: That's the whole message.
+Subtitle: From the CPB S&P leadership team
+Body:
+  That's the message. All 14 words, all 14 doors, all 14 people on this team.
 
-            This team went from 25,000 to 667,197 connections. You delivered three major team
-            meetings, presented to leadership, automated month-end, did a scavenger hunt in
-            Toronto, and still had time to introduce your pets to the whole group.
+  This team went from 25,000 to 667,197 connections. You delivered three major team meetings,
+  presented to leadership, automated month-end, did a scavenger hunt in Toronto, and still
+  had time to introduce your pets to the whole group.
 
-            It's been a genuinely unforgettable year. ❤️
+  It's been a genuinely unforgettable year.
 
 PART B — TRIVIA
-  Question: How many connections did the CPB team reach by the end of 2026?
+Question: How many connections did the CPB team reach by the end of 2026?
   A) 212,843
   B) 450,000
-  C) 667,197                  ← CORRECT
+  C) 667,197  <- CORRECT
   D) 750,000
-  Explanation: 667,197 connections — the number that capped off two extraordinary years of
-               work by an extraordinary team.
+Explanation: 667,197 connections -- the number that capped off two extraordinary years of
+  work by an extraordinary team.
 
-===============================================================================
-THE 14-WORD MESSAGE (revealed Dec 21 at 9 AM PT via Google Chat)
-===============================================================================
+PART C — MYSTERY WORD
+Word revealed on open: year!
+Guess recorded in sheet.
 
+
+================================================================
+FINALE — Sunday, December 21 (9:00 AM PT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A second Google Chat message fires on Dec 21 (intentionally on a weekend -- it's a special
+post, not a door). It fetches everyone's accumulated guesses from the Google Sheet and posts
+a scorecard showing:
+
+  -- The full 14-word message in green
+  -- Each participant's reconstructed message (using their guesses, or "--" for missing days)
+  -- A score out of 14 (Day 1 "Thank" is pre-revealed and auto-counted correct for everyone)
+
+The complete message:
   "Thank you to every brilliant person on this CPB team for an unforgettable year!"
 
-  Word  1  (Dec 1)   Thank          Jonathan Hu
-  Word  2  (Dec 2)   you            Jonathan Lum
-  Word  3  (Dec 3)   to             Kyle Sakaguchi
-  Word  4  (Dec 4)   every          Kaitlyne MacPherson
-  Word  5  (Dec 5)   brilliant      Arleen Kyle Fernandez
-  Word  6  (Dec 8)   person         Malcolm Pilgrim
-  Word  7  (Dec 9)   on             Kevin Mao
-  Word  8  (Dec 10)  this           Simrit Singh
-  Word  9  (Dec 11)  CPB            Tyler Makhuza
-  Word 10  (Dec 12)  team           Cindy Ma
-  Word 11  (Dec 15)  for            Windy Wijaya
-  Word 12  (Dec 16)  an             Angie Panah
-  Word 13  (Dec 17)  unforgettable  Sapna Datta
-  Word 14  (Dec 18)  year!          Finale
-
-===============================================================================
+================================================================
+END OF VALIDATION DOCUMENT
+Generated: December 2026
+================================================================

@@ -67,13 +67,13 @@ jobs:
 
           # ── Teaser copy for each door (without spoiling trivia answer or word) ──
           case "$DAY" in
-            1)  EMOJI="📈";  TEASER="A Sr. Strategy Manager who made dashboards look like art at the July AMA." ;;
+            1)  EMOJI="📈";  TEASER="A Sr. Strategy Manager who made dashboards look like art at the July team meeting." ;;
             2)  EMOJI="🎰";  TEASER="A CPB team member won a major TV game show." ;;
             3)  EMOJI="⭐";  TEASER="A cross-functional strategist who keeps complex initiatives on track — and has a famous dog." ;;
             4)  EMOJI="🌟";  TEASER="A WLN standout who had one of the strongest individual years on the team — and two very photogenic pets." ;;
             5)  EMOJI="💫";  TEASER="A multi-product strategist at the centre of the connection growth story — and owner of one cute furry friend." ;;
             8)  EMOJI="📡";  TEASER="The leader of WLS Planning opens his door today — and brings a furry friend." ;;
-            9)  EMOJI="🧠";  TEASER="A WLS Planning strategist who keeps complex wireless work grounded in solid analysis." ;;
+            9)  EMOJI="🧠";  TEASER="GOAT vacation: Antarctica. Pre-game meal: McDonald's. Walk-up song: Taylor Swift. Rookie year: 2026." ;;
             10) EMOJI="📊";  TEASER="A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea." ;;
             11) EMOJI="🌐";  TEASER="Someone who swam at the edge of Victoria Falls — then bungee jumped the same day. It's been spreadsheets and safe bets ever since." ;;
             12) EMOJI="🔍";  TEASER="Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones." ;;

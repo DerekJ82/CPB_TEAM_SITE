@@ -14,13 +14,13 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Jonathan Hu',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: 'Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to look at. At the July 2026 team meeting he presented his dashboard work and genuinely got the room leaning forward — which is not a small feat for a planning meeting! 🧠'
+      body: 'Jonathan is one of those rare planners who makes a dense dashboard actually enjoyable to look at. At the July 2026 team meeting he presented his dashboard work and genuinely got the room leaning forward — which is not a small feat for a planning meeting. Walk-up song: "All-Star" by Smash Mouth. Fun fact: Jonathan almost became an American Citizen on two separate occasions. Very happy to be in Canada. 🧠'
     },
     trivia: {
-      question: 'At which 2026 CPB meeting did Jonathan Hu present his dashboard work?',
-      options: ['April Innovation Meeting', 'June Growth Meeting', 'July Team Meeting', 'November Toronto Meeting'],
-      answer: 2,
-      explanation: 'Jonathan presented at the <strong>July 2026 Team Meeting</strong> — and by all accounts, the dashboards were excellent.'
+      question: 'What is Jonathan Hu\'s baseball card fun fact?',
+      options: ['He once drove across Canada in a weekend', 'He almost became an American Citizen on two separate occasions', 'He holds a black belt in taekwondo', 'He once ran a marathon on three hours of sleep'],
+      answer: 1,
+      explanation: 'Jonathan almost became an <strong>American Citizen</strong> — twice. Very happy to be in Canada. 🍁'
     },
     word: 'Thank'
   },
@@ -48,13 +48,13 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Kyle Sakaguchi',
       subtitle: 'Sr. Strategy Manager, CPB S&P',
-      body: 'Kyle does a lot of the work that doesn\'t fit cleanly into any one team\'s lane — complex, cross-functional stuff that requires knowing how the whole machine works. If a tricky initiative got done this year, Kyle was probably involved somewhere. Also: his dog is named Karl. Karl is excellent. Karl would like you to know this. 🐾'
+      body: 'Kyle does a lot of the work that doesn\'t fit cleanly into any one team\'s lane — complex, cross-functional stuff that requires knowing how the whole machine works. If a tricky initiative got done this year, Kyle was probably involved somewhere. Walk-up song: "Burn It to the Ground." Fun fact: Kyle witnessed the Blue Jays win and lose a World Series in person — both sides of history. Also: his dog is named Karl. 🐾'
     },
     trivia: {
-      question: 'What is the name of Kyle Sakaguchi\'s dog?',
-      options: ['Remy', 'Coco', 'Karl', 'Ruff'],
+      question: 'What is Kyle Sakaguchi\'s baseball card fun fact?',
+      options: ['He once hit a hole-in-one at St Andrews Links', 'He\'s hiked every major trail in Bromont QC', 'He witnessed the Blue Jays win and lose a World Series in person', 'He once caught a foul ball at three consecutive games'],
       answer: 2,
-      explanation: '<strong>Karl</strong> is Kyle\'s dog — and an honorary member of the CPB pet roster.'
+      explanation: 'Kyle witnessed the <strong>Blue Jays win and lose a World Series in person</strong> — both sides of the coin, in the building.'
     },
     word: 'to'
   },
@@ -65,13 +65,13 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Kaitlyne MacPherson',
       subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: 'Kaitlyne is on the WLN Planning team and had a genuinely standout year in 2026 — the kind of year where her work quietly showed up in some of the team\'s strongest outputs. She\'s also the proud owner of <strong>Adora &amp; Vida</strong>. If you haven\'t seen their photos, that is a gap worth fixing immediately. 🐾'
+      body: 'Kaitlyne had a genuinely standout year in 2026 — the kind of year where her work quietly showed up in some of the team\'s strongest outputs. Walk-up song: "Believer" by Imagine Dragons. GOAT vacation: Greece. Fun fact: she has stood under and on top of 12.5 million year old boulders. This is apparently just something Kaitlyne does. Also: she\'s the proud owner of <strong>Adora &amp; Vida</strong>. 🐾'
     },
     trivia: {
-      question: 'What are the names of Kaitlyne MacPherson\'s two pets?',
-      options: ['Remy & Karl', 'Adora & Vida', 'Coco & Ruff', 'Vida & Coco'],
-      answer: 1,
-      explanation: '<strong>Adora &amp; Vida</strong> — two beloved members of the extended CPB family.'
+      question: 'What is Kaitlyne MacPherson\'s most random fun fact?',
+      options: ['She\'s hiked every UNESCO World Heritage Site in Europe', 'She can name every country\'s capital from memory', 'She\'s stood under and on top of 12.5 million year old boulders', 'She has completed the Camino de Santiago twice'],
+      answer: 2,
+      explanation: 'Kaitlyne has stood under <em>and</em> on top of <strong>12.5 million year old boulders</strong>. As random fun facts go, that\'s hard to top.'
     },
     word: 'every'
   },
@@ -82,13 +82,13 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Arleen Kyle Fernandez',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Arleen has been right in the middle of some of our adjacent portfolios\' growth stories — the kind of multi-product work that defined what this team could actually do. She\'s helped push numbers that would have seemed wild just two years ago. Also: her dog Coco is adorable. 🐾'
+      body: 'Arleen has been right in the middle of some of our adjacent portfolios\' growth stories — the kind of multi-product work that defined what this team could actually do. She\'s helped push numbers that would have seemed wild just two years ago. Walk-up song: "Never Say Never" by Justin Bieber. Fun fact: "once upon a time, a big cockroach kissed me" — Arleen\'s exact words. She has taken sensible precautions ever since. Also: her dog Coco is adorable. 🐾'
     },
     trivia: {
-      question: 'What is the name of Arleen Kyle Fernandez\'s pet?',
-      options: ['Ruff', 'Karl', 'Remy', 'Coco'],
-      answer: 3,
-      explanation: '<strong>Coco</strong> is Arleen\'s dog — and firmly in the CPB pet Hall of Fame.'
+      question: 'What is Arleen Kyle Fernandez\'s most memorable fun fact?',
+      options: ['She once found a four-leaf clover in every province she\'s visited', 'She can identify any coffee roast by taste alone', 'A cockroach once kissed her — and she\'s never opened her mouth near a bug since', 'She once survived three days camping on just granola bars'],
+      answer: 2,
+      explanation: '"Once upon a time, a big cockroach kissed me!" — <strong>Arleen\'s exact words.</strong> She has taken sensible precautions ever since.'
     },
     word: 'brilliant'
   },
@@ -99,30 +99,30 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Malcolm Pilgrim',
       subtitle: 'Manager, WLS Planning',
-      body: 'Malcolm brings the kind of calm to wireless planning that makes difficult work look routine. WLS is one of the most demanding parts of the CPB portfolio — high volume, high stakes — and Malcolm navigates it without drama. That\'s rarer than it sounds. Also, his dog Remy is a very good boy and absolutely knows it. 🐾'
+      body: 'Malcolm brings the kind of calm to wireless planning that makes difficult work look routine. WLS is one of the most demanding parts of the CPB portfolio — high volume, high stakes — and Malcolm navigates it without drama. That\'s rarer than it sounds. Walk-up song: "Self Care" by Mac Miller. GOAT vacation: Kenyan Safari. Fun fact: Malcolm shares a birthday with his son, and his daughter\'s birthday is three days later. Also: his dog Remy is a very good boy. 🐾'
     },
     trivia: {
-      question: 'What is the name of Malcolm Pilgrim\'s dog?',
-      options: ['Karl', 'Remy', 'Coco', 'Ruff'],
+      question: 'What makes Malcolm Pilgrim\'s family birthday calendar uniquely chaotic?',
+      options: ['His entire family was born in the same week in December', 'He shares a birthday with his son, and his daughter\'s is three days later', 'Every family member has a birthday in a different month', 'His birthday falls on February 29th'],
       answer: 1,
-      explanation: '<strong>Remy</strong> is Malcolm\'s dog — and reportedly very aware of how good a boy he is.'
+      explanation: 'Malcolm shares a birthday with his son — and his daughter\'s is <strong>three days later</strong>. The birthday cake budget for that stretch must be substantial.'
     },
     word: 'person'
   },
   {
     day: 9,
     emoji: '🧠',
-    teaser: 'Behind this door: a WLS Planning strategist who makes complex wireless work look manageable.',
+    teaser: 'Behind this door: a strategist whose GOAT vacation is Antarctica — and whose pre-game meal is McDonald\'s.',
     spotlight: {
       title: 'Kevin Mao',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: 'Kevin is a Sr. Strategy Manager on Malcolm\'s WLS Planning team and one of the people who actually keeps the wireless strategy work grounded in something rigorous. The best planning is often the kind that prevents problems before they happen — and Kevin is good at that. Data in, clarity out. 📊'
+      body: 'Kevin keeps the wireless strategy work grounded in rigorous analysis — data in, clarity out. Walk-up song: "Style" by Taylor Swift. GOAT vacation: Antarctica. Not the Maldives. Not Tokyo. Antarctica. Pre-game meal: McDonald\'s, no notes. Rookie card year: 2026, which makes the quality of his work even more impressive. 🍟'
     },
     trivia: {
-      question: 'Kevin Mao is a Sr. Strategy Manager on which planning team?',
-      options: ['IoT Planning', 'WLN Planning', 'WLS Planning', 'Strategy & Planning'],
-      answer: 2,
-      explanation: 'Kevin is on <strong>WLS Planning</strong> — Malcolm Pilgrim\'s team, handling wireless strategy.'
+      question: 'What is Kevin Mao\'s GOAT vacation destination?',
+      options: ['The Maldives', 'Iceland', 'Patagonia', 'Antarctica'],
+      answer: 3,
+      explanation: '<strong>Antarctica.</strong> Not Cancún. Not Paris. Antarctica. Kevin Mao, everyone.'
     },
     word: 'on'
   },
