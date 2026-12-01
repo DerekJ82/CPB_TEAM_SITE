@@ -68,17 +68,17 @@ jobs:
           # ── Teaser copy for each door (without spoiling trivia answer or word) ──
           case "$DAY" in
             1)  EMOJI="📈";  TEASER="A Sr. Strategy Manager who made dashboards look like art at the July AMA." ;;
-            2)  EMOJI="🐾";  TEASER="The CPB team's most beloved member makes an appearance. Hint: four paws, zero spreadsheets." ;;
-            3)  EMOJI="🎰";  TEASER="A TV game show legend on the IoT team. His walk-up song is Jungle. His win is legendary." ;;
-            4)  EMOJI="🚀";  TEASER="The number that launched a two-year growth story — and started everything." ;;
-            5)  EMOJI="⭐";  TEASER="A Sr. Strategy Manager known for bridging strategy and delivery — and a famous CPB pet." ;;
+            2)  EMOJI="🎰";  TEASER="A CPB team member won a major TV game show. We will never stop talking about it." ;;
+            3)  EMOJI="⭐";  TEASER="A cross-functional strategist who keeps complex initiatives on track — and has a famous dog." ;;
+            4)  EMOJI="🌟";  TEASER="A WLN standout who had one of the strongest individual years on the team — and two very photogenic pets." ;;
+            5)  EMOJI="💫";  TEASER="An IoT strategist at the centre of the connection growth story — and owner of one very famous dog." ;;
             8)  EMOJI="📡";  TEASER="The leader of WLS Planning opens his door today — and brings a furry friend." ;;
-            9)  EMOJI="🌐";  TEASER="The WLN Planning leader whose team had one of the strongest years in 2026." ;;
-            10) EMOJI="🌐";  TEASER="The IoT team leader whose portfolio drove the connection growth story of the decade." ;;
-            11) EMOJI="💡";  TEASER="The November 26 presenter who made us ask: what if month-end checked itself?" ;;
-            12) EMOJI="📊";  TEASER="A milestone that proved the KDDI addition was a genuine game-changer." ;;
-            15) EMOJI="🐾";  TEASER="Furry Friends Friday — the extended CPB family (four-legged edition)." ;;
-            16) EMOJI="🗺️";  TEASER="A city, a gathering, a land acknowledgement, and a legendary scavenger hunt." ;;
+            9)  EMOJI="🧠";  TEASER="A WLS Planning strategist who keeps complex wireless work grounded in solid analysis." ;;
+            10) EMOJI="📊";  TEASER="One of three Sr. Strategy Managers on the WLS team — keeping the wireless machine running." ;;
+            11) EMOJI="🌐";  TEASER="The leader of WLN Planning — whose team had one of the strongest years in CPB history." ;;
+            12) EMOJI="🔍";  TEASER="The team's market intelligence expert — the one title that sets her apart from every other Sr. Manager." ;;
+            15) EMOJI="🚀";  TEASER="The IoT team leader whose portfolio drove the connection growth story of the decade." ;;
+            16) EMOJI="💡";  TEASER="A WLN Planning strategist who stood up at the November meeting and asked a question the team is still thinking about." ;;
             17) EMOJI="💫";  TEASER="A frontline IoT strategist and proud owner of one of the team's famous pets." ;;
             18) EMOJI="🎄";  TEASER="The final door. The last word. The full 14-word message is now complete. Open it." ;;
           esac
