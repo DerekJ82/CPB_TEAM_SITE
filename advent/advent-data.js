@@ -129,102 +129,102 @@ const ADVENT_DATA = [
   {
     day: 10,
     emoji: '📊',
-    teaser: 'Behind this door: a WLS Planning strategist keeping the wireless machine running smoothly.',
+    teaser: 'Behind this door: a hidden gem hunter with Pocketful of Sunshine energy and the best travel itinerary you\'ve never seen.',
     spotlight: {
       title: 'Simrit Singh',
       subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: 'Simrit keeps the wireless strategy work honest — in a space where the data can go in a lot of directions, she\'s one of the people who makes sure the analysis lines up with what\'s actually happening in the market. Consistently solid, never flashy, exactly the kind of work that keeps everything else on track. 📡'
+      body: 'Simrit keeps the wireless strategy work honest — data-driven, market-aware, never flashy. Off the clock she\'s a dedicated traveller hunting down hidden gems with a meticulously planned itinerary. Her GOAT vacation spot: Plitvice Lakes National Park in Croatia. Walk-up song: "Pocketful of Sunshine" by Natasha Bedingfield. Pre-game meal: tacos, followed by bubble tea. This is a person who has figured things out. 🌞'
     },
     trivia: {
-      question: 'Simrit Singh is a Sr. Strategy Manager on which planning team?',
-      options: ['WLN Planning', 'IoT Planning', 'Strategy & Planning', 'WLS Planning'],
-      answer: 3,
-      explanation: 'Simrit is on <strong>WLS Planning</strong> — one of three Sr. Strategy Managers on Malcolm Pilgrim\'s team.'
+      question: 'What is Simrit Singh\'s GOAT vacation destination?',
+      options: ['Santorini, Greece', 'Bali, Indonesia', 'Plitvice Lakes National Park, Croatia', 'The Amalfi Coast, Italy'],
+      answer: 2,
+      explanation: '<strong>Plitvice Lakes National Park in Croatia</strong> — a genuinely stunning choice, and exactly the kind of hidden gem Simrit seeks out.'
     },
     word: 'this'
   },
   {
     day: 11,
     emoji: '🌐',
-    teaser: 'Behind this door: the WLN Planning manager whose team had one of the strongest years on record.',
+    teaser: 'Behind this door: someone who swam at the lip of Victoria Falls — then bungee jumped the same afternoon.',
     spotlight: {
       title: 'Tyler Makhuza',
       subtitle: 'Manager, WLN Planning',
-      body: 'Tyler doesn\'t need to be the loudest person in the room to have an outsized impact — which is a genuinely rare quality in a manager. The WLN team had one of its best years ever in 2026, and a big part of that is because Tyler creates the kind of environment where good ideas can surface and actually get done. 💡'
+      body: 'Tyler once swam in Devil\'s Pool at the very edge of Victoria Falls — then bungee jumped the same afternoon. His words: "it\'s been spreadsheets and safe bets ever since." Walk-up song: "Viva la Vida." On big days he runs on adrenaline and coffee — no pre-game meal required. The WLN team had one of its best years ever in 2026, and Tyler creates the kind of environment where good ideas surface and actually get done. ☕'
     },
     trivia: {
-      question: 'Which of these team members is NOT part of Tyler Makhuza\'s WLN Planning team?',
-      options: ['Cindy Ma', 'Angie Panah', 'Kaitlyne MacPherson', 'Arleen Kyle Fernandez'],
-      answer: 3,
-      explanation: '<strong>Arleen Kyle Fernandez</strong> is on IoT Planning (Windy\'s team), not WLN. Cindy, Angie, and Kaitlyne are Tyler\'s crew.'
+      question: 'After swimming at the lip of Victoria Falls, what did Tyler Makhuza do the same day?',
+      options: ['Took a helicopter tour', 'Went zip-lining', 'Bungee jumped', 'Went straight back to the hotel'],
+      answer: 2,
+      explanation: 'Tyler <strong>bungee jumped</strong> the same day — after already swimming in Devil\'s Pool at the edge of Victoria Falls. It\'s been spreadsheets and safe bets ever since.'
     },
     word: 'CPB'
   },
   {
     day: 12,
     emoji: '🔍',
-    teaser: 'Behind this door: the team\'s market intelligence expert — a title that sets her apart.',
+    teaser: 'Behind this door: someone with a perfect sense of direction in cities she\'s never visited — and a talent for getting lost at home.',
     spotlight: {
       title: 'Cindy Ma',
       subtitle: 'Sr. Market Intelligence Manager, WLN Planning',
-      body: 'Everyone else is a Sr. Strategy Manager. Cindy is a Sr. <strong>Market Intelligence</strong> Manager — and that distinction actually means something. She brings the external view: what competitors are doing, what the market is signalling, what the data says about where things are heading. That perspective is genuinely rare, and she\'s built a real edge in knowing where to look. 🌟'
+      body: 'Everyone else is a Sr. Strategy Manager. Cindy is a Sr. <strong>Market Intelligence</strong> Manager — and that distinction actually means something. She brings the external view: what competitors are doing, what the market is signalling, what the data says about where things are heading. Fun fact: Cindy has an extraordinary sense of direction in cities she\'s never visited before — but somehow manages to get lost in places she knows well. GOAT vacation: Machu Picchu. Walk-up song: "The Nights." 🗺️'
     },
     trivia: {
-      question: 'What is Cindy Ma\'s specific job title?',
-      options: ['Sr. Strategy Manager', 'Sr. Market Research Manager', 'Sr. Market Intelligence Manager', 'Sr. Business Intelligence Manager'],
-      answer: 2,
-      explanation: 'Cindy\'s title is <strong>Sr. Market Intelligence Manager</strong> — the only one on the team, and a distinction she\'s earned.'
+      question: 'What is Cindy Ma\'s curious navigation quirk?',
+      options: ['Gets lost everywhere equally', 'Perfect sense of direction in unfamiliar cities, but gets lost in familiar ones', 'Can only navigate using food landmarks', 'Needs music playing to navigate correctly'],
+      answer: 1,
+      explanation: '<strong>Perfect sense of direction in cities she\'s never visited — but gets lost in places she knows well.</strong> Cindy contains multitudes.'
     },
     word: 'team'
   },
   {
     day: 15,
     emoji: '🚀',
-    teaser: 'Behind this door: the leader of the IoT team that drove the connection growth story of the decade.',
+    teaser: 'Behind this door: someone who grew up in a house surrounded by rice paddy farms — and knows how to watch something grow.',
     spotlight: {
       title: 'Windy Wijaya',
       subtitle: 'Manager, IoT Planning',
-      body: 'Windy leads the IoT team that took a 25,000-connection program and turned it into a 667,000+ connection story in just two years. That doesn\'t happen by accident — it happens when someone creates the right conditions for people to do their best work, and that\'s exactly what Windy does. It\'s one of the better CPB stories of the decade. 🌟'
+      body: 'Windy grew up in a house surrounded by rice paddy farms — which perhaps explains the patience and perspective it takes to watch something grow from almost nothing into something remarkable. Under her leadership, a 25,000-connection program became a 667,000+ connection story in just two years. Walk-up song: "Black Swan." GOAT vacation: Tokyo. Pre-game meal: noodle. Home turf: Port Moody. 🌾'
     },
     trivia: {
-      question: 'Under Windy\'s leadership, approximately how many connections did the IoT team reach?',
-      options: ['100,000', '350,000', '500,000', '667,000+'],
-      answer: 3,
-      explanation: 'The IoT team reached <strong>667,000+ connections</strong> — growing from 25,000 at launch in just over two years. Remarkable.'
+      question: 'What unique setting did Windy Wijaya grow up around?',
+      options: ['A coastal fishing village', 'A mountain tea plantation', 'A house surrounded by rice paddy farms', 'A city night market district'],
+      answer: 2,
+      explanation: 'Windy grew up in a <strong>house surrounded by rice paddy farms</strong> — excellent context for someone who knows how to grow something from scratch.'
     },
     word: 'for'
   },
   {
     day: 16,
     emoji: '💡',
-    teaser: 'Behind this door: the presenter who asked a question the team is still thinking about.',
+    teaser: 'Behind this door: the presenter who asked a question the team is still thinking about — and her cat has an official job title.',
     spotlight: {
       title: 'Angie Panah',
       subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: 'At the November 26 Toronto meeting, Angie stood up and asked: <em>what if month-end checked itself?</em> Not hypothetically — she had actually thought it through. The room got quiet in the good way. That\'s the kind of presentation that changes how people think about what\'s possible. Genuinely one of the team\'s most original thinkers — and owner of Ms Mew, who reportedly has no opinions about month-end close. 🐱'
+      body: 'At the November 26 Toronto meeting, Angie stood up and asked: <em>what if month-end checked itself?</em> Not hypothetically — she had actually thought it through. The room got quiet in the good way. Fun fact: Angie is constantly snacking or eating something. Her cat Ms Mew has taken full professional advantage of this — serving as Senior Snack Strategic Advisor, aggressively lobbying for a third breakfast, and conducting ongoing bowl-depth audits. Walk-up song: "Mi Chico" by DJ Goja. Home turf: Nun\'s Island. 🐱'
     },
     trivia: {
-      question: 'What was the title of Angie Panah\'s November 26, 2026 presentation?',
-      options: ['"What if the Data Cleaned Itself"', '"What if Planning Planned Itself"', '"What if Month-End Checked Itself"', '"What if Reports Wrote Themselves"'],
+      question: 'What is Ms Mew\'s official job title?',
+      options: ['Chief Treat Acquisition Officer', 'Director of Feline Operations', 'Senior Snack Strategic Advisor', 'VP of Nap Compliance'],
       answer: 2,
-      explanation: '<strong>"What if Month-End Checked Itself"</strong> — a question that reframed what automation in planning could look like.'
+      explanation: '<strong>Senior Snack Strategic Advisor</strong> — a title Ms Mew takes very seriously, especially the part about lobbying for a third breakfast.'
     },
     word: 'an'
   },
   {
     day: 17,
     emoji: '🌺',
-    teaser: 'Behind this door: an IoT strategist who helped drive one of the most ambitious programs in CPB history.',
+    teaser: 'Behind this door: a strategist whose name means Dream — and whose walk-up song is When Doves Cry.',
     spotlight: {
       title: 'Sapna Datta',
       subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: 'Sapna has been part of the IoT connection story from the inside — the kind of work that shows up in the numbers but rarely gets called out by name. Getting from 25,000 to 667,000+ connections is a headline, but behind that headline is a lot of detailed, careful strategy work, and Sapna\'s been contributing to it from the start. 📊'
+      body: 'Sapna has been part of the IoT connection story from the inside — the kind of work that shows up in the numbers but rarely gets called out by name. Getting from 25,000 to 667,000+ connections is a headline, but behind that headline is a lot of careful strategy work, and Sapna\'s been contributing to it since her rookie year: 2012. Fun fact: her name means Dream. Walk-up song: "When Doves Cry" by Prince. GOAT vacation: Hawaii. Home turf: Vaughan, ON. 🕊️'
     },
     trivia: {
-      question: 'Sapna Datta is a Sr. Strategy Manager on which planning team?',
-      options: ['WLS Planning', 'WLN Planning', 'Strategy & Planning', 'IoT Planning'],
-      answer: 3,
-      explanation: 'Sapna is on <strong>IoT Planning</strong> — Windy Wijaya\'s team, right at the centre of the connection growth story.'
+      question: 'What does Sapna Datta\'s name mean?',
+      options: ['Star', 'Joy', 'Dream', 'Light'],
+      answer: 2,
+      explanation: 'Sapna means <strong>Dream</strong> — and her walk-up song is "When Doves Cry" by Prince, which only adds to the mystique.'
     },
     word: 'unforgettable'
   },

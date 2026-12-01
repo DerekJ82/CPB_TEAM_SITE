@@ -74,12 +74,12 @@ jobs:
             5)  EMOJI="💫";  TEASER="A multi-product strategist at the centre of the connection growth story — and owner of one cute furry friend." ;;
             8)  EMOJI="📡";  TEASER="The leader of WLS Planning opens his door today — and brings a furry friend." ;;
             9)  EMOJI="🧠";  TEASER="A WLS Planning strategist who keeps complex wireless work grounded in solid analysis." ;;
-            10) EMOJI="📊";  TEASER="One of three Sr. Strategy Managers on the WLS team — keeping the wireless machine running." ;;
-            11) EMOJI="🌐";  TEASER="The leader of WLN Planning — whose team had one of the strongest years in CPB history." ;;
-            12) EMOJI="🔍";  TEASER="The team's market intelligence expert — the one title that sets her apart from every other Sr. Manager." ;;
-            15) EMOJI="🚀";  TEASER="The IoT team leader whose portfolio drove the connection growth story of the decade." ;;
-            16) EMOJI="💡";  TEASER="A WLN Planning strategist who stood up at the November meeting and asked a question the team is still thinking about." ;;
-            17) EMOJI="💫";  TEASER="A frontline IoT strategist and proud owner of one of the team's famous pets." ;;
+            10) EMOJI="📊";  TEASER="A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea." ;;
+            11) EMOJI="🌐";  TEASER="Someone who swam at the edge of Victoria Falls — then bungee jumped the same day. It's been spreadsheets and safe bets ever since." ;;
+            12) EMOJI="🔍";  TEASER="Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones." ;;
+            15) EMOJI="🚀";  TEASER="Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching something grow from almost nothing." ;;
+            16) EMOJI="💡";  TEASER="Constantly snacking. Has a cat with an official job title. Asked a question in November nobody's stopped thinking about." ;;
+            17) EMOJI="🌺";  TEASER="Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012." ;;
             18) EMOJI="🎄";  TEASER="The final door. The last word. The full 14-word message is now complete. Open it." ;;
           esac
 
