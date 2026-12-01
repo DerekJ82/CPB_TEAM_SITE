@@ -88,6 +88,14 @@ jobs:
             1|21) SUFFIX="st" ;; 2|22) SUFFIX="nd" ;; 3|23) SUFFIX="rd" ;; *) SUFFIX="th" ;;
           esac
 
+          # Day 1 only: opening intro widget (comma-terminated to precede the teaser widget)
+          if [ "$DAY" = "1" ]; then
+            INTRO_WIDGET='{"textParagraph": {"text": "🎄 <b>The CPB Team Advent Calendar is here!</b> Each weekday through Dec 18, a new door opens — spotlighting one of your teammates and a daily trivia question. Get it right for your chance to earn Bravo points. 14 doors. 14 people. One mystery message. Let'\''s kick off the season! 🎁"}},
+                    '
+          else
+            INTRO_WIDGET=""
+          fi
+
           PAYLOAD=$(cat <<EOF
           {
             "cardsV2": [{
@@ -99,7 +107,7 @@ jobs:
                 },
                 "sections": [{
                   "widgets": [
-                    {
+                    ${INTRO_WIDGET}{
                       "textParagraph": {
                         "text": "<b>${TEASER}</b>"
                       }
