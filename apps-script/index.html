@@ -110,7 +110,7 @@
       <button class="ws-card ws-card--advent" data-section="advent">
         <span class="ws-num">Section 07</span>
         <span class="ws-title">🎄 Advent Calendar</span>
-        <span class="ws-blurb">18 doors, 18 team spotlights, trivia points, and a secret 18-word thank-you message. December 2026.</span>
+        <span class="ws-blurb">14 doors, 14 team spotlights, trivia points, and a secret 14-word thank-you message. December 2026.</span>
         <span class="ws-go">Open <i>&rarr;</i></span>
       </button>
     </div>
@@ -863,7 +863,7 @@
       <div class="hero-in">
         <span class="eyebrow">Advent &middot; December 2026</span>
         <h1 class="hero-t">🎄 CPB Advent Calendar.</h1>
-        <p class="hero-l">18 doors. 18 team spotlights, fun facts, and trivia questions. Collect all 18 words to reveal a secret thank-you message &mdash; one door per weekday through December 18.</p>
+        <p class="hero-l">14 doors. 14 team spotlights, fun facts, and trivia questions. Collect all 14 words to reveal a secret thank-you message &mdash; one door per weekday through December 18.</p>
       </div>
     </header>
 
@@ -888,7 +888,7 @@
         <!-- How it works -->
         <div class="sect-hd" style="margin-top:52px">
           <h2 class="h3">How it works.</h2>
-          <p class="sect-sub">Each December weekday unlocks one door. Open it to find a team spotlight, a trivia question worth up to 10 points, and one mystery word. Collect all 18 words and the thank-you message is complete.</p>
+          <p class="sect-sub">Each December weekday unlocks one door. Open it to find a team spotlight, a trivia question worth up to 10 points, and one mystery word. Collect all 14 words and the thank-you message is complete.</p>
         </div>
 
         <div class="advent-how-grid reveal">
@@ -905,7 +905,7 @@
           <div class="advent-how-card">
             <div class="advent-how-icon">🎁</div>
             <div class="advent-how-title">Part C &mdash; Mystery Word</div>
-            <p class="advent-how-desc">Every opened door reveals one word of an 18-word thank-you message. Complete all 18 to see the full message &amp; trigger the confetti.</p>
+            <p class="advent-how-desc">Every opened door reveals one word of a 14-word thank-you message. Complete all 14 to see the full message &amp; trigger the confetti.</p>
           </div>
         </div>
 
@@ -936,30 +936,30 @@
   <script>
   (function () {
     var TEASERS = {
-      1:  'A spotlight on the person who started it all — and a hidden athletic secret from 1993.',
+      1:  'A Sr. Strategy Manager who made dashboards look like art at the July AMA.',
       2:  'The CPB team\'s most beloved member. Hint: four paws, zero spreadsheets.',
       3:  'A TV game show legend on the IoT team. His walk-up song is Jungle. His win is legendary.',
       4:  'The number that launched a two-year growth story — and started everything.',
-      5:  'A Sr. Strategy Manager who reports directly to the top and keeps the whole machine running.',
-      6:  'The leader of WLS Planning opens his door today — and brings a furry friend.',
-      7:  'The WLN Planning leader whose team had one of the strongest years in 2026.',
-      8:  'The IoT team leader whose portfolio drove the connection growth story of the decade.',
-      9:  'The November 26 presenter who made us ask: what if month-end checked itself?',
+      5:  'A Sr. Strategy Manager known for bridging strategy and delivery — and a famous CPB pet.',
+      8:  'The leader of WLS Planning opens his door today — and brings a furry friend.',
+      9:  'The WLN Planning leader whose team had one of the strongest years in 2026.',
+      10: 'The IoT team leader whose portfolio drove the connection growth story of the decade.',
+      11: 'The November 26 presenter who made us ask: what if month-end checked itself?',
       10: 'A milestone that proved the KDDI addition was a genuine game-changer.',
       11: 'Furry Friends Friday — the extended CPB family (four-legged edition).',
-      12: 'A city, a gathering, a land acknowledgement, and a legendary scavenger hunt.',
-      13: 'A Sr. Strategy Manager who made dashboards look like art at the July AMA.',
-      14: 'A sharp mind on WLS who turns data complexity into actionable wireless strategy.',
-      15: 'The team\'s market intelligence expert — with a unique title to match.',
-      16: 'A Sr. Strategy Manager on Tyler\'s WLN team who had a standout 2026.',
+      12: 'A milestone that proved the KDDI addition was a genuine game-changer.',
+      15: 'Furry Friends Friday — the extended CPB family (four-legged edition).',
+      16: 'A city, a gathering, a land acknowledgement, and a legendary scavenger hunt.',
       17: 'A frontline IoT strategist and proud owner of one of the team\'s famous pets.',
-      18: 'The final door. The last word. The full 18-word message is now complete. Open it.'
+      18: 'The final door. The last word. The full 14-word message is now complete. Open it.'
     };
 
     var now   = new Date();
     var month = now.getMonth();  // 11 = December
     var dom   = now.getDate();
-    var day   = (month === 11 && dom >= 1 && dom <= 18) ? dom : null;
+    var dow   = now.getDay();    // 0=Sun, 6=Sat
+    var isWeekend = dow === 0 || dow === 6;
+    var day   = (month === 11 && dom >= 1 && dom <= 18 && !isWeekend) ? dom : null;
 
     if (day) {
       document.getElementById('adventDayNum').textContent   = day;
@@ -967,6 +967,10 @@
       document.getElementById('adventDoorTeaser').textContent = TEASERS[day] || '';
       document.getElementById('adventCTA').href =
         'https://derekj82.github.io/CPB_TEAM_SITE/advent/?day=' + day;
+    } else if (month === 11 && dom >= 1 && dom <= 18 && isWeekend) {
+      document.getElementById('adventDoorLabel').textContent = 'No door today — enjoy your weekend!';
+      document.getElementById('adventDoorTeaser').textContent = 'The advent calendar runs weekdays only. A new door opens Monday.';
+      document.getElementById('adventCTA').style.display = 'none';
     } else {
       document.getElementById('adventTodayWrap').querySelector('.advent-today-left').style.display = 'none';
       document.getElementById('adventNotDecember').hidden = false;

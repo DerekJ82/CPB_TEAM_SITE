@@ -695,7 +695,7 @@
     </nav>
     <div class="eyebrow">CPB S&amp;P &middot; December 2026</div>
     <h1 class="header-title">🎄 Advent Calendar</h1>
-    <p class="header-sub">18 doors. 18 team spotlights, fun facts, and trivia questions. Collect all 18 words to reveal a secret thank-you message — one door per day in December (weekdays only).</p>
+    <p class="header-sub">14 doors. 14 team spotlights, fun facts, and trivia questions. Collect all 14 words to reveal a secret thank-you message — one weekday door per day, Dec 1–18.</p>
   </header>
 
   <!-- Name bar -->
@@ -718,7 +718,7 @@
   <div class="stats-row">
     <div class="stat-chip">
       <div class="stat-label">Doors Opened</div>
-      <div class="stat-value" id="stat-doors">0 / 18</div>
+      <div class="stat-value" id="stat-doors">0 / 14</div>
     </div>
     <div class="stat-chip">
       <div class="stat-label">Trivia Points</div>
@@ -726,28 +726,13 @@
     </div>
     <div class="stat-chip">
       <div class="stat-label">Words Found</div>
-      <div class="stat-value" id="stat-words">0 / 18</div>
+      <div class="stat-value" id="stat-words">0 / 14</div>
     </div>
   </div>
 
   <!-- Doors -->
   <div class="section-heading">December Doors — click to open today's</div>
   <div class="door-grid" id="door-grid"></div>
-
-  <!-- Arcade callout -->
-  <div class="arcade-callout">
-    <div class="callout-icon">🕹️</div>
-    <div class="callout-body">
-      <div class="callout-title">Also in the Playground: EPB Arcade</div>
-      <p class="callout-desc">Four games built around real CPB milestones — race, run, deliver, and trail your way through the GM &amp; KDDI connection story.</p>
-      <div class="game-pill-row">
-        <a class="game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/cpb-racer/" target="_blank" rel="noopener">🚗 GM Connections Rally</a>
-        <a class="game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/endless-runner/" target="_blank" rel="noopener">🏃 CPB Endless Runner</a>
-        <a class="game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/frogger/" target="_blank" rel="noopener">🐸 Data Courier</a>
-        <a class="game-pill" href="https://derekj82.github.io/CPB_TEAM_SITE/arcade/connection-trail/" target="_blank" rel="noopener">🚐 The Connection Trail</a>
-      </div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <span>A TELUS EPB Production &middot; 2026</span>
@@ -858,7 +843,7 @@ function renderNameBar() {
   const greeting  = document.getElementById('player-greeting');
   if (state.name) {
     promptRow.style.display = 'none';
-    greeting.textContent = `🎄 Hey ${state.name}! Collect all 18 words.`;
+    greeting.textContent = `🎄 Hey ${state.name}! Collect all 14 words.`;
     greeting.style.display = 'block';
   } else {
     promptRow.style.display = 'flex';
@@ -882,9 +867,9 @@ function renderBanner() {
 
 /* ── Stats ──────────────────────────────────────────── */
 function renderStats() {
-  document.getElementById('stat-doors').textContent  = `${state.opened.length} / 18`;
+  document.getElementById('stat-doors').textContent  = `${state.opened.length} / 14`;
   document.getElementById('stat-points').textContent = `${state.points} pts`;
-  document.getElementById('stat-words').textContent  = `${Object.keys(state.words).length} / 18`;
+  document.getElementById('stat-words').textContent  = `${Object.keys(state.words).length} / 14`;
 }
 
 /* ── Door grid ──────────────────────────────────────── */
@@ -926,7 +911,8 @@ let currentDay = null;
 
 function openModal(day) {
   currentDay = day;
-  const entry  = ADVENT_DATA[day - 1];
+  const entry  = ADVENT_DATA.find(e => e.day === day);
+  if (!entry) return;
   const opened = state.opened.includes(day);
   const tries  = state.tries[day] || 0;
 
@@ -998,7 +984,7 @@ function renderTrivia(entry, tries) {
 }
 
 function onTriviaAnswer(chosen, correct, explanation) {
-  const entry      = ADVENT_DATA[currentDay - 1];
+  const entry      = ADVENT_DATA.find(e => e.day === currentDay);
   const prevTries  = state.tries[currentDay] || 0;
   if (isTriviaFinalized(prevTries)) return;
 
@@ -1069,7 +1055,7 @@ function renderWordReveal(entry, tries, wordDone) {
   if (wordDone) {
     wordDisp.textContent = entry.word;
     wordDisp.classList.add('show');
-    wordPos.textContent = `Word ${entry.day} of 18`;
+    wordPos.textContent = `Word ${ADVENT_DATA.findIndex(e => e.day === entry.day) + 1} of 14`;
     wordPos.classList.add('show');
     unlockBtn.classList.remove('show');
   } else {
@@ -1080,13 +1066,13 @@ function renderWordReveal(entry, tries, wordDone) {
 }
 
 function unlockWord() {
-  const entry = ADVENT_DATA[currentDay - 1];
+  const entry = ADVENT_DATA.find(e => e.day === currentDay);
   state.words[currentDay] = true;
   saveState(state);
   renderWordReveal(entry, state.tries[currentDay] || 1, true);
   renderBanner();
   renderStats();
-  if (currentDay === 18 && Object.keys(state.words).length === 18) launchConfetti();
+  if (currentDay === 18 && Object.keys(state.words).length === 14) launchConfetti();
 }
 
 /* ── Confetti ───────────────────────────────────────── */
@@ -1104,7 +1090,7 @@ function launchConfetti() {
 function checkDeepLink() {
   const p   = new URLSearchParams(location.search);
   const day = parseInt(p.get('day'), 10);
-  if (!isNaN(day) && day >= 1 && day <= 18 && isDayUnlocked(day))
+  if (!isNaN(day) && ADVENT_DATA.some(e => e.day === day) && isDayUnlocked(day))
     setTimeout(() => openModal(day), 150);
 }
 

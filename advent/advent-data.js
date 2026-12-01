@@ -1,26 +1,28 @@
 /* ============================================================
-   CPB ADVENT CALENDAR 2026 — 18-Day Config
+   CPB ADVENT CALENDAR 2026 — 14-Day Config (weekdays only)
    Edit this file to update spotlights, trivia, and words.
-   Each entry maps to one December door (day 1 → Dec 1).
-   18-word thank-you: "Thank you to every brilliant person on
-   this CPB team for your grit, creativity, and an unforgettable year!"
+   Each entry's `day` is the actual December calendar date.
+   Weekday dates: Dec 1–5, 8–12, 15–18 (skips Dec 6,7,13,14)
+   14-word thank-you:
+   "Thank you to every brilliant person on this CPB team
+    for an unforgettable year!"
    ============================================================ */
 
 const ADVENT_DATA = [
   {
     day: 1,
-    emoji: '🏒',
-    teaser: 'Behind this door: a spotlight on the person who started it all — and a hidden athletic secret from 1993.',
+    emoji: '📈',
+    teaser: 'Behind this door: a Sr. Strategy Manager who made dashboards look like art at the July AMA.',
     spotlight: {
-      title: 'Spotlight: Derek Johnson',
-      subtitle: 'Director, CPB S&P',
-      body: 'Derek built CPB S&P from the ground up and has led the team through one of the most remarkable growth stories in the company\'s history. Fun fact that might surprise you: before conquering telecom strategy, Derek was a <strong>1993 Mosquito Provincial Champion</strong>. The competitive drive clearly never left. 🏆'
+      title: 'Spotlight: Jonathan Hu',
+      subtitle: 'Sr. Strategy Manager, WLS Planning',
+      body: '<strong>Jonathan Hu</strong> is a Sr. Strategy Manager on Malcolm Pilgrim\'s WLS Planning team. Jonathan presented dashboard work at the July 2026 AMA meeting, showcasing how data visualization can tell a story as clearly as any slide deck. He\'s been a steady analytical force throughout a year full of pivotal decisions. 🧠'
     },
     trivia: {
-      question: 'In what year did Derek win a Mosquito Provincial Championship?',
-      options: ['1988', '1990', '1993', '1996'],
+      question: 'At which 2026 CPB meeting did Jonathan Hu present his dashboard work?',
+      options: ['April Innovation Meeting', 'June Growth Meeting', 'July AMA Meeting', 'November Toronto Meeting'],
       answer: 2,
-      explanation: 'Derek won the Mosquito Provincial Championship in <strong>1993</strong> — an early sign of the championship-level leadership to come.'
+      explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong>, where he showcased his dashboard work alongside fellow presenter Jonathan Lum.'
     },
     word: 'Thank'
   },
@@ -78,22 +80,22 @@ const ADVENT_DATA = [
   {
     day: 5,
     emoji: '⭐',
-    teaser: 'Behind this door: a Sr. Strategy Manager who reports directly to the top — and keeps the whole machine running.',
+    teaser: 'Behind this door: a Sr. Strategy Manager known for bridging strategy and delivery — and a famous CPB pet.',
     spotlight: {
       title: 'Spotlight: Kyle Sakaguchi',
-      subtitle: 'Sr. Strategy Manager',
-      body: 'Kyle Sakaguchi is a Sr. Strategy Manager and <strong>direct report to Derek</strong>, sitting at the intersection of leadership and execution. Kyle\'s work spans the team\'s most complex cross-functional initiatives, bridging strategy and delivery in ways that make everything else possible. 🌟'
+      subtitle: 'Sr. Strategy Manager, CPB S&P',
+      body: '<strong>Kyle Sakaguchi</strong> is a Sr. Strategy Manager on the CPB S&P leadership team. Kyle\'s work spans the team\'s most complex cross-functional initiatives, bridging strategy and delivery in ways that make everything else possible. He\'s also the proud owner of <strong>Karl</strong> — a beloved member of the CPB pet family. 🐾'
     },
     trivia: {
-      question: 'Kyle Sakaguchi reports directly to which CPB leader?',
-      options: ['Malcolm Pilgrim', 'Tyler Makhuza', 'Derek Johnson', 'Windy Wijaya'],
-      answer: 2,
-      explanation: 'Kyle reports directly to <strong>Derek Johnson</strong>, Director of CPB S&P — a key strategic role in the team structure.'
+      question: 'Which CPB team member is the proud owner of Karl?',
+      options: ['Jonathan Lum', 'Kyle Sakaguchi', 'Malcolm Pilgrim', 'Arleen Kyle Fernandez'],
+      answer: 1,
+      explanation: '<strong>Kyle Sakaguchi</strong> is Karl\'s proud owner — making Karl an official (if unofficial) member of the CPB S&P team.'
     },
     word: 'brilliant'
   },
   {
-    day: 6,
+    day: 8,
     emoji: '📡',
     teaser: 'Behind this door: the leader of WLS Planning — and a proud pet owner you\'ll want to meet.',
     spotlight: {
@@ -110,7 +112,7 @@ const ADVENT_DATA = [
     word: 'person'
   },
   {
-    day: 7,
+    day: 9,
     emoji: '🌐',
     teaser: 'Behind this door: the leader of WLN Planning — whose team had one of the strongest years in 2026.',
     spotlight: {
@@ -127,7 +129,7 @@ const ADVENT_DATA = [
     word: 'on'
   },
   {
-    day: 8,
+    day: 10,
     emoji: '🌐',
     teaser: 'Behind this door: the IoT team leader whose portfolio drove the connection growth story of the decade.',
     spotlight: {
@@ -144,7 +146,7 @@ const ADVENT_DATA = [
     word: 'this'
   },
   {
-    day: 9,
+    day: 11,
     emoji: '💡',
     teaser: 'Behind this door: the November 26 presenter who made us ask "what if planning planned itself?"',
     spotlight: {
@@ -161,7 +163,7 @@ const ADVENT_DATA = [
     word: 'CPB'
   },
   {
-    day: 10,
+    day: 12,
     emoji: '📊',
     teaser: 'Behind this door: the connection count that showed KDDI joining the party was a game-changer.',
     spotlight: {
@@ -178,7 +180,7 @@ const ADVENT_DATA = [
     word: 'team'
   },
   {
-    day: 11,
+    day: 15,
     emoji: '🐾',
     teaser: 'Behind this door: the extended CPB family — four-legged edition. Prepare for peak cuteness.',
     spotlight: {
@@ -195,7 +197,7 @@ const ADVENT_DATA = [
     word: 'for'
   },
   {
-    day: 12,
+    day: 16,
     emoji: '🗺️',
     teaser: 'Behind this door: a city, a gathering, a land acknowledgement, and a legendary scavenger hunt.',
     spotlight: {
@@ -208,74 +210,6 @@ const ADVENT_DATA = [
       options: ['Vancouver, BC', 'Calgary, AB', 'Toronto, ON', 'Montréal, QC'],
       answer: 2,
       explanation: 'The November 2026 all-hands was held in <strong>Toronto, Ontario</strong> — bringing the full team together in person for a memorable day.'
-    },
-    word: 'your'
-  },
-  {
-    day: 13,
-    emoji: '📈',
-    teaser: 'Behind this door: a Sr. Strategy Manager who made dashboards look like art at the July AMA.',
-    spotlight: {
-      title: 'Spotlight: Jonathan Hu',
-      subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: '<strong>Jonathan Hu</strong> is a Sr. Strategy Manager on Malcolm\'s WLS Planning team. Jonathan presented dashboard work at the July 2026 AMA meeting, showcasing how data visualization can tell a story as clearly as any slide deck. He\'s been a steady analytical force throughout a year full of pivotal decisions. 🧠'
-    },
-    trivia: {
-      question: 'At which 2026 CPB meeting did Jonathan Hu present his dashboard work?',
-      options: ['April Innovation Meeting', 'June Growth Meeting', 'July AMA Meeting', 'November Toronto Meeting'],
-      answer: 2,
-      explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong>, where he showcased his dashboard work alongside fellow presenter Jonathan Lum.'
-    },
-    word: 'grit,'
-  },
-  {
-    day: 14,
-    emoji: '🧠',
-    teaser: 'Behind this door: a sharp mind on the WLS team who turns data complexity into actionable wireless strategy.',
-    spotlight: {
-      title: 'Spotlight: Kevin Mao',
-      subtitle: 'Sr. Strategy Manager, WLS Planning',
-      body: '<strong>Kevin Mao</strong> is a Sr. Strategy Manager on Malcolm Pilgrim\'s WLS Planning team. Kevin\'s work has been integral to translating data insights into actionable wireless strategy throughout 2026\'s most pivotal planning cycles — consistently delivering clarity when it was needed most. 📡'
-    },
-    trivia: {
-      question: 'Kevin Mao is part of which manager\'s planning team?',
-      options: ['Tyler Makhuza', 'Windy Wijaya', 'Malcolm Pilgrim', 'Kyle Sakaguchi'],
-      answer: 2,
-      explanation: 'Kevin reports to <strong>Malcolm Pilgrim</strong> as part of the WLS (Wireless) Planning team.'
-    },
-    word: 'creativity,'
-  },
-  {
-    day: 15,
-    emoji: '🔍',
-    teaser: 'Behind this door: the team\'s market intelligence expert — with a unique title to match.',
-    spotlight: {
-      title: 'Spotlight: Cindy Ma',
-      subtitle: 'Sr. Market Intelligence Manager, WLN Planning',
-      body: '<strong>Cindy Ma</strong> holds the unique title of <strong>Sr. Market Intelligence Manager</strong> on Tyler Makhuza\'s WLN Planning team. Market intelligence is the foundation of great strategy, and Cindy brings that intelligence — sharp, timely, and grounded in real insight — to every conversation she\'s part of. 🌟'
-    },
-    trivia: {
-      question: 'What is Cindy Ma\'s specific role title (not Sr. Strategy Manager)?',
-      options: ['Sr. Data Manager', 'Sr. Market Intelligence Manager', 'Sr. Research Manager', 'Sr. Business Intelligence Manager'],
-      answer: 1,
-      explanation: 'Cindy\'s title is <strong>Sr. Market Intelligence Manager</strong> — a specialisation that makes her a unique asset on Tyler\'s team.'
-    },
-    word: 'and'
-  },
-  {
-    day: 16,
-    emoji: '🌟',
-    teaser: 'Behind this door: a Sr. Strategy Manager on Tyler\'s WLN team who had a standout 2026.',
-    spotlight: {
-      title: 'Spotlight: Kaitlyne MacPherson',
-      subtitle: 'Sr. Strategy Manager, WLN Planning',
-      body: '<strong>Kaitlyne MacPherson</strong> is a Sr. Strategy Manager on Tyler Makhuza\'s WLN Planning team. The WLN crew had a phenomenal year in 2026, with Kaitlyne\'s contributions woven into some of the team\'s strongest strategic outputs. She is also the proud owner of Adora & Vida. 🐾'
-    },
-    trivia: {
-      question: 'Kaitlyne MacPherson reports to which CPB manager?',
-      options: ['Malcolm Pilgrim', 'Windy Wijaya', 'Tyler Makhuza', 'Derek Johnson'],
-      answer: 2,
-      explanation: 'Kaitlyne reports to <strong>Tyler Makhuza</strong> as part of the WLN (Wireline) Planning team.'
     },
     word: 'an'
   },
@@ -299,11 +233,11 @@ const ADVENT_DATA = [
   {
     day: 18,
     emoji: '🎄',
-    teaser: 'The final door. The last word. The complete 18-word thank-you message. Open it.',
+    teaser: 'The final door. The last word. The complete 14-word thank-you message. Open it.',
     spotlight: {
       title: '🎄 The Message Is Complete',
       subtitle: 'From Derek & the CPB S&P Leadership Team',
-      body: 'You\'ve opened all 18 doors and collected every word. And now the message is whole. <br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You built four arcade games, delivered three major team meetings, presented to leadership, automated month-end, and kept finding humour in the chaos. <br><br>Thank you. Genuinely. Have a wonderful holiday season. ❤️'
+      body: 'You\'ve opened all 14 doors and collected every word. And now the message is whole. <br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You built four arcade games, delivered three major team meetings, presented to leadership, automated month-end, and kept finding humour in the chaos. <br><br>Thank you. Genuinely. Have a wonderful holiday season. ❤️'
     },
     trivia: {
       question: 'Over approximately how many years did the CPB team grow from 25,000 to 667,000+ connections?',
