@@ -695,7 +695,7 @@
     </nav>
     <div class="eyebrow">CPB S&amp;P &middot; December 2026</div>
     <h1 class="header-title">🎄 Advent Calendar</h1>
-    <p class="header-sub">24 doors. 24 team spotlights, fun facts, and trivia questions. Collect all 24 words to reveal a secret thank-you message — one door per day in December.</p>
+    <p class="header-sub">18 doors. 18 team spotlights, fun facts, and trivia questions. Collect all 18 words to reveal a secret thank-you message — one door per day in December (weekdays only).</p>
   </header>
 
   <!-- Name bar -->
@@ -718,7 +718,7 @@
   <div class="stats-row">
     <div class="stat-chip">
       <div class="stat-label">Doors Opened</div>
-      <div class="stat-value" id="stat-doors">0 / 24</div>
+      <div class="stat-value" id="stat-doors">0 / 18</div>
     </div>
     <div class="stat-chip">
       <div class="stat-label">Trivia Points</div>
@@ -726,7 +726,7 @@
     </div>
     <div class="stat-chip">
       <div class="stat-label">Words Found</div>
-      <div class="stat-value" id="stat-words">0 / 24</div>
+      <div class="stat-value" id="stat-words">0 / 18</div>
     </div>
   </div>
 
@@ -836,10 +836,10 @@ let state = loadState();
 function getEffectiveDay() {
   const p = new URLSearchParams(location.search);
   const preview = parseInt(p.get('previewDay'), 10);
-  if (!isNaN(preview) && preview >= 1 && preview <= 24) return preview;
+  if (!isNaN(preview) && preview >= 1 && preview <= 18) return preview;
   const now = new Date();
   if (now.getMonth() !== 11) return 0;
-  return Math.min(now.getDate(), 24);
+  return Math.min(now.getDate(), 18);
 }
 
 function isDayUnlocked(day) { return day <= getEffectiveDay(); }
@@ -858,7 +858,7 @@ function renderNameBar() {
   const greeting  = document.getElementById('player-greeting');
   if (state.name) {
     promptRow.style.display = 'none';
-    greeting.textContent = `🎄 Hey ${state.name}! Collect all 24 words.`;
+    greeting.textContent = `🎄 Hey ${state.name}! Collect all 18 words.`;
     greeting.style.display = 'block';
   } else {
     promptRow.style.display = 'flex';
@@ -882,9 +882,9 @@ function renderBanner() {
 
 /* ── Stats ──────────────────────────────────────────── */
 function renderStats() {
-  document.getElementById('stat-doors').textContent  = `${state.opened.length} / 24`;
+  document.getElementById('stat-doors').textContent  = `${state.opened.length} / 18`;
   document.getElementById('stat-points').textContent = `${state.points} pts`;
-  document.getElementById('stat-words').textContent  = `${Object.keys(state.words).length} / 24`;
+  document.getElementById('stat-words').textContent  = `${Object.keys(state.words).length} / 18`;
 }
 
 /* ── Door grid ──────────────────────────────────────── */
@@ -1069,7 +1069,7 @@ function renderWordReveal(entry, tries, wordDone) {
   if (wordDone) {
     wordDisp.textContent = entry.word;
     wordDisp.classList.add('show');
-    wordPos.textContent = `Word ${entry.day} of 24`;
+    wordPos.textContent = `Word ${entry.day} of 18`;
     wordPos.classList.add('show');
     unlockBtn.classList.remove('show');
   } else {
@@ -1086,7 +1086,7 @@ function unlockWord() {
   renderWordReveal(entry, state.tries[currentDay] || 1, true);
   renderBanner();
   renderStats();
-  if (currentDay === 24 && Object.keys(state.words).length === 24) launchConfetti();
+  if (currentDay === 18 && Object.keys(state.words).length === 18) launchConfetti();
 }
 
 /* ── Confetti ───────────────────────────────────────── */
@@ -1104,7 +1104,7 @@ function launchConfetti() {
 function checkDeepLink() {
   const p   = new URLSearchParams(location.search);
   const day = parseInt(p.get('day'), 10);
-  if (!isNaN(day) && day >= 1 && day <= 24 && isDayUnlocked(day))
+  if (!isNaN(day) && day >= 1 && day <= 18 && isDayUnlocked(day))
     setTimeout(() => openModal(day), 150);
 }
 

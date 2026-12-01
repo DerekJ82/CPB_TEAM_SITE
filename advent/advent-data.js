@@ -1,7 +1,9 @@
 /* ============================================================
-   CPB ADVENT CALENDAR 2026 — 24-Day Config
+   CPB ADVENT CALENDAR 2026 — 18-Day Config
    Edit this file to update spotlights, trivia, and words.
    Each entry maps to one December door (day 1 → Dec 1).
+   18-word thank-you: "Thank you to every brilliant person on
+   this CPB team for your grit, creativity, and an unforgettable year!"
    ============================================================ */
 
 const ADVENT_DATA = [
@@ -88,7 +90,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'Kyle reports directly to <strong>Derek Johnson</strong>, Director of CPB S&P — a key strategic role in the team structure.'
     },
-    word: 'single'
+    word: 'brilliant'
   },
   {
     day: 6,
@@ -105,7 +107,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: '<strong>WLS Planning</strong> (Wireless) is Malcolm\'s domain — a team known for rigorous analysis and consistent delivery.'
     },
-    word: 'brilliant'
+    word: 'person'
   },
   {
     day: 7,
@@ -122,7 +124,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: '<strong>WLN Planning</strong> (Wireline) is Tyler\'s team — producing insights that have been central to CPB\'s 2026 strategic story.'
     },
-    word: 'person'
+    word: 'on'
   },
   {
     day: 8,
@@ -131,7 +133,7 @@ const ADVENT_DATA = [
     spotlight: {
       title: 'Spotlight: Windy Wijaya',
       subtitle: 'Manager, IoT Planning',
-      body: 'Windy Wijaya leads the <strong>IoT Planning</strong> team with Arleen Kyle Fernandez, Jonathan Lum, and Sapna Datta. Under Windy\'s leadership, the IoT team has been at the front lines of the GM and KDDI connection growth story — the program that redefined what CPB is capable of. 🚀'
+      body: 'Windy Wijaya leads the <strong>IoT Planning</strong> team with Arleen Kyle Fernandez, Jonathan Lum, and Sapna Datta. Under Windy\'s leadership, the IoT team has been at the front lines of the GM and KDDI connection growth story — the program that redefined what CPB S&P is capable of. 🚀'
     },
     trivia: {
       question: 'Which portfolio does Windy Wijaya manage?',
@@ -139,7 +141,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: '<strong>IoT Planning</strong> is Windy\'s domain — ground zero for the connection growth story that defined 2026.'
     },
-    word: 'on'
+    word: 'this'
   },
   {
     day: 9,
@@ -156,7 +158,7 @@ const ADVENT_DATA = [
       answer: 1,
       explanation: 'Angie\'s presentation was titled <strong>"What if Month-End Checked Itself"</strong> — a question that got everyone thinking differently about automation in planning.'
     },
-    word: 'this'
+    word: 'CPB'
   },
   {
     day: 10,
@@ -173,7 +175,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: '<strong>212,843 connections</strong> by December 2024 — nearly 9× the launch number in under a year, thanks in large part to KDDI joining mid-year.'
     },
-    word: 'CPB'
+    word: 'team'
   },
   {
     day: 11,
@@ -190,7 +192,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'The site features <strong>5+ team pets</strong>: Ruff, Coco, Remy, Adora & Vida, and Karl — a full starting lineup of furry CPB talent.'
     },
-    word: 'team'
+    word: 'for'
   },
   {
     day: 12,
@@ -207,7 +209,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'The November 2026 all-hands was held in <strong>Toronto, Ontario</strong> — bringing the full team together in person for a memorable day.'
     },
-    word: 'for'
+    word: 'your'
   },
   {
     day: 13,
@@ -224,7 +226,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'Jonathan presented at the <strong>July 2026 AMA Meeting</strong>, where he showcased his dashboard work alongside fellow presenter Jonathan Lum.'
     },
-    word: 'your'
+    word: 'grit,'
   },
   {
     day: 14,
@@ -241,7 +243,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'Kevin reports to <strong>Malcolm Pilgrim</strong> as part of the WLS (Wireless) Planning team.'
     },
-    word: 'grit,'
+    word: 'creativity,'
   },
   {
     day: 15,
@@ -258,7 +260,7 @@ const ADVENT_DATA = [
       answer: 1,
       explanation: 'Cindy\'s title is <strong>Sr. Market Intelligence Manager</strong> — a specialisation that makes her a unique asset on Tyler\'s team.'
     },
-    word: 'humour,'
+    word: 'and'
   },
   {
     day: 16,
@@ -275,7 +277,7 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'Kaitlyne reports to <strong>Tyler Makhuza</strong> as part of the WLN (Wireline) Planning team.'
     },
-    word: 'creativity,'
+    word: 'an'
   },
   {
     day: 17,
@@ -292,121 +294,19 @@ const ADVENT_DATA = [
       answer: 2,
       explanation: 'Arleen is on <strong>IoT Planning</strong> under Windy Wijaya — the team at the core of the GM & KDDI connection growth story.'
     },
-    word: 'and'
-  },
-  {
-    day: 18,
-    emoji: '🌺',
-    teaser: 'Behind this door: a sharp IoT analyst who helped the team navigate a rapidly scaling portfolio.',
-    spotlight: {
-      title: 'Spotlight: Sapna Datta',
-      subtitle: 'Sr. Strategy Manager, IoT Planning',
-      body: '<strong>Sapna Datta</strong> is a Sr. Strategy Manager on Windy Wijaya\'s IoT Planning team. Sapna\'s analytical sharpness has helped the CPB team navigate the genuine complexity of a rapidly scaling connection portfolio — doing so calmly, accurately, and without missing a beat throughout a demanding year. ✨'
-    },
-    trivia: {
-      question: 'Sapna Datta belongs to which CPB manager\'s team?',
-      options: ['Malcolm Pilgrim', 'Tyler Makhuza', 'Windy Wijaya', 'Kyle Sakaguchi'],
-      answer: 2,
-      explanation: 'Sapna is on <strong>Windy Wijaya\'s IoT Planning team</strong> — a team that had one of the most consequential years in the team\'s history.'
-    },
-    word: 'all'
-  },
-  {
-    day: 19,
-    emoji: '🎯',
-    teaser: 'Behind this door: the CPB team\'s product thinker — a rare role that blends planning and product strategy.',
-    spotlight: {
-      title: 'Spotlight: Simrit Singh',
-      subtitle: 'Sr. Product Manager, WLS Planning',
-      body: '<strong>Simrit Singh</strong> holds the title of <strong>Sr. Product Manager</strong> on Malcolm Pilgrim\'s WLS Planning team — a product mindset in a planning function is a rare superpower. Simrit has applied that lens throughout 2026 to bring structure and clarity to some of the team\'s most complex deliverables. 🚀'
-    },
-    trivia: {
-      question: 'What is Simrit Singh\'s specific role title?',
-      options: ['Sr. Strategy Manager', 'Sr. Project Manager', 'Sr. Product Manager', 'Sr. Planning Manager'],
-      answer: 2,
-      explanation: 'Simrit\'s title is <strong>Sr. Product Manager</strong> — the only product-focused role on the CPB S&P team, embedded in Malcolm\'s WLS Planning group.'
-    },
-    word: 'the'
-  },
-  {
-    day: 20,
-    emoji: '🛸',
-    teaser: 'Behind this door: the milestone that proved this wasn\'t a fluke — over half a million and climbing.',
-    spotlight: {
-      title: 'Milestone: 564,083 Connections',
-      subtitle: 'July 2026',
-      body: 'By July 2026, the CPB team had surpassed <strong>564,083 connections</strong> — smashing through the half-million mark and proving the growth story had real legs. By August it was 615,590. The rocket ship was not just on course — it was accelerating. 🚀 From 25,000 to over half a million in under three years.'
-    },
-    trivia: {
-      question: 'How many total GM & KDDI connections had been reached by July 2026?',
-      options: ['450,000', '500,000', '564,083', '615,590'],
-      answer: 2,
-      explanation: '<strong>564,083 connections</strong> by July 2026 — well past the half-million mark, with August already pushing it to 615,590.'
-    },
-    word: 'late-night'
-  },
-  {
-    day: 21,
-    emoji: '🕹️',
-    teaser: 'Behind this door: a fun fact about this very site — did you know there are four full games hidden inside?',
-    spotlight: {
-      title: 'Hidden Feature: The EPB Arcade 🎮',
-      subtitle: 'Four Games, One Team',
-      body: 'The EPB Team Site is home to a full <strong>Arcade with four custom-built games</strong>: 🚗 GM Connections Rally, 🏃 CPB Endless Runner, 🐸 Data Courier (Frogger), and 🚐 The Connection Trail. All four are themed around real CPB milestones. If you haven\'t played them yet, consider this your gift. 🎁'
-    },
-    trivia: {
-      question: 'How many arcade games are available in the EPB Arcade?',
-      options: ['2', '3', '4', '5'],
-      answer: 2,
-      explanation: 'The EPB Arcade has <strong>4 games</strong>: GM Connections Rally, CPB Endless Runner, Data Courier, and The Connection Trail — all built around real team milestones.'
-    },
-    word: 'saves'
-  },
-  {
-    day: 22,
-    emoji: '🤖',
-    teaser: 'Behind this door: the spring meeting that put AI on the agenda — and challenged the team to think differently.',
-    spotlight: {
-      title: 'April 2026 Meeting: AI Innovation',
-      subtitle: 'The 45-Minute Breakout Challenge',
-      body: 'The <strong>April 2026 team meeting</strong> was themed around <strong>AI Innovation</strong> and featured a 45-minute breakout challenge. The team dove into how AI could reshape planning, strategy, and analytics — clearly ahead of the curve. The future arrived early for CPB S&P. ✨'
-    },
-    trivia: {
-      question: 'What was the central theme of the April 2026 CPB team meeting?',
-      options: ['Data Strategy', 'AI Innovation', 'Customer Experience', 'Growth Planning'],
-      answer: 1,
-      explanation: 'The April 2026 meeting centred on <strong>AI Innovation</strong>, including a 45-minute breakout challenge that pushed the team to imagine AI-powered planning.'
-    },
-    word: 'this'
-  },
-  {
-    day: 23,
-    emoji: '🏁',
-    teaser: 'Behind this door: the finish line — a connection count that capped off an extraordinary two-year run.',
-    spotlight: {
-      title: 'Milestone: 667,197 Connections',
-      subtitle: 'October 2026',
-      body: 'October 2026: <strong>667,197 total connections</strong>. That\'s the number that marks the finish line of one of the most remarkable growth stories in CPB history. From 25,000 in January 2024 to over 667,000 in October 2026 — a 26× increase. This team did that. Every single person behind this door contributed to that number. 🎯'
-    },
-    trivia: {
-      question: 'What was the total connection count reached in October 2026?',
-      options: ['500,000', '615,590', '667,197', '700,000'],
-      answer: 2,
-      explanation: '<strong>667,197 connections</strong> in October 2026 — the culmination of a growth story that started with 25,000 in January 2024.'
-    },
     word: 'unforgettable'
   },
   {
-    day: 24,
+    day: 18,
     emoji: '🎄',
-    teaser: 'The final door. The last word. The full message. Open it.',
+    teaser: 'The final door. The last word. The complete 18-word thank-you message. Open it.',
     spotlight: {
       title: '🎄 The Message Is Complete',
       subtitle: 'From Derek & the CPB S&P Leadership Team',
-      body: 'You\'ve opened all 24 doors. You\'ve collected every word. And now the message is whole. <br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You built four arcade games, delivered three major team meetings, presented to leadership, and kept finding humour in the chaos. <br><br>Thank you. Genuinely. Have a wonderful holiday. ❤️'
+      body: 'You\'ve opened all 18 doors and collected every word. And now the message is whole. <br><br>This team went from <strong>25,000 to 667,197 connections</strong>. You built four arcade games, delivered three major team meetings, presented to leadership, automated month-end, and kept finding humour in the chaos. <br><br>Thank you. Genuinely. Have a wonderful holiday season. ❤️'
     },
     trivia: {
-      question: 'Over how many years did the CPB team grow from 25,000 to 667,000+ connections?',
+      question: 'Over approximately how many years did the CPB team grow from 25,000 to 667,000+ connections?',
       options: ['1 year', '2 years', '3 years', '4 years'],
       answer: 1,
       explanation: 'The CPB team achieved this growth over <strong>approximately 2 years</strong> — from January 2024 to October 2026. An incredible feat by an incredible team. 🏆'

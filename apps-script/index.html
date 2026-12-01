@@ -110,7 +110,7 @@
       <button class="ws-card ws-card--advent" data-section="advent">
         <span class="ws-num">Section 07</span>
         <span class="ws-title">🎄 Advent Calendar</span>
-        <span class="ws-blurb">24 doors, 24 team spotlights, trivia points, and a secret 24-word thank-you message. December 2026.</span>
+        <span class="ws-blurb">18 doors, 18 team spotlights, trivia points, and a secret 18-word thank-you message. December 2026.</span>
         <span class="ws-go">Open <i>&rarr;</i></span>
       </button>
     </div>
@@ -863,7 +863,7 @@
       <div class="hero-in">
         <span class="eyebrow">Advent &middot; December 2026</span>
         <h1 class="hero-t">🎄 CPB Advent Calendar.</h1>
-        <p class="hero-l">24 doors. 24 team spotlights, fun facts, and trivia questions. Collect all 24 words to reveal a secret thank-you message &mdash; one door per day through December 24.</p>
+        <p class="hero-l">18 doors. 18 team spotlights, fun facts, and trivia questions. Collect all 18 words to reveal a secret thank-you message &mdash; one door per weekday through December 18.</p>
       </div>
     </header>
 
@@ -881,14 +881,14 @@
             </a>
           </div>
           <div class="advent-today-right" id="adventNotDecember" hidden>
-            <p style="color:var(--grey-l);font-size:14px;">The advent calendar runs December 1&ndash;24. Come back then to open your first door!</p>
+            <p style="color:var(--grey-l);font-size:14px;">The advent calendar runs December 1&ndash;18 (weekdays). Come back then to open your first door!</p>
           </div>
         </div>
 
         <!-- How it works -->
         <div class="sect-hd" style="margin-top:52px">
           <h2 class="h3">How it works.</h2>
-          <p class="sect-sub">Each December day unlocks one door. Open it to find a team spotlight, a trivia question worth up to 10 points, and one mystery word. Collect all 24 words and the thank-you message is complete.</p>
+          <p class="sect-sub">Each December weekday unlocks one door. Open it to find a team spotlight, a trivia question worth up to 10 points, and one mystery word. Collect all 18 words and the thank-you message is complete.</p>
         </div>
 
         <div class="advent-how-grid reveal">
@@ -905,7 +905,7 @@
           <div class="advent-how-card">
             <div class="advent-how-icon">🎁</div>
             <div class="advent-how-title">Part C &mdash; Mystery Word</div>
-            <p class="advent-how-desc">Every opened door reveals one word of a 24-word thank-you message. Complete all 24 to see the full message &amp; trigger the confetti.</p>
+            <p class="advent-how-desc">Every opened door reveals one word of an 18-word thank-you message. Complete all 18 to see the full message &amp; trigger the confetti.</p>
           </div>
         </div>
 
@@ -953,19 +953,13 @@
       15: 'The team\'s market intelligence expert — with a unique title to match.',
       16: 'A Sr. Strategy Manager on Tyler\'s WLN team who had a standout 2026.',
       17: 'A frontline IoT strategist and proud owner of one of the team\'s famous pets.',
-      18: 'A sharp IoT analyst who helped the team navigate a rapidly scaling portfolio.',
-      19: 'The CPB team\'s product thinker — a rare role that blends planning and product strategy.',
-      20: 'The milestone that proved this wasn\'t a fluke — over half a million and still climbing.',
-      21: 'A fun fact about this very site — did you know four full games are hidden inside?',
-      22: 'The spring meeting that put AI on the agenda and challenged the team to think differently.',
-      23: 'The finish line — a connection count that capped off an extraordinary two-year run.',
-      24: 'The final door. The last word. The full 24-word message is now complete. Open it.'
+      18: 'The final door. The last word. The full 18-word message is now complete. Open it.'
     };
 
     var now   = new Date();
     var month = now.getMonth();  // 11 = December
     var dom   = now.getDate();
-    var day   = (month === 11 && dom >= 1 && dom <= 24) ? dom : null;
+    var day   = (month === 11 && dom >= 1 && dom <= 18) ? dom : null;
 
     if (day) {
       document.getElementById('adventDayNum').textContent   = day;

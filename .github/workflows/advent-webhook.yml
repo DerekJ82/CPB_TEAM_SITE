@@ -1,10 +1,10 @@
 name: Advent Calendar — Daily Google Chat Notification
 
-# Fires daily at 9:00 AM ET (14:00 UTC) throughout December.
+# Fires weekdays at 1:30 PM PT (21:30 UTC) throughout Dec 1–18.
 # Manual trigger supports dry-run preview of any day's payload.
 on:
   schedule:
-    - cron: '0 14 1-24 12 *'   # 9 AM ET, Dec 1–24 only
+    - cron: '30 21 1-18 12 *'   # 1:30 PM PT (UTC-8), Dec 1–18 only
 
   workflow_dispatch:
     inputs:
@@ -15,7 +15,7 @@ on:
         type: choice
         options: ['true', 'false']
       override_day:
-        description: 'Override day (1–24). Leave blank to use today.'
+        description: 'Override day (1–18). Leave blank to use today.'
         required: false
         default: ''
 
@@ -27,6 +27,16 @@ jobs:
       - name: Determine door number
         id: date
         run: |
+          # Skip weekends (unless a specific day is manually overridden)
+          if [ -z "${{ github.event.inputs.override_day }}" ]; then
+            DOW=$(date -u +%u)  # 1=Mon...7=Sun
+            if [ "$DOW" -ge 6 ]; then
+              echo "Weekend — no webhook sent."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
           if [ -n "${{ github.event.inputs.override_day }}" ]; then
             DAY="${{ github.event.inputs.override_day }}"
           else
@@ -35,7 +45,7 @@ jobs:
 
           MONTH=$(date -u +%-m)
 
-          if [ "$MONTH" != "12" ] || [ "$DAY" -lt 1 ] || [ "$DAY" -gt 24 ]; then
+          if [ "$MONTH" != "12" ] || [ "$DAY" -lt 1 ] || [ "$DAY" -gt 18 ]; then
             echo "Not a December advent day — skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -74,13 +84,7 @@ jobs:
             15) EMOJI="🔍";  TEASER="The team's market intelligence expert — with a unique title to match." ;;
             16) EMOJI="🌟";  TEASER="A Sr. Strategy Manager on Tyler's WLN team who had a standout 2026." ;;
             17) EMOJI="💫";  TEASER="A frontline IoT strategist and proud owner of one of the team's famous pets." ;;
-            18) EMOJI="🌺";  TEASER="A sharp IoT analyst who helped the team navigate a rapidly scaling portfolio." ;;
-            19) EMOJI="🎯";  TEASER="The CPB team's product thinker — a rare role that blends planning and product strategy." ;;
-            20) EMOJI="🛸";  TEASER="The milestone that proved this wasn't a fluke — over half a million and still climbing." ;;
-            21) EMOJI="🕹️";  TEASER="A fun fact about this very site — did you know four full games are hidden inside?" ;;
-            22) EMOJI="🤖";  TEASER="The spring meeting that put AI on the agenda and challenged the team to think differently." ;;
-            23) EMOJI="🏁";  TEASER="The finish line — a connection count that capped off an extraordinary two-year run." ;;
-            24) EMOJI="🎄";  TEASER="The final door. The last word. The full 24-word message is now complete. Open it." ;;
+            18) EMOJI="🎄";  TEASER="The final door. The last word. The full 18-word message is now complete. Open it." ;;
           esac
 
           # Ordinal suffix
@@ -106,7 +110,7 @@ jobs:
                     },
                     {
                       "textParagraph": {
-                        "text": "Open the door to find today's team spotlight, a quick trivia question (+10 pts!), and your mystery word — one of 24 that build a special thank-you message."
+                        "text": "Open the door to find today's team spotlight, a quick trivia question (+10 pts!), and your mystery word — one of 18 that build a special thank-you message."
                       }
                     },
                     {
