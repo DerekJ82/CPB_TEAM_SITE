@@ -1,10 +1,10 @@
-name: Advent Calendar — Finale Reveal (Dec 21)
+name: Advent Calendar — Finale Reveal (Dec 18)
 
-# Fires Dec 21 at 9 AM PT (17:00 UTC) — intentionally on a Sunday; no weekend skip.
+# Fires Dec 18 at 9 AM PT (17:00 UTC) — same day as the final door.
 # Manual trigger supports dry-run preview.
 on:
   schedule:
-    - cron: '0 17 21 12 *'
+    - cron: '0 17 18 12 *'
 
   workflow_dispatch:
     inputs:
@@ -116,7 +116,7 @@ jobs:
               'cardId': 'advent-finale-2026',
               'card': {
                 'header': {
-                  'title':    '🎄  Advent Finale — The Message Is Revealed',
+                  'title':    '🎄  The Message Is Revealed — Dec 18',
                   'subtitle': 'CPB Team Advent Calendar 2026'
                 },
                 'sections': [{'widgets': widgets}]

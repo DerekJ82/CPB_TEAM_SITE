@@ -525,12 +525,12 @@ Guess recorded in sheet.
 
 
 ================================================================
-FINALE — Sunday, December 21 (9:00 AM PT)
+FINALE — Friday, December 18 (9:00 AM PT)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-A second Google Chat message fires on Dec 21 (intentionally on a weekend -- it's a special
-post, not a door). It fetches everyone's accumulated guesses from the Google Sheet and posts
-a scorecard showing:
+A second Google Chat message fires on Dec 18 at 9 AM PT -- same day as the final door,
+posted earlier in the morning before the 2 PM door webhook. It fetches everyone's accumulated
+guesses from the Google Sheet and posts a scorecard showing:
 
   -- The full 14-word message in green
   -- Each participant's reconstructed message (using their guesses, or "--" for missing days)
