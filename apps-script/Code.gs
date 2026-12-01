@@ -1,6 +1,10 @@
 // ─── Entry Point ─────────────────────────────────────────────────────────────
 
 function doGet(e) {
+  var action = e && e.parameter && e.parameter.action;
+  if (action === 'submitAdventGuess') return _adventSubmitGuess(e.parameter);
+  if (action === 'getAdventGuesses')  return _adventGetGuesses();
+
   var meetingId = e && e.parameter && e.parameter.meeting;
 
   if (meetingId) {
@@ -59,6 +63,70 @@ function doGet(e) {
 
 function include(filename) {
   return HtmlService.createHtmlOutputFromFile(filename).getContent();
+}
+
+
+// ─── Advent Calendar — Guess Storage ─────────────────────────────────────────
+// Guesses are submitted via GET from the static GitHub Pages calendar so we
+// avoid CORS/redirect issues with POST. Data lands in the "Advent Guesses" tab
+// of TEAM_SHEET_ID. Each row: Timestamp | Name | Day | Guess
+
+function _adventSubmitGuess(params) {
+  try {
+    var props   = PropertiesService.getScriptProperties();
+    var sheetId = props.getProperty('TEAM_SHEET_ID');
+    if (!sheetId) return _jsonOut({ error: 'TEAM_SHEET_ID not configured' });
+
+    var ss  = SpreadsheetApp.openById(sheetId);
+    var tab = ss.getSheetByName('Advent Guesses');
+    if (!tab) {
+      tab = ss.insertSheet('Advent Guesses');
+      tab.appendRow(['Timestamp', 'Name', 'Day', 'Guess']);
+      tab.getRange('1:1').setFontWeight('bold')
+         .setBackground('#4b286d').setFontColor('#ffffff');
+      tab.setColumnWidth(1, 180);
+      tab.setColumnWidth(2, 160);
+      tab.setColumnWidth(3, 60);
+      tab.setColumnWidth(4, 320);
+    }
+
+    tab.appendRow([
+      new Date().toISOString(),
+      String(params.name  || 'Anonymous'),
+      parseInt(params.day, 10) || 0,
+      String(params.guess || '')
+    ]);
+
+    return _jsonOut({ ok: true });
+  } catch (err) {
+    return _jsonOut({ error: err.toString() });
+  }
+}
+
+function _adventGetGuesses() {
+  try {
+    var props   = PropertiesService.getScriptProperties();
+    var sheetId = props.getProperty('TEAM_SHEET_ID');
+    if (!sheetId) return _jsonOut([]);
+
+    var ss  = SpreadsheetApp.openById(sheetId);
+    var tab = ss.getSheetByName('Advent Guesses');
+    if (!tab || tab.getLastRow() < 2) return _jsonOut([]);
+
+    var rows = tab.getDataRange().getValues().slice(1); // skip header
+    var data = rows.map(function(r) {
+      return { timestamp: r[0], name: r[1], day: r[2], guess: r[3] };
+    });
+    return _jsonOut(data);
+  } catch (err) {
+    return _jsonOut({ error: err.toString() });
+  }
+}
+
+function _jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 

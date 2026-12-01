@@ -1,0 +1,150 @@
+name: Advent Calendar — Finale Reveal (Dec 21)
+
+# Fires Dec 21 at 9 AM PT (17:00 UTC) — intentionally on a Sunday; no weekend skip.
+# Manual trigger supports dry-run preview.
+on:
+  schedule:
+    - cron: '0 17 21 12 *'
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run — print payload but do NOT post to Google Chat'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+
+jobs:
+  finale:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fetch guesses and post finale card
+        env:
+          TEAM_WEBHOOK_URL:      ${{ secrets.TEAM_WEBHOOK_URL }}
+          APPS_SCRIPT_EXEC_URL:  ${{ secrets.APPS_SCRIPT_EXEC_URL }}
+          DRY_RUN:               ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          python3 << 'PYEOF'
+          import json, os, subprocess, urllib.request
+
+          ACTUAL = {
+            1:  'Thank',         2:  'you',   3:  'to',    4: 'every',
+            5:  'brilliant',     8:  'person', 9: 'on',    10: 'this',
+            11: 'CPB',           12: 'team',  15: 'for',   16: 'an',
+            17: 'unforgettable', 18: 'year!'
+          }
+          DAY_ORDER = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18]
+          ACTUAL_MSG = ' '.join(ACTUAL[d] for d in DAY_ORDER)
+
+          # ── Fetch guesses ──────────────────────────────────────────────────
+          exec_url = os.environ.get('APPS_SCRIPT_EXEC_URL', '').strip()
+          if not exec_url:
+            print('ERROR: APPS_SCRIPT_EXEC_URL secret is not set.')
+            raise SystemExit(1)
+
+          result = subprocess.run(
+            ['curl', '-sL', f'{exec_url}?action=getAdventGuesses'],
+            capture_output=True, text=True, timeout=30
+          )
+          raw = result.stdout.strip()
+          print(f'Fetched {len(raw)} chars from Apps Script')
+
+          try:
+            rows = json.loads(raw)
+            if not isinstance(rows, list):
+              rows = []
+          except Exception as ex:
+            print(f'JSON parse error: {ex}')
+            rows = []
+
+          # ── Group by person: last guess per (name, day) wins ───────────────
+          people = {}
+          for r in rows:
+            if not isinstance(r, dict):
+              continue
+            name  = str(r.get('name', 'Anonymous')).strip() or 'Anonymous'
+            day   = int(r.get('day', 0)) if str(r.get('day', '')).isdigit() else 0
+            guess = str(r.get('guess', '')).strip()
+            if day in ACTUAL:
+              people.setdefault(name, {})[day] = guess
+
+          # ── Build widgets ─────────────────────────────────────────────────
+          widgets = [
+            {'textParagraph': {'text': '<b>The 14-word message is finally revealed!</b>'}},
+            {'textParagraph': {'text': f'<font color="#66CC00"><b>{ACTUAL_MSG}</b></font>'}},
+          ]
+
+          if people:
+            widgets.append({'textParagraph': {'text': '<b>Here\'s how everyone did:</b>'}})
+            for name in sorted(people.keys()):
+              guesses = people[name]
+              parts   = []
+              correct = 0
+              for d in DAY_ORDER:
+                if d == 1:
+                  # pre-revealed — everyone gets this one
+                  parts.append(ACTUAL[1])
+                  correct += 1
+                elif d in guesses:
+                  g = guesses[d]
+                  parts.append(g)
+                  if g.lower().strip() == ACTUAL[d].lower():
+                    correct += 1
+                else:
+                  parts.append('—')
+
+              their_msg = ' '.join(parts)
+              score     = f'{correct}/14'
+              widgets.append({
+                'decoratedText': {
+                  'topLabel': f'{name}  ·  {score} correct',
+                  'text':     their_msg,
+                  'wrapText': True,
+                }
+              })
+          else:
+            widgets.append({
+              'textParagraph': {
+                'text': 'No guesses were recorded — the message stands alone. 🎄'
+              }
+            })
+
+          payload = {
+            'cardsV2': [{
+              'cardId': 'advent-finale-2026',
+              'card': {
+                'header': {
+                  'title':    '🎄  Advent Finale — The Message Is Revealed',
+                  'subtitle': 'CPB Team Advent Calendar 2026'
+                },
+                'sections': [{'widgets': widgets}]
+              }
+            }]
+          }
+
+          payload_bytes = json.dumps(payload).encode('utf-8')
+
+          dry_run = os.environ.get('DRY_RUN', 'true').lower() == 'true'
+          if dry_run:
+            print('=== DRY RUN — payload that would be sent ===')
+            print(json.dumps(payload, indent=2))
+          else:
+            webhook_url = os.environ.get('TEAM_WEBHOOK_URL', '').strip()
+            if not webhook_url:
+              print('ERROR: TEAM_WEBHOOK_URL secret is not set.')
+              raise SystemExit(1)
+            req = urllib.request.Request(
+              webhook_url,
+              data=payload_bytes,
+              headers={'Content-Type': 'application/json'},
+              method='POST'
+            )
+            try:
+              with urllib.request.urlopen(req) as resp:
+                print(f'✓ Posted Advent Finale to Google Chat (HTTP {resp.status})')
+            except Exception as ex:
+              print(f'✗ Google Chat post failed: {ex}')
+              raise SystemExit(1)
+          PYEOF

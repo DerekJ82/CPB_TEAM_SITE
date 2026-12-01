@@ -604,7 +604,7 @@
     .trivia-awarded.show { display: block; }
 
     /* Part C */
-    .word-reveal { text-align: center; padding: 8px 0; }
+    .word-reveal { padding: 6px 0; }
 
     .word-locked-msg {
       font-size: 12px;
@@ -613,29 +613,32 @@
       text-transform: uppercase;
       color: var(--grey-l);
     }
-    .word-locked-msg.unlocked { display: none; }
-
-    .word-display {
-      font-size: clamp(28px, 6vw, 44px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--purple);
-      margin-bottom: 6px;
-      display: none;
-    }
-    .word-display.show { display: block; }
 
     .word-position {
       font-size: 11px;
-      font-weight: 500;
-      color: var(--grey-l);
-      letter-spacing: 0.06em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      display: none;
+      color: var(--grey-l);
+      margin-bottom: 10px;
     }
-    .word-position.show { display: block; }
 
-    .word-unlock-btn {
+    .word-guess-wrap { display: flex; flex-direction: column; gap: 10px; }
+
+    .word-guess-input {
+      font-family: var(--text);
+      font-size: 15px;
+      border: 1px solid var(--line-d);
+      color: var(--ink);
+      padding: 10px 14px;
+      outline: none;
+      border-radius: 6px;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    .word-guess-input:focus { border-color: var(--purple); }
+
+    .word-guess-submit {
       font-family: var(--text);
       font-size: 13px;
       font-weight: 700;
@@ -645,12 +648,34 @@
       padding: 10px 22px;
       border-radius: 6px;
       cursor: pointer;
-      margin-top: 12px;
-      display: none;
+      align-self: flex-start;
       transition: background 0.15s;
     }
-    .word-unlock-btn.show { display: inline-block; }
-    .word-unlock-btn:hover { background: var(--purple-d); }
+    .word-guess-submit:hover { background: var(--purple-d); }
+
+    .word-confirmed-box {
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .word-confirmed-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--grey-l);
+      margin-bottom: 6px;
+    }
+    .word-confirmed-value {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--purple);
+    }
+
+    .word-slot.guessed { color: var(--purple-l); font-style: italic; }
+    .word-slot.actual  { color: var(--xmas-grn); font-style: normal; }
 
     /* ── Footer ─────────────────────────────── */
     .site-footer {
@@ -767,12 +792,30 @@
       </div>
 
       <div class="modal-section">
-        <div class="section-tag c"><span class="dot"></span>Part C — Mystery Word</div>
+        <div class="section-tag c"><span class="dot"></span>Part C — Your Word Guess</div>
         <div class="word-reveal">
-          <div class="word-locked-msg" id="word-locked-msg">Answer the trivia question to unlock your mystery word</div>
-          <div class="word-display"  id="word-display"></div>
-          <div class="word-position" id="word-position"></div>
-          <button class="word-unlock-btn" id="word-unlock-btn" onclick="unlockWord()">🎁 Reveal my mystery word</button>
+
+          <!-- State 1: trivia not yet done -->
+          <div class="word-locked-msg" id="word-locked-msg">Answer the trivia question first to unlock your word guess.</div>
+
+          <!-- State 2: trivia done, no guess yet (also used for pre-revealed word 1) -->
+          <div id="word-guess-area" style="display:none">
+            <div class="word-position" id="word-position"></div>
+            <div class="word-guess-wrap" id="word-guess-wrap">
+              <input class="word-guess-input" id="word-guess-input" type="text" maxlength="30" placeholder="e.g. brilliant" autocomplete="off" />
+              <button class="word-guess-submit" id="word-guess-submit" onclick="submitGuess()">✓ Lock in my guess</button>
+            </div>
+          </div>
+
+          <!-- State 3: guess submitted -->
+          <div id="word-confirmed-area" style="display:none">
+            <div class="word-position" id="word-position-confirmed"></div>
+            <div class="word-confirmed-box">
+              <div class="word-confirmed-label">Your guess</div>
+              <div class="word-confirmed-value" id="word-confirmed-value"></div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -787,32 +830,37 @@
 //   1  = one wrong try (second still available — NOT finalized)
 //   11 = correct first try  → +10 pts (finalized)
 //   25 = correct second try → +5 pts  (finalized)
-//   2  = both tries wrong   → +0 pts  (finalized, word still unlocks)
+//   2  = both tries wrong   → +0 pts  (finalized)
 
-const KEY_NAME   = 'cpb_advent_name';
-const KEY_POINTS = 'cpb_advent_points';
-const KEY_OPENED = 'cpb_advent_opened';
-const KEY_TRIES  = 'cpb_advent_tries';
-const KEY_WORDS  = 'cpb_advent_words';
+const KEY_NAME    = 'cpb_advent_name';
+const KEY_POINTS  = 'cpb_advent_points';
+const KEY_OPENED  = 'cpb_advent_opened';
+const KEY_TRIES   = 'cpb_advent_tries';
+const KEY_GUESSES = 'cpb_advent_guesses';
+
+// Replace YOUR_SCRIPT_ID_HERE with the deployed Apps Script exec URL
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID_HERE/exec';
+// Actual words revealed Dec 21 at 9 AM PT (17:00 UTC)
+const REVEAL_DATE = new Date('2026-12-21T17:00:00Z');
 
 function isTriviaFinalized(t) { return t === 11 || t === 25 || t === 2; }
 
 function loadState() {
   return {
-    name:   localStorage.getItem(KEY_NAME) || '',
-    points: parseInt(localStorage.getItem(KEY_POINTS) || '0', 10),
-    opened: JSON.parse(localStorage.getItem(KEY_OPENED) || '[]'),
-    tries:  JSON.parse(localStorage.getItem(KEY_TRIES)  || '{}'),
-    words:  JSON.parse(localStorage.getItem(KEY_WORDS)  || '{}'),
+    name:    localStorage.getItem(KEY_NAME) || '',
+    points:  parseInt(localStorage.getItem(KEY_POINTS) || '0', 10),
+    opened:  JSON.parse(localStorage.getItem(KEY_OPENED)  || '[]'),
+    tries:   JSON.parse(localStorage.getItem(KEY_TRIES)   || '{}'),
+    guesses: JSON.parse(localStorage.getItem(KEY_GUESSES) || '{}'),
   };
 }
 
 function saveState(s) {
   if (s.name) localStorage.setItem(KEY_NAME, s.name);
-  localStorage.setItem(KEY_POINTS, String(s.points));
-  localStorage.setItem(KEY_OPENED, JSON.stringify(s.opened));
-  localStorage.setItem(KEY_TRIES,  JSON.stringify(s.tries));
-  localStorage.setItem(KEY_WORDS,  JSON.stringify(s.words));
+  localStorage.setItem(KEY_POINTS,  String(s.points));
+  localStorage.setItem(KEY_OPENED,  JSON.stringify(s.opened));
+  localStorage.setItem(KEY_TRIES,   JSON.stringify(s.tries));
+  localStorage.setItem(KEY_GUESSES, JSON.stringify(s.guesses));
 }
 
 let state = loadState();
@@ -854,22 +902,37 @@ function renderNameBar() {
 
 /* ── Banner ─────────────────────────────────────────── */
 function renderBanner() {
-  const container = document.getElementById('banner-words');
+  const container   = document.getElementById('banner-words');
+  const afterReveal = new Date() >= REVEAL_DATE;
   container.innerHTML = '';
   ADVENT_DATA.forEach((entry, idx) => {
-    const revealed = idx === 0 || !!state.words[entry.day]; // Word 1 always shown as starting hint
     const span = document.createElement('span');
-    span.className = `word-slot ${revealed ? 'filled' : 'empty'}`;
-    span.textContent = revealed ? entry.word : entry.word.replace(/\S/g, '·');
+    if (afterReveal) {
+      span.className = 'word-slot actual';
+      span.textContent = entry.word;
+    } else if (idx === 0) {
+      // Word 1 always pre-revealed as a starting hint
+      span.className = 'word-slot filled';
+      span.textContent = entry.word;
+    } else if (state.guesses[entry.day]) {
+      // User submitted a guess — show it in italic purple
+      span.className = 'word-slot guessed';
+      span.textContent = state.guesses[entry.day];
+    } else {
+      span.className = 'word-slot empty';
+      span.textContent = entry.word.replace(/\S/g, '·');
+    }
     container.appendChild(span);
   });
 }
 
 /* ── Stats ──────────────────────────────────────────── */
 function renderStats() {
+  const guessCount = Object.keys(state.guesses).length;
+  const wordsFound = Math.min(1 + guessCount, 14); // +1 for pre-revealed Word 1
   document.getElementById('stat-doors').textContent  = `${state.opened.length} / 14`;
   document.getElementById('stat-points').textContent = `${state.points} pts`;
-  document.getElementById('stat-words').textContent  = `${Object.keys(state.words).length} / 14`;
+  document.getElementById('stat-words').textContent  = `${wordsFound} / 14`;
 }
 
 /* ── Door grid ──────────────────────────────────────── */
@@ -923,13 +986,13 @@ function openModal(day) {
     renderStats();
   }
 
-  document.getElementById('modal-day-label').textContent = `Door #${day} — Dec ${day}, 2026`;
+  document.getElementById('modal-day-label').textContent    = `Door #${day} — Dec ${day}, 2026`;
   document.getElementById('spotlight-title').textContent    = entry.spotlight.title;
   document.getElementById('spotlight-subtitle').textContent = entry.spotlight.subtitle;
   document.getElementById('spotlight-body').innerHTML       = entry.spotlight.body;
 
   renderTrivia(entry, tries);
-  renderWordReveal(entry, tries, !!state.words[day]);
+  renderWordGuess(entry, tries);
 
   document.getElementById('modal-backdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -984,8 +1047,8 @@ function renderTrivia(entry, tries) {
 }
 
 function onTriviaAnswer(chosen, correct, explanation) {
-  const entry      = ADVENT_DATA.find(e => e.day === currentDay);
-  const prevTries  = state.tries[currentDay] || 0;
+  const entry     = ADVENT_DATA.find(e => e.day === currentDay);
+  const prevTries = state.tries[currentDay] || 0;
   if (isTriviaFinalized(prevTries)) return;
 
   const isSecondTry = prevTries === 1;
@@ -994,8 +1057,8 @@ function onTriviaAnswer(chosen, correct, explanation) {
 
   buttons.forEach((btn, i) => {
     btn.disabled = true;
-    if (i === correct)                    btn.classList.add('correct');
-    if (i === chosen && !isCorrect)       btn.classList.add('wrong');
+    if (i === correct)              btn.classList.add('correct');
+    if (i === chosen && !isCorrect) btn.classList.add('wrong');
   });
 
   const badge = document.getElementById('trivia-badge');
@@ -1014,7 +1077,7 @@ function onTriviaAnswer(chosen, correct, explanation) {
     document.getElementById('trivia-explanation').classList.add('show');
     document.getElementById('trivia-awarded').textContent = `+${pts} points added to your total!`;
     document.getElementById('trivia-awarded').classList.add('show');
-    renderWordReveal(entry, code, !!state.words[currentDay]);
+    renderWordGuess(entry, code);
 
   } else if (isSecondTry) {
     state.tries[currentDay] = 2;
@@ -1023,7 +1086,7 @@ function onTriviaAnswer(chosen, correct, explanation) {
     badge.style.cssText = 'border-color:var(--xmas-red);color:var(--xmas-red)';
     document.getElementById('trivia-explanation').innerHTML = explanation;
     document.getElementById('trivia-explanation').classList.add('show');
-    renderWordReveal(entry, 2, !!state.words[currentDay]);
+    renderWordGuess(entry, 2);
 
   } else {
     state.tries[currentDay] = 1;
@@ -1036,43 +1099,84 @@ function onTriviaAnswer(chosen, correct, explanation) {
   }
 }
 
-/* ── Word reveal ────────────────────────────────────── */
-function renderWordReveal(entry, tries, wordDone) {
-  const answered  = isTriviaFinalized(tries);
-  const lockedMsg = document.getElementById('word-locked-msg');
-  const wordDisp  = document.getElementById('word-display');
-  const wordPos   = document.getElementById('word-position');
-  const unlockBtn = document.getElementById('word-unlock-btn');
+/* ── Word guess ─────────────────────────────────────── */
+function renderWordGuess(entry, tries) {
+  const answered      = isTriviaFinalized(tries);
+  const wordPos       = ADVENT_DATA.findIndex(e => e.day === entry.day) + 1;
+  const posLabel      = `Word ${wordPos} of 14`;
+  const isDay1        = entry.day === 1;
+  const hasGuess      = !!state.guesses[entry.day];
+
+  const lockedMsg     = document.getElementById('word-locked-msg');
+  const guessArea     = document.getElementById('word-guess-area');
+  const confirmedArea = document.getElementById('word-confirmed-area');
 
   if (!answered) {
-    lockedMsg.classList.remove('unlocked');
-    wordDisp.classList.remove('show');
-    wordPos.classList.remove('show');
-    unlockBtn.classList.remove('show');
+    lockedMsg.style.display     = '';
+    guessArea.style.display     = 'none';
+    confirmedArea.style.display = 'none';
     return;
   }
-  lockedMsg.classList.add('unlocked');
-  if (wordDone) {
-    wordDisp.textContent = entry.word;
-    wordDisp.classList.add('show');
-    wordPos.textContent = `Word ${ADVENT_DATA.findIndex(e => e.day === entry.day) + 1} of 14`;
-    wordPos.classList.add('show');
-    unlockBtn.classList.remove('show');
+
+  if (isDay1) {
+    // Word 1 is pre-revealed — show confirmed state with the actual word
+    lockedMsg.style.display     = 'none';
+    guessArea.style.display     = 'none';
+    confirmedArea.style.display = '';
+    document.getElementById('word-position-confirmed').textContent = posLabel;
+    const labelEl = confirmedArea.querySelector('.word-confirmed-label');
+    if (labelEl) labelEl.textContent = 'First word (pre-revealed)';
+    document.getElementById('word-confirmed-value').textContent = entry.word;
+    return;
+  }
+
+  if (hasGuess) {
+    lockedMsg.style.display     = 'none';
+    guessArea.style.display     = 'none';
+    confirmedArea.style.display = '';
+    document.getElementById('word-position-confirmed').textContent = posLabel;
+    const labelEl = confirmedArea.querySelector('.word-confirmed-label');
+    if (labelEl) labelEl.textContent = 'Your guess';
+    document.getElementById('word-confirmed-value').textContent = state.guesses[entry.day];
   } else {
-    unlockBtn.classList.add('show');
-    wordDisp.classList.remove('show');
-    wordPos.classList.remove('show');
+    lockedMsg.style.display     = 'none';
+    guessArea.style.display     = '';
+    confirmedArea.style.display = 'none';
+    document.getElementById('word-position').textContent = posLabel;
+    const inp = document.getElementById('word-guess-input');
+    inp.value = '';
+    inp.style.borderColor = '';
+    setTimeout(() => inp.focus(), 50);
   }
 }
 
-function unlockWord() {
+function submitGuess() {
   const entry = ADVENT_DATA.find(e => e.day === currentDay);
-  state.words[currentDay] = true;
+  if (!entry || currentDay === 1) return;
+
+  const inp   = document.getElementById('word-guess-input');
+  const guess = inp.value.trim();
+  if (!guess) {
+    inp.style.borderColor = 'var(--xmas-red)';
+    setTimeout(() => { inp.style.borderColor = ''; }, 1500);
+    return;
+  }
+
+  state.guesses[currentDay] = guess;
   saveState(state);
-  renderWordReveal(entry, state.tries[currentDay] || 1, true);
+  renderWordGuess(entry, state.tries[currentDay] || 0);
   renderBanner();
   renderStats();
-  if (currentDay === 18 && Object.keys(state.words).length === 14) launchConfetti();
+  postGuessToServer(state.name, currentDay, guess);
+
+  if (currentDay === 18) launchConfetti();
+}
+
+function postGuessToServer(name, day, guess) {
+  if (!name || APPS_SCRIPT_URL.includes('YOUR_SCRIPT_ID_HERE')) return;
+  const url = `${APPS_SCRIPT_URL}?action=submitAdventGuess` +
+              `&name=${encodeURIComponent(name)}&day=${day}&guess=${encodeURIComponent(guess)}`;
+  fetch(url, { mode: 'no-cors' }).catch(() => {});
 }
 
 /* ── Confetti ───────────────────────────────────────── */
@@ -1098,7 +1202,13 @@ function checkDeepLink() {
 document.getElementById('modal-backdrop').addEventListener('click', e => {
   if (e.target === document.getElementById('modal-backdrop')) closeModal();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && currentDay && currentDay !== 1 &&
+      document.getElementById('word-guess-area').style.display !== 'none') {
+    submitGuess();
+  }
+});
 
 /* ── Init ───────────────────────────────────────────── */
 function init() {
