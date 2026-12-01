@@ -1,10 +1,10 @@
 name: Advent Calendar — Daily Google Chat Notification
 
-# Fires weekdays at 2:00 PM PT (22:00 UTC) throughout Dec 1–18.
+# Fires weekdays at 2:30 PM PT (22:30 UTC) throughout Dec 1–18.
 # Manual trigger supports dry-run preview of any day's payload.
 on:
   schedule:
-    - cron: '0 22 1-18 12 *'   # 2:00 PM PT (UTC-8), Dec 1–18 only
+    - cron: '30 22 1-18 12 *'   # 2:30 PM PT (UTC-8), Dec 1–18 only
 
   workflow_dispatch:
     inputs:

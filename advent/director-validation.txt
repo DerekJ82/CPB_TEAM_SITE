@@ -9,7 +9,7 @@ DOOR 1 — Tuesday, December 1
 Word: Thank
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 📈
 Teaser: A Sr. Strategy Manager who made dashboards look like art at the July team meeting.
 [Day 1 also includes opening intro: "The CPB Team Advent Calendar is here! Each weekday
@@ -48,7 +48,7 @@ DOOR 2 — Wednesday, December 2
 Word: you
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🎰
 Teaser: A CPB team member won a major TV game show.
 
@@ -82,7 +82,7 @@ DOOR 3 — Thursday, December 3
 Word: to
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: ⭐
 Teaser: A cross-functional strategist who keeps complex initiatives on track -- and has a famous dog.
 
@@ -118,7 +118,7 @@ DOOR 4 — Friday, December 4
 Word: every
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🌟
 Teaser: A WLN standout who had one of the strongest individual years on the team -- and two very photogenic pets.
 
@@ -156,7 +156,7 @@ Word: brilliant
 
 NOTE: Dec 5–6 (Sat–Sun) are skipped -- no webhook fires on weekends.
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 💫
 Teaser: A multi-product strategist at the centre of the connection growth story -- and owner of one cute furry friend.
 
@@ -193,7 +193,7 @@ DOOR 8 — Tuesday, December 8
 Word: person
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 📡
 Teaser: The leader of WLS Planning opens his door today -- and brings a furry friend.
 
@@ -230,7 +230,7 @@ DOOR 9 — Wednesday, December 9
 Word: on
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🧠
 Teaser: GOAT vacation: Antarctica. Pre-game meal: McDonald's. Walk-up song: Taylor Swift. Rookie year: 2026.
 
@@ -264,7 +264,7 @@ DOOR 10 — Thursday, December 10
 Word: this
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 📊
 Teaser: A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea.
 
@@ -301,7 +301,7 @@ DOOR 11 — Friday, December 11
 Word: CPB
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🌐
 Teaser: Someone who swam at the edge of Victoria Falls -- then bungee jumped the same day.
   It's been spreadsheets and safe bets ever since.
@@ -340,7 +340,7 @@ Word: team
 
 NOTE: Dec 12–13 (Sat–Sun) are skipped -- no webhook fires on weekends.
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🔍
 Teaser: Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones.
 
@@ -378,7 +378,7 @@ DOOR 15 — Tuesday, December 15
 Word: for
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🚀
 Teaser: Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching
   something grow from almost nothing.
@@ -416,7 +416,7 @@ DOOR 16 — Wednesday, December 16
 Word: an
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 💡
 Teaser: Constantly snacking. Has a cat with an official job title. Asked a question in November
   nobody's stopped thinking about.
@@ -455,7 +455,7 @@ DOOR 17 — Thursday, December 17
 Word: unforgettable
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🌺
 Teaser: Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012.
 
@@ -491,7 +491,7 @@ DOOR 18 — Friday, December 18
 Word: year!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-GOOGLE CHAT WEBHOOK (fires 2:00 PM PT)
+GOOGLE CHAT WEBHOOK (fires 2:30 PM PT)
 Emoji: 🎄
 Teaser: The final door. The last word. The full 14-word message is now complete. Open it.
 
