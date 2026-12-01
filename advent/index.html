@@ -13,20 +13,22 @@
     :root {
       --purple:   #4B286D;
       --purple-d: #38205A;
-      --purple-l: #63398B;
+      --purple-l: #8A6FAD;
       --ink:      #2A1A3E;
       --green:    #66CC00;
-      --tint:     #F6F2FA;
-      --tint2:    #F0EAF7;
-      --line:     #E8E6EC;
-      --line-d:   #D8D5DE;
-      --grey:     #54505C;
-      --grey-l:   #918A9C;
-      --gold:     #C8900A;
-      --gold-bg:  #FFF8E6;
-      --gold-brd: rgba(200, 144, 10, 0.3);
-      --xmas-red: #C0392B;
-      --xmas-grn: #2F8A32;
+      --tint:     rgba(255,255,255,0.06);
+      --tint2:    rgba(255,255,255,0.10);
+      --line:     rgba(255,255,255,0.10);
+      --line-d:   rgba(255,255,255,0.16);
+      --grey:     #BEB5CC;
+      --grey-l:   #8A8095;
+      --gold:     #FFD566;
+      --gold-bg:  rgba(255,213,102,0.12);
+      --gold-brd: rgba(255,213,102,0.40);
+      --xmas-red: #E84040;
+      --xmas-grn: #4ACA50;
+      --card-bg:  rgba(255,255,255,0.05);
+      --modal-bg: #3D2857;
       --text:     "Helvetica Neue", Arial, sans-serif;
       --gut:      clamp(20px, 5vw, 72px);
     }
@@ -37,12 +39,12 @@
       font-family: var(--text);
       font-size: 16px;
       line-height: 1.55;
-      color: var(--ink);
-      background: #fff;
+      color: #fff;
+      background: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--purple); }
+    a { color: var(--green); }
     img { max-width: 100%; display: block; }
     [hidden] { display: none !important; }
 
@@ -79,7 +81,7 @@
       gap: 5px;
       transition: color 0.15s;
     }
-    .back-link:hover { color: var(--purple); }
+    .back-link:hover { color: var(--green); }
 
     .eyebrow {
       font-size: 11px;
@@ -94,7 +96,7 @@
       font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.04;
-      color: var(--ink);
+      color: #fff;
       margin-bottom: 10px;
     }
 
@@ -125,14 +127,16 @@
       font-family: var(--text);
       font-size: 14px;
       border: 1px solid var(--line-d);
-      color: var(--ink);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
       padding: 7px 12px;
       outline: none;
       border-radius: 4px;
       width: 180px;
       transition: border-color 0.15s;
     }
-    .name-bar input:focus { border-color: var(--purple); }
+    .name-bar input::placeholder { color: var(--grey-l); }
+    .name-bar input:focus { border-color: var(--green); }
 
     .name-bar button {
       font-family: var(--text);
@@ -140,20 +144,20 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: var(--purple);
-      color: #fff;
+      background: var(--green);
+      color: var(--ink);
       border: none;
       padding: 8px 16px;
       border-radius: 4px;
       cursor: pointer;
       transition: background 0.15s;
     }
-    .name-bar button:hover { background: var(--purple-d); }
+    .name-bar button:hover { background: #55aa00; }
 
     .player-greeting {
       font-size: 14px;
       font-weight: 600;
-      color: var(--purple);
+      color: var(--green);
       display: none;
     }
 
@@ -199,7 +203,7 @@
     }
 
     .stat-chip {
-      background: #fff;
+      background: var(--card-bg);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 12px 18px;
@@ -220,7 +224,7 @@
       font-size: 22px;
       font-weight: 900;
       letter-spacing: -0.02em;
-      color: var(--purple);
+      color: var(--green);
     }
 
     /* ── Door grid ──────────────────────────── */
@@ -244,7 +248,7 @@
       aspect-ratio: 1 / 1.1;
       border: 1px solid var(--line);
       border-radius: 10px;
-      background: #fff;
+      background: var(--card-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -297,7 +301,7 @@
     .door-number {
       font-size: clamp(18px, 4vw, 26px);
       font-weight: 900;
-      color: var(--purple);
+      color: var(--gold);
       letter-spacing: -0.02em;
     }
     .door.locked .door-number { color: var(--grey-l); }
@@ -361,7 +365,7 @@
     .callout-title {
       font-size: 15px;
       font-weight: 800;
-      color: var(--ink);
+      color: #fff;
       margin-bottom: 4px;
     }
 
@@ -382,11 +386,11 @@
       padding: 5px 12px;
       border-radius: 100px;
       border: 1px solid var(--line-d);
-      color: var(--purple);
+      color: var(--green);
       background: var(--tint2);
       transition: background 0.15s, border-color 0.15s;
     }
-    .game-pill:hover { background: var(--tint); border-color: var(--purple); }
+    .game-pill:hover { background: var(--tint); border-color: var(--green); }
 
     /* ── Modal backdrop ─────────────────────── */
     #modal-backdrop {
@@ -404,10 +408,10 @@
 
     /* ── Modal card ─────────────────────────── */
     #modal-card {
-      background: #fff;
+      background: var(--modal-bg);
       border-radius: 14px;
       border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(42, 26, 62, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       width: min(580px, 100%);
       max-height: 90vh;
       overflow-y: auto;
@@ -493,7 +497,7 @@
     .spotlight-title {
       font-size: 16px;
       font-weight: 800;
-      color: var(--ink);
+      color: #fff;
       margin-bottom: 2px;
     }
     .spotlight-subtitle {
@@ -508,7 +512,7 @@
       line-height: 1.65;
       color: var(--grey);
     }
-    .spotlight-body strong { color: var(--ink); }
+    .spotlight-body strong { color: #fff; }
 
     /* Part B */
     .trivia-badge {
@@ -527,7 +531,7 @@
     .trivia-question {
       font-size: 14px;
       font-weight: 600;
-      color: var(--ink);
+      color: #fff;
       line-height: 1.5;
       margin-bottom: 12px;
     }
@@ -541,8 +545,8 @@
       padding: 10px 14px;
       border: 1px solid var(--line-d);
       border-radius: 7px;
-      background: #fff;
-      color: var(--ink);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
       cursor: pointer;
       text-align: left;
       display: flex;
@@ -551,19 +555,19 @@
       transition: border-color 0.12s, background 0.12s, color 0.12s;
     }
     .trivia-option:hover:not(:disabled) {
-      border-color: var(--purple);
+      border-color: var(--green);
       background: var(--tint2);
     }
     .trivia-option:disabled { cursor: default; }
     .trivia-option.correct {
       border-color: var(--xmas-grn);
-      background: #F0FFF1;
+      background: rgba(74,202,80,0.15);
       color: var(--xmas-grn);
       font-weight: 700;
     }
     .trivia-option.wrong {
       border-color: var(--xmas-red);
-      background: #FFF5F5;
+      background: rgba(232,64,64,0.15);
       color: var(--xmas-red);
     }
 
@@ -591,7 +595,7 @@
       border-radius: 0 6px 6px 0;
     }
     .trivia-explanation.show { display: block; }
-    .trivia-explanation strong { color: var(--ink); }
+    .trivia-explanation strong { color: #fff; }
 
     .trivia-awarded {
       display: none;
@@ -629,21 +633,23 @@
       font-family: var(--text);
       font-size: 15px;
       border: 1px solid var(--line-d);
-      color: var(--ink);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
       padding: 10px 14px;
       outline: none;
       border-radius: 6px;
       width: 100%;
       transition: border-color 0.15s;
     }
-    .word-guess-input:focus { border-color: var(--purple); }
+    .word-guess-input::placeholder { color: var(--grey-l); }
+    .word-guess-input:focus { border-color: var(--green); }
 
     .word-guess-submit {
       font-family: var(--text);
       font-size: 13px;
       font-weight: 700;
-      background: var(--purple);
-      color: #fff;
+      background: var(--green);
+      color: var(--ink);
       border: none;
       padding: 10px 22px;
       border-radius: 6px;
@@ -651,7 +657,7 @@
       align-self: flex-start;
       transition: background 0.15s;
     }
-    .word-guess-submit:hover { background: var(--purple-d); }
+    .word-guess-submit:hover { background: #55aa00; }
 
     .word-confirmed-box {
       background: var(--tint);
@@ -671,10 +677,10 @@
       font-size: clamp(20px, 4vw, 28px);
       font-weight: 900;
       letter-spacing: -0.02em;
-      color: var(--purple);
+      color: var(--gold);
     }
 
-    .word-slot.guessed { color: var(--purple-l); font-style: italic; }
+    .word-slot.guessed { color: var(--gold);     font-style: italic; }
     .word-slot.actual  { color: var(--xmas-grn); font-style: normal; }
 
     /* ── Footer ─────────────────────────────── */
@@ -697,7 +703,7 @@
       text-decoration: none;
       transition: color 0.15s;
     }
-    .footer-link:hover { color: var(--purple); }
+    .footer-link:hover { color: var(--green); }
 
     /* ── Responsive ─────────────────────────── */
     @media (max-width: 480px) {
@@ -720,7 +726,7 @@
     </nav>
     <div class="eyebrow">CPB S&amp;P &middot; December 2026</div>
     <h1 class="header-title">🎄 Advent Calendar</h1>
-    <p class="header-sub">14 doors. 14 team spotlights, fun facts, and trivia questions. Collect all 14 mystery words to complete the hidden message — one door per weekday, Dec 1–18.</p>
+    <p class="header-sub">14 doors. 14 team spotlights, fun facts, and trivia questions. One door per weekday, Dec 1–18.</p>
   </header>
 
   <!-- Name bar -->
@@ -840,8 +846,8 @@ const KEY_GUESSES = 'cpb_advent_guesses';
 
 // Replace YOUR_SCRIPT_ID_HERE with the deployed Apps Script exec URL
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/1fdcjC0x6UjWQzGoaSldlNp0zoxc7JPPQ-s1td_zbGCraqlBj8tBbysMY/exec';
-// Actual words revealed Dec 21 at 9 AM PT (17:00 UTC)
-const REVEAL_DATE = new Date('2026-12-21T17:00:00Z');
+// Actual words revealed Dec 18 at 2:30 PM PT (22:30 UTC) — same run as the finale webhook
+const REVEAL_DATE = new Date('2026-12-18T22:30:00Z');
 
 function isTriviaFinalized(t) { return t === 11 || t === 25 || t === 2; }
 
