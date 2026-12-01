@@ -154,13 +154,12 @@ PART A — SPOTLIGHT
             Also, his dog Remy is a very good boy and absolutely knows it. 🐾
 
 PART B — TRIVIA
-  Question: Which of the following team members reports to Malcolm Pilgrim?
-  A) Angie Panah
-  B) Sapna Datta
-  C) Kevin Mao                ← CORRECT
-  D) Cindy Ma
-  Explanation: Kevin Mao (along with Jonathan Hu and Simrit Singh) reports to Malcolm on the
-               WLS Planning team.
+  Question: What is the name of Malcolm Pilgrim's dog?
+  A) Karl
+  B) Remy                     ← CORRECT
+  C) Coco
+  D) Ruff
+  Explanation: Remy is Malcolm's dog — and reportedly very aware of how good a boy he is.
 
 -------------------------------------------------------------------------------
 DOOR 9  |  Tue Dec 9  |  Mystery Word #7: "on"

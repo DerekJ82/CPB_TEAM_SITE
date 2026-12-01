@@ -102,10 +102,10 @@ const ADVENT_DATA = [
       body: 'Malcolm brings the kind of calm to wireless planning that makes difficult work look routine. WLS is one of the most demanding parts of the CPB portfolio — high volume, high stakes — and Malcolm navigates it without drama. That\'s rarer than it sounds. Also, his dog Remy is a very good boy and absolutely knows it. 🐾'
     },
     trivia: {
-      question: 'Which of the following team members reports to Malcolm Pilgrim?',
-      options: ['Angie Panah', 'Sapna Datta', 'Kevin Mao', 'Cindy Ma'],
-      answer: 2,
-      explanation: '<strong>Kevin Mao</strong> (along with Jonathan Hu and Simrit Singh) reports to Malcolm on the WLS Planning team.'
+      question: 'What is the name of Malcolm Pilgrim\'s dog?',
+      options: ['Karl', 'Remy', 'Coco', 'Ruff'],
+      answer: 1,
+      explanation: '<strong>Remy</strong> is Malcolm\'s dog — and reportedly very aware of how good a boy he is.'
     },
     word: 'person'
   },
