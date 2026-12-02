@@ -2226,6 +2226,14 @@ function sendAdventDoorCard() {
   }
 
   var props = PropertiesService.getScriptProperties();
+
+  // Deduplication — skip if this date was already sent
+  var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + day;
+  if (props.getProperty('ADVENT_LAST_SENT_DAY') === todayKey) {
+    Logger.log('sendAdventDoorCard: already sent for ' + todayKey + ' — skipping.');
+    return;
+  }
+
   var url = props.getProperty('TEAM_WEBHOOK_URL');
   if (!url) {
     Logger.log('sendAdventDoorCard: TEAM_WEBHOOK_URL not set in Script Properties — skipped.');
@@ -2234,6 +2242,7 @@ function sendAdventDoorCard() {
 
   if (isFinale) {
     _adventPostFinaleCard(url);
+    props.setProperty('ADVENT_LAST_SENT_DAY', todayKey);
     return;
   }
 
@@ -2283,6 +2292,9 @@ function sendAdventDoorCard() {
       payload: JSON.stringify(payload)
     });
     Logger.log('sendAdventDoorCard: Door #' + day + ' → HTTP ' + resp.getResponseCode());
+    if (resp.getResponseCode() >= 200 && resp.getResponseCode() < 300) {
+      props.setProperty('ADVENT_LAST_SENT_DAY', todayKey);
+    }
   } catch (e) {
     Logger.log('sendAdventDoorCard error: ' + e);
   }
@@ -2348,5 +2360,11 @@ function setupAdventDoorTrigger() {
     .everyDays(1)
     .atHour(14) // 2 PM PT — fires within the 2–3 PM PT window
     .create();
-  Logger.log('setupAdventDoorTrigger: daily 2 PM PT trigger installed.');
+
+  // Stamp today as already sent so the trigger skips today and starts tomorrow
+  var now = new Date();
+  var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  PropertiesService.getScriptProperties().setProperty('ADVENT_LAST_SENT_DAY', todayKey);
+
+  Logger.log('setupAdventDoorTrigger: daily 2 PM PT trigger installed. Today (' + todayKey + ') marked as sent — trigger starts tomorrow.');
 }
