@@ -2,8 +2,10 @@
 
 function doGet(e) {
   var action = e && e.parameter && e.parameter.action;
-  if (action === 'submitAdventGuess') return _adventSubmitGuess(e.parameter);
-  if (action === 'getAdventGuesses')  return _adventGetGuesses();
+  if (action === 'submitAdventGuess')  return _adventSubmitGuess(e.parameter);
+  if (action === 'getAdventGuesses')   return _adventGetGuesses();
+  if (action === 'adventAdminTracker') return _serveAdventAdminTracker();
+  if (action === 'getAdventAdminData') return _adventGetGuesses();
 
   var meetingId = e && e.parameter && e.parameter.meeting;
 
@@ -118,6 +120,27 @@ function _adventGetGuesses() {
     return _jsonOut(data);
   } catch (err) {
     return _jsonOut({ error: err.toString() });
+  }
+}
+
+function _serveAdventAdminTracker() {
+  return HtmlService.createHtmlOutputFromFile('AdventAdminTracker')
+    .setTitle('Advent Admin Tracker — CPB 2026')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function getAdventAdminData() {
+  try {
+    var FORM_SHEET_ID = '1ekc3MKT6CqGPCG_Ml83uca6Pof3oNvAR10INwsoX7Bg';
+    var ss  = SpreadsheetApp.openById(FORM_SHEET_ID);
+    var tab = ss.getSheetByName('Form Responses 1');
+    if (!tab || tab.getLastRow() < 2) return [];
+    var rows = tab.getDataRange().getValues().slice(1);
+    return rows.map(function(r) {
+      return { timestamp: r[0], name: String(r[1]).trim(), day: String(r[2]).trim(), guess: String(r[3]).trim() };
+    });
+  } catch (err) {
+    return [];
   }
 }
 

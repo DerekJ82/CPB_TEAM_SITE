@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advent Admin Tracker — CPB 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:      #2A1A3E;
+      --green:    #66CC00;
+      --tint:     rgba(255,255,255,0.06);
+      --line:     rgba(255,255,255,0.10);
+      --grey:     #BEB5CC;
+      --grey-l:   #8A8095;
+      --gold:     #FFD566;
+      --gold-bg:  rgba(255,213,102,0.12);
+      --gold-brd: rgba(255,213,102,0.40);
+      --xmas-grn: #4ACA50;
+      --xmas-red: #E84040;
+      --card-bg:  rgba(255,255,255,0.05);
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      color: #fff;
+      background: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 24px 64px;
+    }
+    h1 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+    .subtitle { color: var(--grey-l); font-size: 13px; margin-bottom: 24px; }
+    .toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .btn {
+      background: var(--green); color: #1a1a1a; border: none;
+      border-radius: 6px; padding: 8px 18px; font-size: 13px;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .last-updated { font-size: 12px; color: var(--grey-l); }
+
+    .summary-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .stat-chip { background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; min-width: 120px; }
+    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--grey-l); margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 900; color: var(--gold); }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); }
+    table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 12px; }
+    thead th {
+      background: rgba(255,255,255,0.08); padding: 10px 8px; text-align: center;
+      font-weight: 700; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--grey); border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    thead th:first-child { text-align: left; padding-left: 16px; min-width: 160px; }
+    tbody tr:nth-child(even) { background: var(--tint); }
+    tbody tr:hover { background: rgba(255,255,255,0.09); }
+    td { padding: 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+    td:first-child { text-align: left; padding-left: 16px; font-weight: 600; white-space: nowrap; }
+    td:last-child { font-weight: 700; color: var(--gold); }
+    .cell-correct { color: var(--xmas-grn); font-weight: 700; }
+    .cell-wrong   { color: var(--xmas-red); font-weight: 600; }
+    .cell-empty   { color: rgba(255,255,255,0.2); }
+    tfoot td {
+      background: rgba(255,255,255,0.06); font-weight: 700; color: var(--grey);
+      border-top: 1px solid var(--line); font-size: 11px; padding: 8px; text-align: center;
+    }
+    tfoot td:first-child { text-align: left; padding-left: 16px; }
+    .status-msg { text-align: center; padding: 48px 0; color: var(--grey-l); font-size: 14px; }
+    .legend { margin-top: 20px; display: flex; gap: 20px; font-size: 12px; color: var(--grey-l); flex-wrap: wrap; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: var(--xmas-grn); }
+    .dot-red   { background: var(--xmas-red); }
+    .dot-grey  { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+<h1>🎄 Advent Calendar — Admin Tracker</h1>
+<div class="subtitle">CPB Team 2026 · Word guess submissions by door</div>
+
+<div class="toolbar">
+  <button class="btn" id="refresh-btn" onclick="loadData()">↻ Refresh</button>
+  <span class="last-updated" id="last-updated">Not loaded yet</span>
+</div>
+
+<div class="summary-row" id="summary-row" style="display:none">
+  <div class="stat-chip"><div class="stat-label">Respondents</div><div class="stat-value" id="s-people">—</div></div>
+  <div class="stat-chip"><div class="stat-label">Total Submissions</div><div class="stat-value" id="s-total">—</div></div>
+  <div class="stat-chip"><div class="stat-label">Perfect (14/14)</div><div class="stat-value" id="s-perfect">—</div></div>
+  <div class="stat-chip"><div class="stat-label">Most Completed Day</div><div class="stat-value" id="s-topday">—</div></div>
+</div>
+
+<div id="table-container"><div class="status-msg">Click Refresh to load submissions.</div></div>
+
+<div class="legend">
+  <span><span class="dot dot-green"></span> Correct guess</span>
+  <span><span class="dot dot-red"></span> Wrong guess (shown)</span>
+  <span><span class="dot dot-grey"></span> No submission</span>
+</div>
+
+<script>
+  var DAY_ORDER = [1,2,3,4,7,8,9,10,11,14,15,16,17,18];
+  var DAY_DATES = {1:'Dec 1',2:'Dec 2',3:'Dec 3',4:'Dec 4',7:'Dec 7',8:'Dec 8',9:'Dec 9',10:'Dec 10',11:'Dec 11',14:'Dec 14',15:'Dec 15',16:'Dec 16',17:'Dec 17',18:'Dec 18'};
+  var ACTUAL    = {1:'Thank',2:'you',3:'to',4:'every',7:'brilliant',8:'person',9:'on',10:'this',11:'CPB',14:'team',15:'for',16:'an',17:'unforgettable',18:'year!'};
+
+  function loadData() {
+    var btn = document.getElementById('refresh-btn');
+    btn.disabled = true;
+    btn.textContent = 'Loading…';
+    document.getElementById('table-container').innerHTML = '<div class="status-msg">Fetching submissions…</div>';
+
+    google.script.run
+      .withSuccessHandler(function(rows) {
+        btn.disabled = false;
+        btn.textContent = '↻ Refresh';
+        document.getElementById('last-updated').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+        render(rows);
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false;
+        btn.textContent = '↻ Refresh';
+        document.getElementById('table-container').innerHTML =
+          '<div class="status-msg">Error: ' + (err.message || err) + '</div>';
+      })
+      .getAdventAdminData();
+  }
+
+  function render(rows) {
+    var people = {};
+    rows.forEach(function(r) {
+      var name  = (r.name  || '').trim() || 'Anonymous';
+      var day   = parseInt(r.day);
+      var guess = (r.guess || '').trim();
+      if (DAY_ORDER.indexOf(day) !== -1) {
+        if (!people[name]) people[name] = {};
+        if (!people[name][day]) people[name][day] = guess;
+      }
+    });
+
+    var names = Object.keys(people).sort();
+    var perfect = names.filter(function(n) {
+      return DAY_ORDER.every(function(d) { return people[n][d]; });
+    }).length;
+    var dayCounts = {};
+    DAY_ORDER.forEach(function(d) {
+      dayCounts[d] = names.filter(function(n) { return d === 1 || people[n][d]; }).length;
+    });
+    var topDay = DAY_ORDER.reduce(function(a,b) { return dayCounts[a] >= dayCounts[b] ? a : b; });
+
+    document.getElementById('s-people').textContent  = names.length;
+    document.getElementById('s-total').textContent   = rows.length;
+    document.getElementById('s-perfect').textContent = perfect;
+    document.getElementById('s-topday').textContent  = 'D' + topDay;
+    document.getElementById('summary-row').style.display = '';
+
+    if (!names.length) {
+      document.getElementById('table-container').innerHTML = '<div class="status-msg">No submissions found yet.</div>';
+      return;
+    }
+
+    var html = '<div class="table-wrap"><table><thead><tr><th>Name</th>';
+    DAY_ORDER.forEach(function(d) {
+      html += '<th>D' + d + '<br><span style="font-weight:400;color:var(--grey-l)">' + DAY_DATES[d] + '</span></th>';
+    });
+    html += '<th>Done</th></tr></thead><tbody>';
+
+    names.forEach(function(name) {
+      var done = 0; var cells = '';
+      DAY_ORDER.forEach(function(d) {
+        var guess = people[name][d];
+        if (d === 1) {
+          done++;
+          cells += '<td class="cell-correct" title="Pre-revealed">Thank</td>';
+        } else if (guess) {
+          done++;
+          var right = guess.toLowerCase().trim() === ACTUAL[d].toLowerCase();
+          cells += '<td class="' + (right ? 'cell-correct' : 'cell-wrong') + '" title="' + guess + '">' + guess + '</td>';
+        } else {
+          cells += '<td class="cell-empty">—</td>';
+        }
+      });
+      html += '<tr><td>' + name + '</td>' + cells + '<td>' + done + '/14</td></tr>';
+    });
+
+    html += '</tbody><tfoot><tr><td>Submissions</td>';
+    DAY_ORDER.forEach(function(d) {
+      var count = names.filter(function(n) { return d === 1 || people[n][d]; }).length;
+      html += '<td>' + count + '/' + names.length + '</td>';
+    });
+    html += '<td></td></tr></tfoot></table></div>';
+    document.getElementById('table-container').innerHTML = html;
+  }
+</script>
+</body>
+</html>
