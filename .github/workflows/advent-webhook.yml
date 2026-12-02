@@ -58,7 +58,6 @@ jobs:
         if: steps.date.outputs.skip != 'true'
         env:
           TEAM_WEBHOOK_URL: ${{ secrets.TEAM_WEBHOOK_URL }}
-          CLASPRC_JSON:     ${{ secrets.CLASPRC_JSON }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           ADVENT_DAY: ${{ steps.date.outputs.day }}
           SITE_URL: 'https://derekj82.github.io/CPB_TEAM_SITE/advent/'
@@ -170,7 +169,7 @@ jobs:
           # ── Day 18 only: post finale reveal card immediately after the door card ──
           if [ "$DAY" = "18" ]; then
             python3 << 'PYEOF'
-          import json, os, urllib.request, urllib.parse
+          import csv, io, json, os, urllib.request
 
           ACTUAL = {
             1:  'Thank',         2:  'you',   3:  'to',    4: 'every',
@@ -183,36 +182,14 @@ jobs:
 
           rows = []
           try:
-            clasprc    = json.loads(os.environ.get('CLASPRC_JSON', '{}'))
-            token_data = clasprc.get('token', {})
-            oauth      = clasprc.get('oauth2ClientSettings', {})
-            token_resp = urllib.request.urlopen(urllib.request.Request(
-              'https://oauth2.googleapis.com/token',
-              data=urllib.parse.urlencode({
-                'client_id':     oauth.get('clientId', ''),
-                'client_secret': oauth.get('clientSecret', ''),
-                'refresh_token': token_data.get('refresh_token', ''),
-                'grant_type':    'refresh_token'
-              }).encode(),
-              method='POST'
-            ))
-            access_token = json.loads(token_resp.read())['access_token']
-            print('Got access token')
-            sheet_id   = '1ekc3MKT6CqGPCG_Ml83uca6Pof3oNvAR10INwsoX7Bg'
-            sheets_url = ('https://sheets.googleapis.com/v4/spreadsheets/'
-                          + sheet_id + '/values/Form%20Responses%201')
-            req = urllib.request.Request(
-              sheets_url, headers={'Authorization': 'Bearer ' + access_token}
-            )
-            sheet_data = json.loads(urllib.request.urlopen(req).read())
-            values = sheet_data.get('values', [])
-            if len(values) > 1:
-              for row in values[1:]:
-                if len(row) >= 4:
-                  rows.append({'name': str(row[1]).strip(),
-                               'day':  str(row[2]).strip(),
-                               'guess': str(row[3]).strip()})
-            print('Fetched ' + str(len(rows)) + ' guess rows from Sheet')
+            csv_url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ45bLjOftKiw1U3QRVYTBuG4uHjkkWWh5RPhxycaKxp4rkYvhwmuxeWY2P2h2TAGqseffQkLy0tSh8/pub?gid=220320747&single=true&output=csv'
+            content = urllib.request.urlopen(csv_url).read().decode('utf-8')
+            reader  = csv.reader(io.StringIO(content))
+            next(reader)  # skip header row
+            for row in reader:
+              if len(row) >= 4:
+                rows.append({'name': row[1].strip(), 'day': row[2].strip(), 'guess': row[3].strip()})
+            print('Fetched ' + str(len(rows)) + ' guess rows from CSV')
           except Exception as ex:
             print('Error fetching guesses: ' + str(ex))
 
