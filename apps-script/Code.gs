@@ -105,15 +105,13 @@ function _adventSubmitGuess(params) {
 
 function _adventGetGuesses() {
   try {
-    var props   = PropertiesService.getScriptProperties();
-    var sheetId = props.getProperty('TEAM_SHEET_ID');
-    if (!sheetId) return _jsonOut([]);
-
-    var ss  = SpreadsheetApp.openById(sheetId);
-    var tab = ss.getSheetByName('Advent Guesses');
+    var FORM_SHEET_ID = '1ekc3MKT6CqGPCG_Ml83uca6Pof3oNvAR10INwsoX7Bg';
+    var ss  = SpreadsheetApp.openById(FORM_SHEET_ID);
+    var tab = ss.getSheetByName('Form Responses 1');
     if (!tab || tab.getLastRow() < 2) return _jsonOut([]);
 
-    var rows = tab.getDataRange().getValues().slice(1); // skip header
+    // Form columns: Timestamp | Name | Day | Word Guess
+    var rows = tab.getDataRange().getValues().slice(1);
     var data = rows.map(function(r) {
       return { timestamp: r[0], name: r[1], day: r[2], guess: r[3] };
     });
