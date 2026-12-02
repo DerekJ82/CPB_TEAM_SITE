@@ -1237,8 +1237,7 @@ function submitGuess() {
   if (currentDay === 18) launchConfetti();
 }
 
-function postGuessToServer(name, day, guess) {
-  if (!name) return;
+function postFormEntry(name, day, guess) {
   fetch('https://docs.google.com/forms/d/e/1FAIpQLSdbGAjl6hb8yonNDT7sNa_JMHnXcGnUk5EPhgaA70TbwvxAnA/formResponse', {
     method: 'POST',
     mode: 'no-cors',
@@ -1246,6 +1245,15 @@ function postGuessToServer(name, day, guess) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: `entry.329665589=${encodeURIComponent(name)}&entry.839035971=${encodeURIComponent(day)}&entry.695108755=${encodeURIComponent(guess)}`
   }).catch(() => {});
+}
+
+function postGuessToServer(name, day, guess) {
+  if (!name) return;
+  if (!localStorage.getItem('cpb_advent_d1_sent')) {
+    postFormEntry(name, 1, 'Thank');
+    localStorage.setItem('cpb_advent_d1_sent', '1');
+  }
+  postFormEntry(name, day, guess);
 }
 
 /* ── Confetti ───────────────────────────────────────── */

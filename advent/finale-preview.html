@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finale Preview — CPB Advent Calendar 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:   #4B286D;
+      --purple-d: #38205A;
+      --purple-l: #8A6FAD;
+      --ink:      #2A1A3E;
+      --green:    #66CC00;
+      --tint:     rgba(255,255,255,0.06);
+      --tint2:    rgba(255,255,255,0.10);
+      --line:     rgba(255,255,255,0.10);
+      --line-d:   rgba(255,255,255,0.16);
+      --grey:     #BEB5CC;
+      --grey-l:   #8A8095;
+      --gold:     #FFD566;
+      --gold-bg:  rgba(255,213,102,0.12);
+      --gold-brd: rgba(255,213,102,0.40);
+      --xmas-red: #E84040;
+      --xmas-grn: #4ACA50;
+      --card-bg:  rgba(255,255,255,0.05);
+      --modal-bg: #3D2857;
+      --text:     "Helvetica Neue", Arial, sans-serif;
+      --gut:      clamp(20px, 5vw, 72px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+      color: #fff;
+      background: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page shell ─────────────────────────── */
+    .page-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 var(--gut) 80px;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    .site-header {
+      padding: 24px 0 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey-l);
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-size: clamp(22px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    /* ── Preview banner ─────────────────────── */
+    .preview-banner {
+      background: rgba(255, 213, 102, 0.12);
+      border: 1px solid rgba(255, 213, 102, 0.50);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-banner-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .preview-banner-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* ── Section heading ────────────────────── */
+    .section-heading {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--grey-l);
+      margin-bottom: 16px;
+    }
+
+    /* ── Finale section ─────────────────────── */
+    .finale-section {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .finale-revealed {
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 900;
+      color: var(--xmas-grn);
+      text-align: center;
+      margin: 12px 0 36px;
+      line-height: 1.4;
+    }
+
+    .finale-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    .finale-name {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--grey);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .finale-score {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-brd);
+      color: var(--gold);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .finale-score.perfect {
+      background: rgba(74,202,80,0.12);
+      border-color: rgba(74,202,80,0.40);
+      color: var(--xmas-grn);
+    }
+
+    .finale-sentence {
+      font-size: clamp(14px, 2vw, 17px);
+      line-height: 1.7;
+      word-spacing: 4px;
+    }
+
+    .finale-word.correct { color: var(--xmas-grn); font-weight: 700; }
+    .finale-word.wrong   { color: var(--xmas-red); }
+    .finale-word.missing { color: var(--grey-l); font-style: italic; }
+
+    /* ── Legend note ────────────────────────── */
+    .legend-note {
+      margin-top: 28px;
+      padding: 14px 18px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+
+    .legend-note strong { color: #fff; }
+
+    .legend-swatch {
+      display: inline-block;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .legend-swatch.correct { color: var(--xmas-grn); }
+    .legend-swatch.wrong   { color: var(--xmas-red); }
+    .legend-swatch.missing { color: var(--grey-l); font-style: italic; }
+
+    /* ── Footer ─────────────────────────────── */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 0;
+      margin-top: 48px;
+      font-size: 12px;
+      color: var(--grey-l);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      color: var(--grey-l);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-link:hover { color: var(--green); }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 540px) {
+      .preview-banner { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .finale-sentence { word-spacing: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="eyebrow">CPB S&P &middot; December 2026 &middot; Site Owner Preview</div>
+    <h1 class="header-title">🎄 CPB Advent Calendar 2026 — Finale Preview</h1>
+  </header>
+
+  <!-- Preview mode banner -->
+  <div class="preview-banner">
+    <div class="preview-banner-icon">⚠️</div>
+    <div class="preview-banner-text">
+      Preview Mode &mdash; This is what team members will see on Dec 21 at 2:30 PM PT
+    </div>
+  </div>
+
+  <!-- Finale section -->
+  <div class="finale-section">
+
+    <div class="section-heading">🎄 The Message Is Revealed</div>
+    <div class="finale-revealed">
+      Thank you to every brilliant person on this CPB team for an unforgettable year!
+    </div>
+
+    <div class="section-heading">How Everyone Did</div>
+
+    <!-- Card 1: Derek Johnson — 13/14 -->
+    <div class="finale-card">
+      <div class="finale-name">
+        Derek Johnson
+        <span class="finale-score">13 / 14</span>
+      </div>
+      <div class="finale-sentence">
+        <span class="finale-word correct">Thank</span>
+        <span class="finale-word correct">you</span>
+        <span class="finale-word correct">to</span>
+        <span class="finale-word correct">every</span>
+        <span class="finale-word correct">brilliant</span>
+        <span class="finale-word correct">person</span>
+        <span class="finale-word correct">on</span>
+        <span class="finale-word correct">this</span>
+        <span class="finale-word correct">CPB</span>
+        <span class="finale-word correct">team</span>
+        <span class="finale-word correct">for</span>
+        <span class="finale-word correct">an</span>
+        <span class="finale-word wrong">amazing</span>
+        <span class="finale-word correct">year!</span>
+      </div>
+    </div>
+
+    <!-- Card 2: Kevin Mao — 7/14 -->
+    <div class="finale-card">
+      <div class="finale-name">
+        Kevin Mao
+        <span class="finale-score">7 / 14</span>
+      </div>
+      <div class="finale-sentence">
+        <span class="finale-word correct">Thank</span>
+        <span class="finale-word correct">you</span>
+        <span class="finale-word wrong">for</span>
+        <span class="finale-word wrong">single</span>
+        <span class="finale-word missing">--</span>
+        <span class="finale-word wrong">member</span>
+        <span class="finale-word correct">on</span>
+        <span class="finale-word correct">this</span>
+        <span class="finale-word wrong">EPB</span>
+        <span class="finale-word missing">--</span>
+        <span class="finale-word correct">for</span>
+        <span class="finale-word wrong">a</span>
+        <span class="finale-word wrong">incredible</span>
+        <span class="finale-word correct">year!</span>
+      </div>
+    </div>
+
+    <!-- Card 3: Simrit Singh — 10/14 -->
+    <div class="finale-card">
+      <div class="finale-name">
+        Simrit Singh
+        <span class="finale-score">10 / 14</span>
+      </div>
+      <div class="finale-sentence">
+        <span class="finale-word correct">Thank</span>
+        <span class="finale-word correct">you</span>
+        <span class="finale-word correct">to</span>
+        <span class="finale-word correct">every</span>
+        <span class="finale-word correct">brilliant</span>
+        <span class="finale-word correct">person</span>
+        <span class="finale-word correct">on</span>
+        <span class="finale-word correct">this</span>
+        <span class="finale-word wrong">TELUS</span>
+        <span class="finale-word wrong">our</span>
+        <span class="finale-word correct">for</span>
+        <span class="finale-word missing">--</span>
+        <span class="finale-word wrong">remarkable</span>
+        <span class="finale-word correct">year!</span>
+      </div>
+    </div>
+
+    <!-- Card 4: Tyler Makhuza — 14/14 perfect -->
+    <div class="finale-card">
+      <div class="finale-name">
+        Tyler Makhuza
+        <span class="finale-score perfect">14 / 14 ✓</span>
+      </div>
+      <div class="finale-sentence">
+        <span class="finale-word correct">Thank</span>
+        <span class="finale-word correct">you</span>
+        <span class="finale-word correct">to</span>
+        <span class="finale-word correct">every</span>
+        <span class="finale-word correct">brilliant</span>
+        <span class="finale-word correct">person</span>
+        <span class="finale-word correct">on</span>
+        <span class="finale-word correct">this</span>
+        <span class="finale-word correct">CPB</span>
+        <span class="finale-word correct">team</span>
+        <span class="finale-word correct">for</span>
+        <span class="finale-word correct">an</span>
+        <span class="finale-word correct">unforgettable</span>
+        <span class="finale-word correct">year!</span>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-note">
+      <span class="legend-swatch correct">Green words</span> were guessed correctly.
+      &nbsp;<span class="legend-swatch wrong">Red words</span> show the wrong guess submitted.
+      &nbsp;<span class="legend-swatch missing">Grey italic (--)</span> = no guess submitted.
+      <br>
+      <strong>Note:</strong> Word 1 ("Thank") was pre-revealed to everyone — it counts as correct for all players automatically.
+    </div>
+
+  </div><!-- /.finale-section -->
+
+  <footer class="site-footer">
+    <span>A TELUS EPB Production &middot; 2026</span>
+    <a class="footer-link" href="index.html">← Back to Advent Calendar</a>
+  </footer>
+
+</div><!-- /.page-wrap -->
+
+</body>
+</html>
