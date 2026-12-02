@@ -2173,3 +2173,180 @@ function denyBulkAccessRequests(rowIndicesJson) {
 
   return { results: results };
 }
+
+
+// ─── Advent Calendar — Daily Door Webhook ────────────────────────────────────
+// sendAdventDoorCard(): fires daily at ~2 PM PT via a time-based trigger.
+// Mirrors advent-webhook.yml exactly — same dates, teasers, card format.
+// Webhook URL: set TEAM_WEBHOOK_URL in Script Properties (Project Settings → Script properties).
+//
+// Setup (run once from the Apps Script editor): setupAdventDoorTrigger()
+
+var _ADVENT_SITE_URL = 'https://derekj82.github.io/CPB_TEAM_SITE/advent/';
+
+var _ADVENT_DOORS = {
+  1:  { emoji: '📈', teaser: 'A Sr. Strategy Manager who made dashboards look like art at the July team meeting.' },
+  2:  { emoji: '🎰', teaser: 'A CPB team member won a major TV game show.' },
+  3:  { emoji: '⭐', teaser: 'A cross-functional strategist who keeps complex initiatives on track — and has a famous dog.' },
+  4:  { emoji: '🌟', teaser: 'A WLN standout who had one of the strongest individual years on the team — and two very photogenic pets.' },
+  7:  { emoji: '💫', teaser: 'A multi-product strategist at the centre of the connection growth story — and owner of one cute furry friend.' },
+  8:  { emoji: '📡', teaser: 'The leader of WLS Planning opens his door today — and brings a furry friend.' },
+  9:  { emoji: '🧠', teaser: 'GOAT vacation: Antarctica. Pre-game meal: McDonald\'s. Walk-up song: Taylor Swift. Rookie year: 2026.' },
+  10: { emoji: '📊', teaser: 'A travel planner at heart: Plitvice Lakes, Pocketful of Sunshine, and tacos with bubble tea.' },
+  11: { emoji: '🌐', teaser: 'Someone who swam at the edge of Victoria Falls — then bungee jumped the same day. It\'s been spreadsheets and safe bets ever since.' },
+  14: { emoji: '🔍', teaser: 'Perfect sense of direction in unfamiliar cities. Somehow gets lost in familiar ones.' },
+  15: { emoji: '🚀', teaser: 'Grew up in a house surrounded by rice paddy farms. Knows a thing or two about watching something grow from almost nothing.' },
+  16: { emoji: '💡', teaser: 'Constantly snacking. Has a cat with an official job title. Asked a question in November nobody\'s stopped thinking about.' },
+  17: { emoji: '🌺', teaser: 'Her name means Dream. Her walk-up song is When Doves Cry. On this team since 2012.' },
+  18: { emoji: '🎄', teaser: 'The final door. The last word. The full 14-word message is now complete. Open it.' }
+};
+
+function sendAdventDoorCard() {
+  var now = new Date();
+
+  // Skip weekends (0=Sun, 6=Sat)
+  var dow = now.getDay();
+  if (dow === 0 || dow === 6) {
+    Logger.log('sendAdventDoorCard: weekend — skipping.');
+    return;
+  }
+
+  // December only (month is 0-based, 11 = December)
+  if (now.getMonth() !== 11) {
+    Logger.log('sendAdventDoorCard: not December — skipping.');
+    return;
+  }
+
+  var day = now.getDate();
+  var isFinale = (day === 21);
+
+  if (!isFinale && (day < 1 || day > 18)) {
+    Logger.log('sendAdventDoorCard: day ' + day + ' is not an advent door day — skipping.');
+    return;
+  }
+
+  var props = PropertiesService.getScriptProperties();
+  var url = props.getProperty('TEAM_WEBHOOK_URL');
+  if (!url) {
+    Logger.log('sendAdventDoorCard: TEAM_WEBHOOK_URL not set in Script Properties — skipped.');
+    return;
+  }
+
+  if (isFinale) {
+    _adventPostFinaleCard(url);
+    return;
+  }
+
+  var door = _ADVENT_DOORS[day];
+  if (!door) {
+    Logger.log('sendAdventDoorCard: no door config for day ' + day + ' — skipping.');
+    return;
+  }
+
+  var suffix = _adventOrdinalSuffix(day);
+  var deepLink = _ADVENT_SITE_URL + '?day=' + day;
+
+  var widgets = [];
+  if (day === 1) {
+    widgets.push({ textParagraph: { text: '🎄 <b>The CPB Team Advent Calendar is here!</b> Each weekday through Dec 18, a new door opens — spotlighting one of your teammates and a daily trivia question. Get it right for your chance to earn Bravo points. 14 doors. 14 people. One mystery message. Let\'s kick off the season! 🎁' } });
+  }
+  widgets.push({ textParagraph: { text: '<b>' + door.teaser + '</b>' } });
+  widgets.push({ textParagraph: { text: 'Open the door to find today\'s team spotlight, a quick trivia question (+10 pts!), and your mystery word.' } });
+  widgets.push({
+    buttonList: {
+      buttons: [{
+        text: 'OPEN DOOR #' + day + ' →',
+        onClick: { openLink: { url: deepLink } },
+        color: { red: 1.0, green: 0.843, blue: 0.0, alpha: 1.0 }
+      }]
+    }
+  });
+
+  var payload = {
+    cardsV2: [{
+      cardId: 'advent-door-' + day,
+      card: {
+        header: {
+          title: door.emoji + '  Door #' + day + ' Is Open — Dec ' + day + suffix,
+          subtitle: 'CPB Team Advent Calendar 2026'
+        },
+        sections: [{ widgets: widgets }]
+      }
+    }]
+  };
+
+  try {
+    var resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      payload: JSON.stringify(payload)
+    });
+    Logger.log('sendAdventDoorCard: Door #' + day + ' → HTTP ' + resp.getResponseCode());
+  } catch (e) {
+    Logger.log('sendAdventDoorCard error: ' + e);
+  }
+}
+
+function _adventPostFinaleCard(url) {
+  var payload = {
+    cardsV2: [{
+      cardId: 'advent-finale-2026',
+      card: {
+        header: {
+          title: '🎄 The Message Is Revealed — Dec 21',
+          subtitle: 'CPB Team Advent Calendar 2026'
+        },
+        sections: [{
+          widgets: [
+            { textParagraph: { text: '<font color="#4ACA50"><b>Thank you to every brilliant person on this CPB team for an unforgettable year!</b></font>' } },
+            { textParagraph: { text: 'Open the advent calendar to see the full scoreboard — and find out who guessed each word.' } },
+            {
+              buttonList: {
+                buttons: [{
+                  text: 'SEE THE FULL SCOREBOARD →',
+                  onClick: { openLink: { url: _ADVENT_SITE_URL } },
+                  color: { red: 0.29, green: 0.79, blue: 0.31, alpha: 1.0 }
+                }]
+              }
+            }
+          ]
+        }]
+      }
+    }]
+  };
+
+  try {
+    var resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      payload: JSON.stringify(payload)
+    });
+    Logger.log('_adventPostFinaleCard: HTTP ' + resp.getResponseCode());
+  } catch (e) {
+    Logger.log('_adventPostFinaleCard error: ' + e);
+  }
+}
+
+function _adventOrdinalSuffix(n) {
+  if (n >= 11 && n <= 13) return 'th';
+  switch (n % 10) {
+    case 1: return 'st';
+    case 2: return 'nd';
+    case 3: return 'rd';
+    default: return 'th';
+  }
+}
+
+function setupAdventDoorTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t) {
+    if (t.getHandlerFunction() === 'sendAdventDoorCard') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sendAdventDoorCard')
+    .timeBased()
+    .everyDays(1)
+    .atHour(14) // 2 PM PT — fires within the 2–3 PM PT window
+    .create();
+  Logger.log('setupAdventDoorTrigger: daily 2 PM PT trigger installed.');
+}
