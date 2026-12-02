@@ -57,8 +57,8 @@ jobs:
       - name: Build and send Google Chat card
         if: steps.date.outputs.skip != 'true'
         env:
-          TEAM_WEBHOOK_URL:     ${{ secrets.TEAM_WEBHOOK_URL }}
-          APPS_SCRIPT_EXEC_URL: ${{ secrets.APPS_SCRIPT_EXEC_URL }}
+          TEAM_WEBHOOK_URL: ${{ secrets.TEAM_WEBHOOK_URL }}
+          CLASPRC_JSON:     ${{ secrets.CLASPRC_JSON }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           ADVENT_DAY: ${{ steps.date.outputs.day }}
           SITE_URL: 'https://derekj82.github.io/CPB_TEAM_SITE/advent/'
@@ -170,7 +170,7 @@ jobs:
           # ── Day 18 only: post finale reveal card immediately after the door card ──
           if [ "$DAY" = "18" ]; then
             python3 << 'PYEOF'
-          import json, os, subprocess, urllib.request
+          import json, os, urllib.request, urllib.parse
 
           ACTUAL = {
             1:  'Thank',         2:  'you',   3:  'to',    4: 'every',
@@ -181,21 +181,40 @@ jobs:
           DAY_ORDER = [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]
           ACTUAL_MSG = ' '.join(ACTUAL[d] for d in DAY_ORDER)
 
-          exec_url = os.environ.get('APPS_SCRIPT_EXEC_URL', '').strip()
-          result = subprocess.run(
-            ['curl', '-sL', exec_url + '?action=getAdventGuesses'],
-            capture_output=True, text=True, timeout=30
-          )
-          raw = result.stdout.strip()
-          print('Fetched ' + str(len(raw)) + ' chars from Apps Script')
-
+          rows = []
           try:
-            rows = json.loads(raw)
-            if not isinstance(rows, list):
-              rows = []
+            clasprc    = json.loads(os.environ.get('CLASPRC_JSON', '{}'))
+            token_data = clasprc.get('token', {})
+            oauth      = clasprc.get('oauth2ClientSettings', {})
+            token_resp = urllib.request.urlopen(urllib.request.Request(
+              'https://oauth2.googleapis.com/token',
+              data=urllib.parse.urlencode({
+                'client_id':     oauth.get('clientId', ''),
+                'client_secret': oauth.get('clientSecret', ''),
+                'refresh_token': token_data.get('refresh_token', ''),
+                'grant_type':    'refresh_token'
+              }).encode(),
+              method='POST'
+            ))
+            access_token = json.loads(token_resp.read())['access_token']
+            print('Got access token')
+            sheet_id   = '1ekc3MKT6CqGPCG_Ml83uca6Pof3oNvAR10INwsoX7Bg'
+            sheets_url = ('https://sheets.googleapis.com/v4/spreadsheets/'
+                          + sheet_id + '/values/Form%20Responses%201')
+            req = urllib.request.Request(
+              sheets_url, headers={'Authorization': 'Bearer ' + access_token}
+            )
+            sheet_data = json.loads(urllib.request.urlopen(req).read())
+            values = sheet_data.get('values', [])
+            if len(values) > 1:
+              for row in values[1:]:
+                if len(row) >= 4:
+                  rows.append({'name': str(row[1]).strip(),
+                               'day':  str(row[2]).strip(),
+                               'guess': str(row[3]).strip()})
+            print('Fetched ' + str(len(rows)) + ' guess rows from Sheet')
           except Exception as ex:
-            print('JSON parse error: ' + str(ex))
-            rows = []
+            print('Error fetching guesses: ' + str(ex))
 
           people = {}
           for r in rows:
