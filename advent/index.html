@@ -705,6 +705,57 @@
     }
     .footer-link:hover { color: var(--green); }
 
+    /* ── Finale scoreboard ──────────────────── */
+    .finale-section {
+      max-width: 760px;
+      margin: 48px auto 0;
+      padding: 0 var(--gut);
+    }
+    .finale-revealed {
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 900;
+      color: var(--xmas-grn);
+      text-align: center;
+      margin: 12px 0 36px;
+      line-height: 1.4;
+    }
+    .finale-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .finale-name {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--grey);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .finale-score {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-brd);
+      color: var(--gold);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .finale-sentence {
+      font-size: clamp(14px, 2vw, 17px);
+      line-height: 1.7;
+      word-spacing: 4px;
+    }
+    .finale-word.correct { color: var(--xmas-grn); font-weight: 700; }
+    .finale-word.wrong   { color: var(--xmas-red); }
+    .finale-word.missing { color: var(--grey-l); font-style: italic; }
+    .finale-loading { color: var(--grey-l); font-size: 14px; text-align: center; padding: 24px 0; }
+
     /* ── Responsive ─────────────────────────── */
     @media (max-width: 480px) {
       .door-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
@@ -764,6 +815,14 @@
   <!-- Doors -->
   <div class="section-heading">December Doors — click to open today's</div>
   <div class="door-grid" id="door-grid"></div>
+
+  <!-- Finale scoreboard — visible after Dec 18 at 2:30 PM PT -->
+  <div id="finale-section" style="display:none" class="finale-section">
+    <div class="section-heading">🎄 The Message Is Revealed</div>
+    <div class="finale-revealed" id="finale-revealed"></div>
+    <div class="section-heading">How Everyone Did</div>
+    <div id="finale-scoreboard"><div class="finale-loading">Loading scoreboard…</div></div>
+  </div>
 
   <footer class="site-footer">
     <span>A TELUS EPB Production &middot; 2026</span>
@@ -847,7 +906,7 @@ const KEY_GUESSES = 'cpb_advent_guesses';
 // Replace YOUR_SCRIPT_ID_HERE with the deployed Apps Script exec URL
 const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/telus.com/s/AKfycbyCNhoiDcAzCRR11ZbXb1HvBkR2J-m2Uz46S1Aww1UL_aNS9AiYwamLN2GMV7Bs7Zi5mA/exec';
 // Actual words revealed Dec 18 at 2:30 PM PT (22:30 UTC) — same run as the finale webhook
-const REVEAL_DATE = new Date('2026-12-18T22:30:00Z');
+const REVEAL_DATE = new Date('2026-12-21T22:30:00Z');
 
 function isTriviaFinalized(t) { return t === 11 || t === 25 || t === 2; }
 
@@ -1220,6 +1279,73 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* ── Finale scoreboard ──────────────────────────────── */
+function loadFinale() {
+  if (new Date() < REVEAL_DATE) return;
+  document.getElementById('finale-section').style.display = '';
+
+  const actual = {};
+  ADVENT_DATA.forEach(e => actual[e.day] = e.word);
+  const dayOrder = ADVENT_DATA.map(e => e.day);
+
+  document.getElementById('finale-revealed').textContent =
+    dayOrder.map(d => actual[d]).join(' ');
+
+  fetch(`${APPS_SCRIPT_URL}?action=getAdventGuesses`, { credentials: 'include' })
+    .then(r => r.json())
+    .then(rows => {
+      const people = {};
+      rows.forEach(r => {
+        const name  = (r.name  || '').trim() || 'Anonymous';
+        const day   = parseInt(r.day);
+        const guess = (r.guess || '').trim();
+        if (actual[day]) {
+          if (!people[name]) people[name] = {};
+          people[name][day] = guess;
+        }
+      });
+      renderScoreboard(people, actual, dayOrder);
+    })
+    .catch(() => {
+      document.getElementById('finale-scoreboard').innerHTML =
+        '<div class="finale-loading">Scoreboard unavailable — check the Form Responses sheet.</div>';
+    });
+}
+
+function renderScoreboard(people, actual, dayOrder) {
+  const container = document.getElementById('finale-scoreboard');
+  const names = Object.keys(people).sort();
+  if (!names.length) {
+    container.innerHTML = '<div class="finale-loading">No guesses recorded yet.</div>';
+    return;
+  }
+  container.innerHTML = '';
+  names.forEach(name => {
+    const guesses = people[name];
+    let correct = 0;
+    const wordSpans = dayOrder.map(d => {
+      let text, cls;
+      if (d === 1) {
+        text = actual[d]; cls = 'correct'; correct++;
+      } else if (guesses[d]) {
+        text = guesses[d];
+        const right = text.toLowerCase().trim() === actual[d].toLowerCase();
+        cls = right ? 'correct' : 'wrong';
+        if (right) correct++;
+      } else {
+        text = '--'; cls = 'missing';
+      }
+      return `<span class="finale-word ${cls}">${text}</span>`;
+    });
+    const card = document.createElement('div');
+    card.className = 'finale-card';
+    card.innerHTML = `
+      <div class="finale-name">${name}<span class="finale-score">${correct} / 14</span></div>
+      <div class="finale-sentence">${wordSpans.join(' ')}</div>`;
+    container.appendChild(card);
+  });
+}
+
 /* ── Init ───────────────────────────────────────────── */
 function init() {
   renderNameBar();
@@ -1227,6 +1353,7 @@ function init() {
   renderStats();
   renderGrid();
   checkDeepLink();
+  loadFinale();
 }
 init();
 </script>

@@ -4,7 +4,7 @@ name: Advent Calendar — Daily Google Chat Notification
 # Manual trigger supports dry-run preview of any day's payload.
 on:
   schedule:
-    - cron: '30 22 1-18 12 *'   # 2:30 PM PT (UTC-8), Dec 1–18 only
+    - cron: '30 22 1-21 12 *'   # 2:30 PM PT (UTC-8), Dec 1–18 doors + Dec 21 finale
 
   workflow_dispatch:
     inputs:
@@ -45,8 +45,20 @@ jobs:
 
           MONTH=$(date -u +%-m)
 
-          if [ "$MONTH" != "12" ] || [ "$DAY" -lt 1 ] || [ "$DAY" -gt 18 ]; then
-            echo "Not a December advent day — skipping."
+          if [ "$MONTH" != "12" ]; then
+            echo "Not December — skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$DAY" -eq 21 ]; then
+            echo "day=21"    >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$DAY" -lt 1 ] || [ "$DAY" -gt 18 ]; then
+            echo "Not an advent door day — skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -166,108 +178,68 @@ jobs:
             fi
           fi
 
-          # ── Day 18 only: post finale reveal card immediately after the door card ──
-          if [ "$DAY" = "18" ]; then
-            python3 << 'PYEOF'
-          import csv, io, json, os, urllib.request
-
-          ACTUAL = {
-            1:  'Thank',         2:  'you',   3:  'to',    4: 'every',
-            7:  'brilliant',     8:  'person', 9: 'on',    10: 'this',
-            11: 'CPB',           14: 'team',  15: 'for',   16: 'an',
-            17: 'unforgettable', 18: 'year!'
-          }
-          DAY_ORDER = [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]
-          ACTUAL_MSG = ' '.join(ACTUAL[d] for d in DAY_ORDER)
-
-          rows = []
-          try:
-            csv_url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ45bLjOftKiw1U3QRVYTBuG4uHjkkWWh5RPhxycaKxp4rkYvhwmuxeWY2P2h2TAGqseffQkLy0tSh8/pub?gid=220320747&single=true&output=csv'
-            content = urllib.request.urlopen(csv_url).read().decode('utf-8')
-            reader  = csv.reader(io.StringIO(content))
-            next(reader)  # skip header row
-            for row in reader:
-              if len(row) >= 4:
-                rows.append({'name': row[1].strip(), 'day': row[2].strip(), 'guess': row[3].strip()})
-            print('Fetched ' + str(len(rows)) + ' guess rows from CSV')
-          except Exception as ex:
-            print('Error fetching guesses: ' + str(ex))
-
-          people = {}
-          for r in rows:
-            if not isinstance(r, dict):
-              continue
-            name  = str(r.get('name', 'Anonymous')).strip() or 'Anonymous'
-            day   = int(r.get('day', 0)) if str(r.get('day', '')).isdigit() else 0
-            guess = str(r.get('guess', '')).strip()
-            if day in ACTUAL:
-              people.setdefault(name, {})[day] = guess
-
-          widgets = [
-            {'textParagraph': {'text': '<b>The 14-word message is revealed!</b>'}},
-            {'textParagraph': {'text': '<font color="#66CC00"><b>' + ACTUAL_MSG + '</b></font>'}},
-          ]
-
-          if people:
-            widgets.append({'textParagraph': {'text': '<b>Here\'s how everyone did:</b>'}})
-            for name in sorted(people.keys()):
-              guesses = people[name]
-              parts   = []
-              correct = 0
-              for d in DAY_ORDER:
-                if d == 1:
-                  parts.append(ACTUAL[1])
-                  correct += 1
-                elif d in guesses:
-                  g = guesses[d]
-                  parts.append(g)
-                  if g.lower().strip() == ACTUAL[d].lower():
-                    correct += 1
-                else:
-                  parts.append('--')
-              widgets.append({
-                'decoratedText': {
-                  'topLabel': name + '  -  ' + str(correct) + '/14 correct',
-                  'text':     ' '.join(parts),
-                  'wrapText': True,
-                }
-              })
-          else:
-            widgets.append({'textParagraph': {'text': 'No guesses recorded yet.'}})
-
-          payload = {
-            'cardsV2': [{
-              'cardId': 'advent-finale-2026',
-              'card': {
-                'header': {
-                  'title':    'The Message Is Revealed - Dec 18',
-                  'subtitle': 'CPB Team Advent Calendar 2026'
+          # ── Day 21 only: post finale reveal card linking to the scoreboard ──
+          if [ "$DAY" = "21" ]; then
+            FINALE_PAYLOAD=$(cat <<EOF
+          {
+            "cardsV2": [{
+              "cardId": "advent-finale-2026",
+              "card": {
+                "header": {
+                  "title": "🎄 The Message Is Revealed — Dec 21",
+                  "subtitle": "CPB Team Advent Calendar 2026"
                 },
-                'sections': [{'widgets': widgets}]
+                "sections": [{
+                  "widgets": [
+                    {
+                      "textParagraph": {
+                        "text": "<font color=\"#4ACA50\"><b>Thank you to every brilliant person on this CPB team for an unforgettable year!</b></font>"
+                      }
+                    },
+                    {
+                      "textParagraph": {
+                        "text": "Open the advent calendar to see the full scoreboard — and find out who guessed each word."
+                      }
+                    },
+                    {
+                      "buttonList": {
+                        "buttons": [{
+                          "text": "SEE THE FULL SCOREBOARD →",
+                          "onClick": {
+                            "openLink": {
+                              "url": "${SITE_URL}"
+                            }
+                          },
+                          "color": {
+                            "red": 0.29,
+                            "green": 0.79,
+                            "blue": 0.31,
+                            "alpha": 1.0
+                          }
+                        }]
+                      }
+                    }
+                  ]
+                }]
               }
             }]
           }
-
-          dry_run = os.environ.get('DRY_RUN', 'true').lower() == 'true'
-          if dry_run:
-            print('=== DRY RUN - Finale payload ===')
-            print(json.dumps(payload, indent=2))
-          else:
-            webhook_url = os.environ.get('TEAM_WEBHOOK_URL', '').strip()
-            if not webhook_url:
-              print('ERROR: TEAM_WEBHOOK_URL secret is not set.')
-              raise SystemExit(1)
-            req = urllib.request.Request(
-              webhook_url,
-              data=json.dumps(payload).encode('utf-8'),
-              headers={'Content-Type': 'application/json'},
-              method='POST'
+          EOF
             )
-            try:
-              with urllib.request.urlopen(req) as resp:
-                print('Posted Advent Finale to Google Chat (HTTP ' + str(resp.status) + ')')
-            except Exception as ex:
-              print('Finale post failed: ' + str(ex))
-              raise SystemExit(1)
-          PYEOF
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "=== DRY RUN — Finale payload ==="
+              echo "$FINALE_PAYLOAD" | python3 -m json.tool
+            else
+              HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+                -X POST \
+                -H "Content-Type: application/json" \
+                -d "$FINALE_PAYLOAD" \
+                "$TEAM_WEBHOOK_URL")
+              if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+                echo "✓ Posted Finale card to Google Chat (HTTP ${HTTP_STATUS})"
+              else
+                echo "✗ Google Chat returned HTTP ${HTTP_STATUS}"
+                exit 1
+              fi
+            fi
           fi
