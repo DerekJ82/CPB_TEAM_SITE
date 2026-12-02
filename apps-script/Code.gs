@@ -137,7 +137,7 @@ function getAdventAdminData() {
     if (!tab || tab.getLastRow() < 2) return [];
     var rows = tab.getDataRange().getValues().slice(1);
     return rows.map(function(r) {
-      return { timestamp: r[0], name: String(r[1]).trim(), day: String(r[2]).trim(), guess: String(r[3]).trim() };
+      return { timestamp: r[0] ? r[0].toString() : '', name: String(r[1]).trim(), day: String(r[2]).trim(), guess: String(r[3]).trim() };
     });
   } catch (err) {
     return [];

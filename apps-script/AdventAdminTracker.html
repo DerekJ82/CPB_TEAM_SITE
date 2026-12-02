@@ -128,6 +128,7 @@
   }
 
   function render(rows) {
+    if (!rows) rows = [];
     var people = {};
     rows.forEach(function(r) {
       var name  = (r.name  || '').trim() || 'Anonymous';
