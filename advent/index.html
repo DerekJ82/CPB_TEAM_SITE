@@ -1182,7 +1182,7 @@ function postGuessToServer(name, day, guess) {
   if (!name || APPS_SCRIPT_URL.includes('YOUR_SCRIPT_ID_HERE')) return;
   const url = `${APPS_SCRIPT_URL}?action=submitAdventGuess` +
               `&name=${encodeURIComponent(name)}&day=${day}&guess=${encodeURIComponent(guess)}`;
-  fetch(url, { mode: 'no-cors' }).catch(() => {});
+  fetch(url, { mode: 'no-cors', credentials: 'include' }).catch(() => {});
 }
 
 /* ── Confetti ───────────────────────────────────────── */
