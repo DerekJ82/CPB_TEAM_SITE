@@ -1394,7 +1394,7 @@ function sendWeeklyPrivacyTrainingNudge() {
     return;
   }
 
-  var isLastFriday = (now.getMonth() === 11 && now.getDate() >= 12 && now.getDate() <= 14);
+  var isLastFriday = (now.getMonth() === 11 && now.getDate() === 11);
   var msg = isLastFriday
     ? '🚨 Last call — Privacy Training is due *this Sunday, Dec 14*. If you haven\'t completed it yet, now is the time. Don\'t let it carry into the holiday week!'
     : _PRIVACY_NUDGES[Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000) % _PRIVACY_NUDGES.length] + ' ' + _privacyTimeRemaining(now);
