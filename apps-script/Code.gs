@@ -1355,6 +1355,76 @@ function setupDailySATTrigger() {
 }
 
 
+// ─── Privacy Training Webhook ────────────────────────────────────────────────
+// sendWeeklyPrivacyTrainingNudge(): fires every Friday via a time-based trigger
+// and posts a rotating reminder to the Planny chat space until the Dec 14 deadline.
+//
+// Setup (run once from the Apps Script editor):
+//   setupPrivacyTrainingTrigger()
+
+var _PRIVACY_DEADLINE_UTC = new Date('2026-12-15T07:59:59Z'); // Dec 14 11:59 PM PST
+
+var _PRIVACY_NUDGES = [
+  '🔏 Happy Friday, CPB! A quick reminder that your TELUS Privacy Training is due *Dec 14*. It\'s short, it\'s required, and Friday is a great day to knock it out.',
+  '📋 Friday check-in: Privacy Training deadline is *Dec 14*. If you haven\'t started yet — today\'s your day. Have a great weekend after!',
+  '🛡️ Privacy matters — and so does the *Dec 14* deadline. A few minutes of Privacy Training now means one less thing on your plate next week.',
+  '🔐 Friendly Friday nudge: your TELUS Privacy Training is waiting. Deadline is *Dec 14*. Get it done and enjoy your weekend with a clear conscience.',
+  '📅 Two weeks, one training. Privacy Training is due *Dec 14* — use this Friday to get ahead of it before the holiday rush hits.'
+];
+
+function _privacyTimeRemaining(now) {
+  var diff = _PRIVACY_DEADLINE_UTC - now;
+  var days = Math.floor(diff / 86400000);
+  if (days > 1) return '(' + days + ' days left)';
+  if (days === 1) return '(tomorrow is the deadline!)';
+  return '(due today!)';
+}
+
+function sendWeeklyPrivacyTrainingNudge() {
+  var now = new Date();
+  if (now >= _PRIVACY_DEADLINE_UTC) {
+    Logger.log('sendWeeklyPrivacyTrainingNudge: past deadline — skipping.');
+    return;
+  }
+
+  var props = PropertiesService.getScriptProperties();
+  var url   = props.getProperty('CHAT_WEBHOOK_URL_PLANNY');
+  if (!url) {
+    Logger.log('sendWeeklyPrivacyTrainingNudge: no CHAT_WEBHOOK_URL_PLANNY — skipped.');
+    return;
+  }
+
+  var isLastFriday = (now.getMonth() === 11 && now.getDate() >= 12 && now.getDate() <= 14);
+  var msg = isLastFriday
+    ? '🚨 Last call — Privacy Training is due *this Sunday, Dec 14*. If you haven\'t completed it yet, now is the time. Don\'t let it carry into the holiday week!'
+    : _PRIVACY_NUDGES[Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000) % _PRIVACY_NUDGES.length] + ' ' + _privacyTimeRemaining(now);
+
+  try {
+    var resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      payload: JSON.stringify({ text: msg })
+    });
+    Logger.log('sendWeeklyPrivacyTrainingNudge: HTTP ' + resp.getResponseCode());
+  } catch (e) {
+    Logger.log('sendWeeklyPrivacyTrainingNudge error: ' + e);
+  }
+}
+
+function setupPrivacyTrainingTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t) {
+    if (t.getHandlerFunction() === 'sendWeeklyPrivacyTrainingNudge') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sendWeeklyPrivacyTrainingNudge')
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay.FRIDAY)
+    .atHour(9)
+    .create();
+  Logger.log('setupPrivacyTrainingTrigger: weekly Friday 9 AM trigger installed.');
+}
+
+
 // ─── Service Anniversary Notifications ───────────────────────────────────────
 // sendAnniversaryNudges(): runs daily at 8 AM PST. Checks if any team member's
 // TELUS service anniversary is tomorrow; if so, posts a celebration message to
