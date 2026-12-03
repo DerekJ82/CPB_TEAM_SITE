@@ -73,12 +73,39 @@
     .dot-green { background: var(--xmas-grn); }
     .dot-red   { background: var(--xmas-red); }
     .dot-grey  { background: rgba(255,255,255,0.2); }
+
+    .message-banner { background: var(--gold-bg); border: 1px solid var(--gold-brd); border-radius: 10px; padding: 14px 20px; margin-bottom: 24px; }
+    .message-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 10px; }
+    .message-words { display: flex; flex-wrap: wrap; gap: 8px; }
+    .message-word { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .word-token { font-size: 15px; font-weight: 700; color: #fff; }
+    .word-day { font-size: 10px; color: var(--gold); font-weight: 600; }
   </style>
 </head>
 <body>
 
 <h1>🎄 Advent Calendar — Admin Tracker</h1>
 <div class="subtitle">CPB Team 2026 · Word guess submissions by door</div>
+
+<div class="message-banner">
+  <div class="message-label">Complete Message</div>
+  <div class="message-words">
+    <div class="message-word"><span class="word-token">Thank</span><span class="word-day">D1</span></div>
+    <div class="message-word"><span class="word-token">you</span><span class="word-day">D2</span></div>
+    <div class="message-word"><span class="word-token">to</span><span class="word-day">D3</span></div>
+    <div class="message-word"><span class="word-token">every</span><span class="word-day">D4</span></div>
+    <div class="message-word"><span class="word-token">brilliant</span><span class="word-day">D7</span></div>
+    <div class="message-word"><span class="word-token">person</span><span class="word-day">D8</span></div>
+    <div class="message-word"><span class="word-token">on</span><span class="word-day">D9</span></div>
+    <div class="message-word"><span class="word-token">this</span><span class="word-day">D10</span></div>
+    <div class="message-word"><span class="word-token">CPB</span><span class="word-day">D11</span></div>
+    <div class="message-word"><span class="word-token">team</span><span class="word-day">D14</span></div>
+    <div class="message-word"><span class="word-token">for</span><span class="word-day">D15</span></div>
+    <div class="message-word"><span class="word-token">an</span><span class="word-day">D16</span></div>
+    <div class="message-word"><span class="word-token">unforgettable</span><span class="word-day">D17</span></div>
+    <div class="message-word"><span class="word-token">year!</span><span class="word-day">D18</span></div>
+  </div>
+</div>
 
 <div class="toolbar">
   <button class="btn" id="refresh-btn" onclick="loadData()">↻ Refresh</button>
