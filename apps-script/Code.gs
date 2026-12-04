@@ -2285,6 +2285,7 @@ function sendAdventDoorCard() {
   });
 
   var payload = {
+    text: '<users/all>',
     cardsV2: [{
       cardId: 'advent-door-' + day,
       card: {
@@ -2315,6 +2316,7 @@ function sendAdventDoorCard() {
 
 function _adventPostFinaleCard(url) {
   var payload = {
+    text: '<users/all>',
     cardsV2: [{
       cardId: 'advent-finale-2026',
       card: {
