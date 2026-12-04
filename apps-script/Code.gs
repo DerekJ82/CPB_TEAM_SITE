@@ -2178,7 +2178,7 @@ function denyBulkAccessRequests(rowIndicesJson) {
 // ─── Advent Calendar — Daily Door Webhook ────────────────────────────────────
 // sendAdventDoorCard(): fires daily at ~2 PM PT via a time-based trigger.
 // Mirrors advent-webhook.yml exactly — same dates, teasers, card format.
-// Webhook URL: set TEAM_WEBHOOK_URL in Script Properties (Project Settings → Script properties).
+// Webhook URL: set CHAT_WEBHOOK_URL_PLANNY in Script Properties (Project Settings → Script properties).
 //
 // Setup (run once from the Apps Script editor): setupAdventDoorTrigger()
 
@@ -2247,9 +2247,9 @@ function sendAdventDoorCard() {
     return;
   }
 
-  var url = props.getProperty('TEAM_WEBHOOK_URL');
+  var url = props.getProperty('CHAT_WEBHOOK_URL_PLANNY');
   if (!url) {
-    Logger.log('sendAdventDoorCard: TEAM_WEBHOOK_URL not set in Script Properties — skipped.');
+    Logger.log('sendAdventDoorCard: CHAT_WEBHOOK_URL_PLANNY not set in Script Properties — skipped.');
     return;
   }
 
