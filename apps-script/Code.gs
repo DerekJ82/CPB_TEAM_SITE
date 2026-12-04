@@ -2204,20 +2204,33 @@ var _ADVENT_DOORS = {
 function sendAdventDoorCard() {
   var now = new Date();
 
-  // Skip weekends (0=Sun, 6=Sat)
-  var dow = now.getDay();
-  if (dow === 0 || dow === 6) {
+  // Time-of-day guard: only fire between 1 PM and 5 PM PT.
+  // Apps Script triggers can misfire outside the intended window; this ensures
+  // a stray early-morning execution (e.g. 4 AM PT) is harmless.
+  var ptFormatter = Utilities.formatDate(now, 'America/Vancouver', 'H');
+  var ptHour = parseInt(ptFormatter, 10);
+  if (ptHour < 13 || ptHour >= 17) {
+    Logger.log('sendAdventDoorCard: outside 1–5 PM PT window (PT hour=' + ptHour + ') — skipping.');
+    return;
+  }
+
+  // Skip weekends (0=Sun, 6=Sat) — use PT date, not UTC
+  var ptDow = parseInt(Utilities.formatDate(now, 'America/Vancouver', 'u'), 10); // 1=Mon … 7=Sun
+  if (ptDow === 6 || ptDow === 7) {
     Logger.log('sendAdventDoorCard: weekend — skipping.');
     return;
   }
 
-  // December only (month is 0-based, 11 = December)
-  if (now.getMonth() !== 11) {
+  // December only — use PT date
+  var ptMonth = parseInt(Utilities.formatDate(now, 'America/Vancouver', 'M'), 10); // 1-based
+  if (ptMonth !== 12) {
     Logger.log('sendAdventDoorCard: not December — skipping.');
     return;
   }
 
-  var day = now.getDate();
+  // Use PT date throughout so the card always reflects the correct calendar day
+  var day = parseInt(Utilities.formatDate(now, 'America/Vancouver', 'd'), 10);
+  var ptYear = parseInt(Utilities.formatDate(now, 'America/Vancouver', 'yyyy'), 10);
   var isFinale = (day === 21);
 
   if (!isFinale && (day < 1 || day > 18)) {
@@ -2228,7 +2241,7 @@ function sendAdventDoorCard() {
   var props = PropertiesService.getScriptProperties();
 
   // Deduplication — skip if this date was already sent
-  var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + day;
+  var todayKey = ptYear + '-' + ptMonth + '-' + day;
   if (props.getProperty('ADVENT_LAST_SENT_DAY') === todayKey) {
     Logger.log('sendAdventDoorCard: already sent for ' + todayKey + ' — skipping.');
     return;
@@ -2355,16 +2368,24 @@ function setupAdventDoorTrigger() {
   ScriptApp.getProjectTriggers().forEach(function(t) {
     if (t.getHandlerFunction() === 'sendAdventDoorCard') ScriptApp.deleteTrigger(t);
   });
+  // Fire at approximately 2:30 PM PT daily.
+  // .inTimezone() anchors atHour() to Pacific Time regardless of the script's
+  // project timezone setting, preventing the UTC-offset misfire seen on Dec 4.
+  // .nearMinute(30) pins the execution near the half-hour mark so the
+  // 24-hour interval rolls forward consistently from ~2:30 PM rather than
+  // drifting to a random minute within the 2–3 PM window.
   ScriptApp.newTrigger('sendAdventDoorCard')
     .timeBased()
     .everyDays(1)
-    .atHour(14) // 2 PM PT — fires within the 2–3 PM PT window
+    .atHour(14)
+    .nearMinute(30)
+    .inTimezone('America/Vancouver')
     .create();
 
-  // Stamp today as already sent so the trigger skips today and starts tomorrow
+  // Stamp today (in PT) as already sent so the trigger skips today and starts tomorrow
   var now = new Date();
-  var todayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  var todayKey = Utilities.formatDate(now, 'America/Vancouver', 'yyyy-M-d');
   PropertiesService.getScriptProperties().setProperty('ADVENT_LAST_SENT_DAY', todayKey);
 
-  Logger.log('setupAdventDoorTrigger: daily 2 PM PT trigger installed. Today (' + todayKey + ') marked as sent — trigger starts tomorrow.');
+  Logger.log('setupAdventDoorTrigger: daily 2:30 PM PT trigger installed. Today (' + todayKey + ') marked as sent — trigger starts tomorrow.');
 }
