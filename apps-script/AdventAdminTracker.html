@@ -190,7 +190,7 @@
 
     var html = '<div class="table-wrap"><table><thead><tr><th>Name</th>';
     DAY_ORDER.forEach(function(d) {
-      html += '<th>D' + d + '<br><span style="font-weight:400;color:var(--grey-l)">' + DAY_DATES[d] + '</span></th>';
+      html += '<th>D' + d + '<br><span style="font-weight:400;color:var(--grey-l)">' + DAY_DATES[d] + '</span><br><span style="font-weight:700;color:var(--gold);font-size:12px">' + ACTUAL[d] + '</span></th>';
     });
     html += '<th>Done</th></tr></thead><tbody>';
 
