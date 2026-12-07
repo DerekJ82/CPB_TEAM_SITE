@@ -2673,6 +2673,16 @@ function initRosterMap() {
 
   function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+  function observeTab(id, fn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var done = false;
+    if (!el.hidden) { done = true; fn(); return; }
+    new MutationObserver(function () {
+      if (!el.hidden && !done) { done = true; fn(); }
+    }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   var _rendered = false;
 
   observeTab('view-mentorship', function () {
