@@ -17,6 +17,7 @@
 <script>window.CALENDAR_DATA  = <?!= calendarData ?>;</script>
 <script>window.TASKS_DATA      = <?!= tasksData     ?>;</script>
 <script>window.TASKS_SHEET_URL  = '<?!= tasksSheetUrl ?>';</script>
+<script>window.PULSECHECK_2026 = <?!= pulsecheck2026Data ?>;</script>
 
 <!-- ============================== GREETER ============================== -->
 <div id="greeter">
@@ -98,7 +99,7 @@
       <button class="ws-card" data-section="engagement">
         <span class="ws-num">Section 05</span>
         <span class="ws-title">Engagement</span>
-        <span class="ws-blurb">Team pulse scores, trend charts, and auto-generated pulse reports.</span>
+        <span class="ws-blurb">2026 Pulsecheck results, team pulse scores, trend charts, and pulse reports.</span>
         <span class="ws-go">Open <i>&rarr;</i></span>
       </button>
       <a class="ws-card" href="<?!= execUrl ?>?meeting=current" target="_blank" rel="noopener">
@@ -134,6 +135,7 @@
   <i data-section="playground" data-tab="links"    data-label="Links &amp; Resources"></i>
   <i data-section="playground" data-tab="arcade"   data-label="Arcade"></i>
   <!-- Engagement -->
+  <i data-section="engagement" data-tab="eng-pulsecheck" data-label="Pulsecheck 2026"></i>
   <i data-section="engagement" data-tab="eng-dashboard" data-label="Dashboard"></i>
   <i data-section="engagement" data-tab="eng-trends"    data-label="Trends"></i>
   <i data-section="engagement" data-tab="eng-reports"   data-label="Reports"></i>
@@ -783,6 +785,24 @@
     </section>
   </div>
 
+
+  <!-- ═══════════════════ ENGAGEMENT: PULSECHECK 2026 ═══════════════════ -->
+  <div class="tabview" id="view-eng-pulsecheck" hidden>
+    <header class="hero">
+      <div class="hero-in">
+        <span class="eyebrow">Engagement &middot; Pulsecheck 2026</span>
+        <h1 class="hero-t">2026 Pulsecheck Results.</h1>
+        <p class="hero-l">Annual survey snapshot — overall engagement, cultural themes, what&rsquo;s working well, opportunity areas, and our action commitments.</p>
+      </div>
+    </header>
+    <section class="sect">
+      <div class="pad">
+        <div id="eng-pulsecheck-body">
+          <p class="pipe-loading">Loading Pulsecheck results&hellip;</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- ═══════════════════ ENGAGEMENT: DASHBOARD ═══════════════════ -->
   <div class="tabview" id="view-eng-dashboard" hidden>

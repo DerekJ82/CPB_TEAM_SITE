@@ -1276,7 +1276,7 @@ function initRosterMap() {
         var msg = 'Error loading engagement data: ' + String(e);
         var cbs = _engCbs.slice(); _engCbs = [];
         cbs.forEach(function () {
-          ['eng-dashboard-body','eng-trends-body','eng-reports-body','eng-archive-body'].forEach(function (id) {
+          ['eng-pulsecheck-body','eng-dashboard-body','eng-trends-body','eng-reports-body','eng-archive-body'].forEach(function (id) {
             var el = document.getElementById(id);
             if (el && el.innerHTML.indexOf('Loading') > -1)
               el.innerHTML = '<p class="pipe-error">' + esc(msg) + '</p>';
@@ -1297,6 +1297,7 @@ function initRosterMap() {
     }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
   }
 
+  observeTab('view-eng-pulsecheck', function () { renderEngPulsecheck(window.PULSECHECK_2026 || {}); });
   observeTab('view-eng-dashboard', function () { _loadEngData(renderEngDashboard); });
   observeTab('view-eng-trends',    function () { _loadEngData(renderEngTrends); });
   observeTab('view-eng-reports',   function () { _loadEngData(renderEngReports); });
@@ -1434,6 +1435,322 @@ function initRosterMap() {
       min: -100, max: 100, unit: '', decimals: 0, showPlus: true, good: 30, ok: 0,
       lblLeft: '-100', lblRight: '+100'
     });
+  }
+
+  // ── Pulsecheck 2026 ────────────────────────────────────────────────────────
+
+  function renderEngPulsecheck(d) {
+    var el = document.getElementById('eng-pulsecheck-body');
+    if (!el) return;
+    if (!d || !d.cycle) {
+      el.innerHTML = '<p class="pipe-empty">Pulsecheck data not configured. ' +
+        'Edit <code>PULSECHECK_2026_DATA</code> in Code.gs, run ' +
+        '<code>seedPulsecheck2026Data()</code>, then redeploy.</p>';
+      return;
+    }
+
+    var o          = d.overall      || {};
+    var p          = d.participation || {};
+    var dist       = d.distribution  || {};
+    var themes     = d.themes        || [];
+    var strengths  = d.strengths     || [];
+    var focusAreas = d.focusAreas    || [];
+    var actions    = d.actions       || [];
+
+    // ── local helpers ──────────────────────────────────────────────────────
+    function pp(val) {
+      if (val == null) return '—';
+      return (val >= 0 ? '+' : '') + val + 'pp';
+    }
+    function favBadge(pct) {
+      var cls = pct >= 80 ? 'ok' : pct >= 60 ? 'warn' : 'bad';
+      return '<span class="pbadge ' + cls + '">' + pct + '%</span>';
+    }
+    function zoneColor(zone) {
+      if (zone === 'Top Quartile')   return 'var(--green)';
+      if (zone === 'Bottom Quartile') return '#c92a2a';
+      return '#E4A80B';
+    }
+
+    // ── SECTION 1: KPI snapshot ────────────────────────────────────────────
+    var yoySign  = o.yoyDelta >= 0 ? '▲ +' : '▼ ';
+    var kpiHTML =
+      '<div class="gstats reveal" style="margin-bottom:36px">' +
+        '<div class="gstat">' +
+          '<b>' + (o.favorable != null ? o.favorable : '—') + '%</b>' +
+          '<span>Overall Engagement — Favorable<br>' +
+          (o.yoyDelta != null ? yoySign + Math.abs(o.yoyDelta) + 'pp vs. 2025' : '') +
+          (o.vsCompany != null ? ' &nbsp;·&nbsp; ' + (o.vsCompany >= 0 ? '+' : '') + o.vsCompany + 'pp vs. Company' : '') +
+          '</span>' +
+        '</div>' +
+        '<div class="gstat">' +
+          '<b>' + (p.rate != null ? p.rate : '—') + '%</b>' +
+          '<span>Participation Rate<br>' +
+          (p.completed != null ? p.completed + ' of ' + (p.invited || '—') + ' invited responded' : '') +
+          (p.prevRate  != null ? '<br>(' + (p.rate - p.prevRate >= 0 ? '+' : '') + (p.rate - p.prevRate) + 'pp vs. ' + p.prevRate + '% in 2025)' : '') +
+          '</span>' +
+        '</div>' +
+        '<div class="gstat">' +
+          '<b style="color:' + zoneColor(o.zone) + ';font-size:1.1rem">' + (o.zone || '—') + '</b>' +
+          '<span>Engagement Zone<br>' +
+          (o.vsTop25 != null ? (o.vsTop25 >= 0 ? '+' : '') + o.vsTop25 + 'pp vs. Global Top 25%' : '') +
+          '</span>' +
+        '</div>' +
+        '<div class="gstat">' +
+          '<b>' + (o.yoyDelta != null ? (o.yoyDelta >= 0 ? '+' : '') + o.yoyDelta + 'pp' : '—') + '</b>' +
+          '<span>Year-over-Year Change<br>' +
+          (o.prevFavorable != null ? o.prevFavorable + '% (2025) → ' + o.favorable + '% (2026)' : '') +
+          '</span>' +
+        '</div>' +
+      '</div>';
+
+    // ── SECTION 2: Engagement Distribution ────────────────────────────────
+    function distRow(label, key, color) {
+      var cur  = (dist.current    || {})[key] || 0;
+      var prev = (dist.priorYear  || {})[key] || 0;
+      var top  = (dist.globalTop25|| {})[key] || 0;
+      function bar(pct, clr, lbl) {
+        return '<div class="pc-dist-bar-group">' +
+          '<div class="pc-dist-bar-track">' +
+            '<div class="pc-dist-bar-fill" style="width:' + pct + '%;background:' + clr + '"></div>' +
+          '</div>' +
+          '<div class="pc-dist-pct">' + pct + '%</div>' +
+          '<div class="pc-dist-year">' + lbl + '</div>' +
+        '</div>';
+      }
+      return '<div class="pc-dist-row reveal">' +
+        '<div class="pc-dist-label"><span class="pc-dist-dot" style="background:' + color + '"></span>' + label + '</div>' +
+        '<div class="pc-dist-bars">' +
+          bar(cur,  color,       '2026') +
+          bar(prev, 'rgba(75,40,109,.35)', '2025') +
+          bar(top,  'rgba(102,204,0,.55)', 'Top 25%') +
+        '</div>' +
+      '</div>';
+    }
+    var distHTML =
+      '<div class="sect-head reveal"><h2 class="h3">Engagement Distribution</h2>' +
+      '<p class="sect-sub">Share of respondents in each engagement zone — 2026 vs. 2025 vs. Global Top 25% benchmark.</p></div>' +
+      '<div class="pc-dist-wrap">' +
+        distRow('Highly Engaged',       'highlyEngaged',       '#2f9e44') +
+        distRow('Moderately Engaged',   'moderatelyEngaged',   '#4B286D') +
+        distRow('Passive',              'passive',             '#E4A80B') +
+        distRow('Actively Disengaged',  'activelyDisengaged',  '#c92a2a') +
+      '</div>' +
+      '<div class="pc-dist-legend reveal">' +
+        '<span><span class="pc-dist-swatch" style="background:#4B286D"></span>2026</span>' +
+        '<span><span class="pc-dist-swatch" style="background:rgba(75,40,109,.35)"></span>2025</span>' +
+        '<span><span class="pc-dist-swatch" style="background:rgba(102,204,0,.55)"></span>Global Top 25%</span>' +
+      '</div>';
+
+    // ── SECTION 3: Cultural Themes ─────────────────────────────────────────
+    var themeTableRows = themes.map(function(t) {
+      var cls = t.favorable >= 80 ? 'ok' : t.favorable >= 60 ? 'warn' : 'bad';
+      var rating = cls === 'ok' ? 'Strength' : cls === 'warn' ? 'Developing' : 'Opportunity';
+      return '<tr>' +
+        '<td>' + esc(t.name) + '</td>' +
+        '<td class="num">' + favBadge(t.favorable) + '</td>' +
+        '<td class="num">' + pp(t.yoy) + '</td>' +
+        '<td class="num">' + pp(t.vsCompany) + '</td>' +
+        '<td class="num">' + pp(t.vsBenchmark) + '</td>' +
+        '<td><span class="pbadge ' + cls + '">' + rating + '</span></td>' +
+      '</tr>';
+    }).join('');
+    var themesHTML =
+      '<div class="sect-head reveal"><h2 class="h3">Cultural Themes &amp; Key Indices</h2>' +
+      '<p class="sect-sub">Percent favorable across all 14 dimensions. Items below 60% are opportunity areas; above 80% are strengths.</p></div>' +
+      '<div class="pc-chart-wrap reveal"><canvas id="pc-chart-themes"></canvas></div>' +
+      '<div class="gt-wrap reveal" style="margin-top:20px">' +
+        '<table class="gt">' +
+          '<thead><tr><th>Dimension</th><th>Favorable</th><th>YoY</th><th>vs. Company</th><th>vs. Benchmark</th><th>Rating</th></tr></thead>' +
+          '<tbody>' + themeTableRows + '</tbody>' +
+        '</table>' +
+      '</div>';
+
+    // ── SECTION 4: Strengths ───────────────────────────────────────────────
+    var strengthCards = strengths.map(function(s) {
+      return '<div class="ginsight hot">' +
+        '<span class="gi-badge">' + s.pct + '%</span>' +
+        '<div class="gi-top"><h4>' + esc(s.label) + '</h4></div>' +
+        '<div class="gi-split">' +
+          '<div class="gi-fig">' + s.pct + '<span style="font-size:.65em;font-weight:400">%</span></div>' +
+          '<p class="gi-body">' + esc(s.dimension) + '</p>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var strengthsHTML =
+      '<div class="sect-head reveal"><h2 class="h3">What\'s Working Well</h2>' +
+      '<p class="sect-sub">Top-scoring survey items — 90% favorable or higher. These are genuine team strengths to celebrate and protect.</p></div>' +
+      '<div class="ginsights reveal">' + strengthCards + '</div>';
+
+    // ── SECTION 5: Focus Areas ─────────────────────────────────────────────
+    var focusRows = focusAreas.map(function(f) {
+      var pBadge = f.priority === 'high'
+        ? '<span class="pbadge bad">High</span>'
+        : '<span class="pbadge warn">Medium</span>';
+      return '<tr data-priority="' + esc(f.priority) + '" data-dimkey="' + esc(f.dimkey || '') + '">' +
+        '<td>' + esc(f.label) + '</td>' +
+        '<td><span class="pbadge info" style="font-size:9px">' + esc(f.dimension) + '</span></td>' +
+        '<td class="num">' + (f.favorable != null ? f.favorable + '%' : '—') + '</td>' +
+        '<td class="num">' + (f.unfavorable != null ? f.unfavorable + '%' : '—') + '</td>' +
+        '<td class="num">' + pp(f.yoy) + '</td>' +
+        '<td class="num">' + pp(f.vsBenchmark) + '</td>' +
+        '<td>' + pBadge + '</td>' +
+      '</tr>';
+    }).join('');
+    var focusHTML =
+      '<div class="sect-head reveal"><h2 class="h3">Focus &amp; Opportunity Areas</h2>' +
+      '<p class="sect-sub">Priority items ranked by distance from the Global Top 25% benchmark. Use the filters below to explore by theme.</p></div>' +
+      '<div class="swap reveal" id="pc-focus-swap">' +
+        '<div class="swap-bar">' +
+          '<button class="swap-b on"  data-pcfilter="all"    id="pcf-all">All</button>' +
+          '<button class="swap-b"     data-pcfilter="high"   id="pcf-high">High Priority</button>' +
+          '<button class="swap-b"     data-pcfilter="pay"    id="pcf-pay">Pay &amp; Recognition</button>' +
+          '<button class="swap-b"     data-pcfilter="career" id="pcf-career">Career &amp; Growth</button>' +
+          '<button class="swap-b"     data-pcfilter="health" id="pcf-health">Health &amp; Well-Being</button>' +
+          '<button class="swap-b"     data-pcfilter="focus"  id="pcf-focus">Focus &amp; Clarity</button>' +
+        '</div>' +
+        '<div style="overflow-x:auto">' +
+          '<table class="gt" id="pc-focus-table">' +
+            '<thead><tr>' +
+              '<th>Survey Item</th><th>Dimension</th><th>Favorable</th><th>Unfavorable</th>' +
+              '<th>YoY</th><th>vs. Benchmark</th><th>Priority</th>' +
+            '</tr></thead>' +
+            '<tbody>' + focusRows + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+
+    // ── SECTION 6: Action Commitments ──────────────────────────────────────
+    var bentoCards = actions.map(function(a, i) {
+      return '<div class="gbento">' +
+        '<div class="gbento-n">0' + (i + 1) + '</div>' +
+        '<div>' +
+          '<p><strong>' + esc(a.title) + '</strong><br>' + esc(a.description) +
+          '<br><span style="font-size:12px;color:var(--grey-l);display:inline-block;margin-top:6px">' +
+            'Owner: ' + esc(a.owner || '—') + ' &nbsp;·&nbsp; ' + esc(a.timing || '') +
+          '</span></p>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var actionsHTML =
+      '<div class="sect-head reveal"><h2 class="h3">Action Commitments</h2>' +
+      '<p class="sect-sub">What we\'re doing in response to the survey. Progress will be shared in team meetings and via Teams throughout 2027.</p></div>' +
+      '<div class="gbentos reveal">' + bentoCards + '</div>' +
+      '<div class="gnote reveal" style="margin-top:28px">' +
+        '<div class="dsr-icon" style="font-size:1.2rem;line-height:1">★</div>' +
+        '<div>' +
+          '<h3 class="gnote-h">Progress updates — quarterly in 2027</h3>' +
+          '<p class="gnote-p">We\'ll track each commitment openly. ' +
+          'If you want to get involved in any of these initiatives, reach out to the owner directly ' +
+          'or raise it in your next 1:1.</p>' +
+        '</div>' +
+      '</div>';
+
+    // ── Render all sections ────────────────────────────────────────────────
+    el.innerHTML =
+      '<div id="pc-sec-kpi">'        + kpiHTML       + '</div>' +
+      '<div id="pc-sec-dist"  class="pc-tinted-sec">' + distHTML      + '</div>' +
+      '<div id="pc-sec-themes">'     + themesHTML    + '</div>' +
+      '<div id="pc-sec-strengths" class="pc-tinted-sec">' + strengthsHTML + '</div>' +
+      '<div id="pc-sec-focus">'      + focusHTML     + '</div>' +
+      '<div id="pc-sec-actions" class="pc-tinted-sec">' + actionsHTML   + '</div>';
+
+    Array.prototype.slice.call(el.querySelectorAll('.reveal')).forEach(function(r) {
+      r.classList.add('in');
+    });
+
+    // ── Chart.js: horizontal bar for themes ───────────────────────────────
+    if (typeof Chart !== 'undefined' && themes.length) {
+      var canvas = document.getElementById('pc-chart-themes');
+      if (canvas) {
+        if (_engCharts['pc-chart-themes']) _engCharts['pc-chart-themes'].destroy();
+        var bgColors = themes.map(function(t) {
+          return t.favorable >= 80 ? 'rgba(102,204,0,.75)'
+               : t.favorable >= 60 ? 'rgba(75,40,109,.65)'
+               : 'rgba(201,42,42,.70)';
+        });
+        var benchmarkData = themes.map(function(t) {
+          return t.vsBenchmark != null ? t.favorable - t.vsBenchmark : null;
+        });
+        _engCharts['pc-chart-themes'] = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: themes.map(function(t) { return t.name; }),
+            datasets: [
+              {
+                label: '% Favorable (2026)',
+                data: themes.map(function(t) { return t.favorable; }),
+                backgroundColor: bgColors,
+                borderRadius: 4,
+                borderSkipped: false
+              },
+              {
+                label: 'Global Top 25% Est.',
+                data: benchmarkData,
+                type: 'scatter',
+                backgroundColor: 'transparent',
+                borderColor: '#888',
+                pointStyle: 'line',
+                pointRadius: 10,
+                pointBorderWidth: 2.5,
+                showLine: false,
+                order: 0
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: true, position: 'top', labels: { boxWidth: 14, font: { size: 12 } } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    if (ctx.datasetIndex === 0) return ctx.parsed.x + '% favorable';
+                    if (ctx.parsed.x != null) return 'Benchmark est.: ~' + Math.round(ctx.parsed.x) + '%';
+                    return '';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0, max: 100,
+                grid: { color: 'rgba(0,0,0,.06)' },
+                ticks: { callback: function(v) { return v + '%'; }, font: { size: 12 } }
+              },
+              y: {
+                ticks: { font: { size: 12 }, autoSkip: false },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ── Focus area filter pills ────────────────────────────────────────────
+    var filterWrap = document.getElementById('pc-focus-swap');
+    if (filterWrap) {
+      Array.prototype.slice.call(filterWrap.querySelectorAll('[data-pcfilter]')).forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          Array.prototype.slice.call(filterWrap.querySelectorAll('[data-pcfilter]')).forEach(function(b) {
+            b.classList.remove('on');
+          });
+          btn.classList.add('on');
+          var filter = btn.getAttribute('data-pcfilter');
+          var table  = document.getElementById('pc-focus-table');
+          if (!table) return;
+          Array.prototype.slice.call(table.querySelectorAll('tbody tr')).forEach(function(row) {
+            var show = filter === 'all' ||
+                       (filter === 'high'   && row.getAttribute('data-priority') === 'high') ||
+                       row.getAttribute('data-dimkey') === filter;
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    }
   }
 
   // ── Dashboard ──────────────────────────────────────────────────────────────
@@ -1945,6 +2262,34 @@ function initRosterMap() {
 
   var css = document.createElement('style');
   css.textContent =
+    /* ── Pulsecheck 2026 ── */
+    '.pc-tinted-sec { background:var(--tint); border-top:1px solid var(--line); border-bottom:1px solid var(--line);' +
+      'padding:clamp(36px,4.5vw,60px) var(--gut); margin:0 calc(-1 * var(--gut)); }' +
+    '.pc-tinted-sec + .pc-tinted-sec { border-top:0; }' +
+    '#pc-sec-kpi    { padding-bottom:clamp(36px,4.5vw,60px); }' +
+    '#pc-sec-themes { padding:clamp(36px,4.5vw,60px) 0; }' +
+    '#pc-sec-focus  { padding:clamp(36px,4.5vw,60px) 0; }' +
+    /* distribution visualization */
+    '.pc-dist-wrap { display:flex; flex-direction:column; gap:18px; }' +
+    '.pc-dist-row  { display:grid; grid-template-columns:minmax(170px,22%) 1fr; gap:20px; align-items:center; }' +
+    '.pc-dist-label { font-size:14px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:9px; }' +
+    '.pc-dist-dot   { width:12px; height:12px; border-radius:50%; flex-shrink:0; }' +
+    '.pc-dist-bars  { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }' +
+    '.pc-dist-bar-group { display:flex; flex-direction:column; gap:5px; }' +
+    '.pc-dist-bar-track { height:14px; background:#e8e6ec; border-radius:100px; overflow:hidden; }' +
+    '.pc-dist-bar-fill  { height:100%; border-radius:100px; transition:width .8s cubic-bezier(.2,0,0,1); }' +
+    '.pc-dist-pct   { font-size:13px; font-weight:700; color:var(--ink); }' +
+    '.pc-dist-year  { font-size:11px; color:var(--grey-l); letter-spacing:.05em; }' +
+    '.pc-dist-legend { display:flex; gap:22px; margin-top:16px; flex-wrap:wrap; }' +
+    '.pc-dist-legend > span { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--grey); }' +
+    '.pc-dist-swatch { width:28px; height:10px; border-radius:100px; display:inline-block; flex-shrink:0; }' +
+    '@media(max-width:640px){' +
+      '.pc-dist-row { grid-template-columns:1fr; gap:8px; }' +
+      '.pc-dist-bars { grid-template-columns:repeat(3,1fr); gap:8px; }' +
+    '}' +
+    /* themes chart */
+    '.pc-chart-wrap { position:relative; height:clamp(380px,42vw,520px); background:#fff;' +
+      'border:1px solid var(--line); border-radius:12px; padding:16px; }' +
     /* shared arrow helpers */
     '.eng-arrow { font-size:.85em; }' +
     '.eng-arrow--up { color:#2f9e44; }' +

@@ -57,6 +57,7 @@ function doGet(e) {
   tmpl.tasksData     = getTasksData();
   var _sheetId = props.getProperty('TEAM_SHEET_ID') || props.getProperty('TASKS_SHEET_ID');
   tmpl.tasksSheetUrl = _sheetId ? 'https://docs.google.com/spreadsheets/d/' + _sheetId : '';
+  tmpl.pulsecheck2026Data = JSON.stringify(getPulsecheck2026Data()).replace(/<\/script/gi, '<\\/script');
   return tmpl.evaluate()
     .setTitle('EPB Team Site')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
@@ -885,6 +886,163 @@ function _formatEngDate(raw) {
     return Utilities.formatDate(raw, 'America/Vancouver', 'yyyy-MM-dd');
   }
   return String(raw).trim();
+}
+
+
+// ─── Pulsecheck 2026 Survey Results ──────────────────────────────────────────
+// Annual survey data for the 2026 TELUS Pulsecheck (CPB/EPB team).
+//
+// TO UPDATE NUMBERS:
+//   1. Edit PULSECHECK_2026_DATA below with values from the PDF report.
+//   2. Run seedPulsecheck2026Data() once from the Apps Script editor.
+//   3. Create a new web app deployment so doGet() picks up the fresh data.
+//
+// All "favorable" and "rate" values are whole-number percentages (e.g. 72 = 72%).
+// Delta fields are pp (percentage-point) differences (positive = higher/better).
+
+var PULSECHECK_2026_DATA = {
+  cycle:      '2026',
+  reportDate: 'Fall 2026',
+
+  // ── Overall KPIs ──────────────────────────────────────────────────────────
+  overall: {
+    favorable:     72,   // % favorable overall engagement score
+    prevFavorable: 70,   // prior year (2025)
+    yoyDelta:      2,    // pp change year-over-year (positive = improvement)
+    vsCompany:     -3,   // pp vs. TELUS Company Overall
+    vsTop25:       -8,   // pp vs. Global Top 25% benchmark
+    zone: 'Moderate Zone' // 'Bottom Quartile' | 'Moderate Zone' | 'Top Quartile'
+  },
+
+  participation: {
+    rate:      85,  // % participation
+    completed: 34,  // number of completed responses
+    invited:   40,  // total invited
+    prevRate:  82   // prior year participation %
+  },
+
+  // ── Engagement Distribution ───────────────────────────────────────────────
+  // Values represent % of respondents in each zone (should sum to 100 each row).
+  distribution: {
+    current:    { highlyEngaged: 28, moderatelyEngaged: 44, passive: 20, activelyDisengaged:  8 },
+    priorYear:  { highlyEngaged: 25, moderatelyEngaged: 45, passive: 22, activelyDisengaged:  8 },
+    globalTop25:{ highlyEngaged: 42, moderatelyEngaged: 38, passive: 15, activelyDisengaged:  5 }
+  },
+
+  // ── Cultural Themes (14 dimensions) ──────────────────────────────────────
+  // favorable  : % favorable for this dimension
+  // yoy        : pp change vs. prior year (signed)
+  // vsCompany  : pp vs. TELUS Company Overall (signed)
+  // vsBenchmark: pp vs. Global Top 25% benchmark (signed, typically negative = below benchmark)
+  themes: [
+    { name: 'Customer/Client',                favorable: 88, yoy:  5, vsCompany:  6, vsBenchmark:  -2 },
+    { name: 'Diversity & Inclusion',          favorable: 85, yoy:  4, vsCompany:  5, vsBenchmark:  -3 },
+    { name: 'Leadership',                     favorable: 83, yoy:  3, vsCompany:  4, vsBenchmark:  -4 },
+    { name: 'Smart Collaboration',            favorable: 81, yoy:  2, vsCompany:  3, vsBenchmark:  -5 },
+    { name: 'Everyday Innovation',            favorable: 79, yoy:  3, vsCompany:  2, vsBenchmark:  -6 },
+    { name: 'Employment Brand',               favorable: 76, yoy:  2, vsCompany:  1, vsBenchmark:  -8 },
+    { name: 'Work Tasks & Influence',         favorable: 76, yoy:  1, vsCompany:  1, vsBenchmark:  -7 },
+    { name: 'Focus on What Matters Most',     favorable: 72, yoy:  2, vsCompany:  1, vsBenchmark:  -8 },
+    { name: 'Work Effectiveness',             favorable: 71, yoy:  1, vsCompany:  0, vsBenchmark:  -9 },
+    { name: 'Appetite for Risk',              favorable: 68, yoy:  1, vsCompany: -2, vsBenchmark: -12 },
+    { name: 'Health & Well-Being',            favorable: 65, yoy: -2, vsCompany: -4, vsBenchmark: -13 },
+    { name: 'Enabling Work',                  favorable: 63, yoy: -2, vsCompany: -3, vsBenchmark: -11 },
+    { name: 'Career, Development & Learning', favorable: 58, yoy: -1, vsCompany: -6, vsBenchmark: -18 },
+    { name: 'Performance, Pay & Recognition', favorable: 50, yoy: -3, vsCompany:-10, vsBenchmark: -22 }
+  ],
+
+  // ── Top Strengths (100% and 90%+ favorable items) ────────────────────────
+  strengths: [
+    { pct: 100, label: 'My manager treats me with dignity and respect.',              dimension: 'Leadership' },
+    { pct: 100, label: 'I feel psychologically safe speaking up without fear.',       dimension: 'Leadership' },
+    { pct:  97, label: 'My teammates and I work well together.',                      dimension: 'Smart Collaboration' },
+    { pct:  95, label: 'I am encouraged to try new approaches to improve how we work.', dimension: 'Everyday Innovation' },
+    { pct:  94, label: 'I believe my team makes a positive difference for TELUS customers.', dimension: 'Customer/Client' },
+    { pct:  92, label: 'People of diverse backgrounds and identities are valued on our team.', dimension: 'Diversity & Inclusion' },
+    { pct:  91, label: 'I find ways to make my work processes more productive.',      dimension: 'Everyday Innovation' },
+    { pct:  90, label: 'I feel included as a member of this team.',                   dimension: 'Diversity & Inclusion' }
+  ],
+
+  // ── Focus & Opportunity Areas ─────────────────────────────────────────────
+  // dimkey: used for client-side filter pill matching
+  //   'pay' | 'career' | 'health' | 'focus'
+  focusAreas: [
+    { label: 'Pay appropriateness',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 42, unfavorable: 36, yoy: -3, vsBenchmark: -28, priority: 'high'   },
+    { label: 'Pay program clarity',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 46, unfavorable: 32, yoy: -2, vsBenchmark: -24, priority: 'high'   },
+    { label: 'Career development & mentoring',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 51, unfavorable: 26, yoy: -1, vsBenchmark: -22, priority: 'high'   },
+    { label: 'Future career outlook at TELUS',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 55, unfavorable: 22, yoy:  0, vsBenchmark: -18, priority: 'medium' },
+    { label: 'Workload manageability',           dimension: 'Health & Well-Being',            dimkey: 'health', favorable: 57, unfavorable: 24, yoy: -2, vsBenchmark: -15, priority: 'medium' },
+    { label: 'Corporate strategy communication', dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 60, unfavorable: 20, yoy:  1, vsBenchmark: -12, priority: 'medium' },
+    { label: 'Deliberate deprioritization',      dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 62, unfavorable: 18, yoy:  2, vsBenchmark: -10, priority: 'medium' }
+  ],
+
+  // ── Action Commitments ────────────────────────────────────────────────────
+  actions: [
+    {
+      title:       'Quarterly Cross-Level Mentorship Program',
+      description: 'Structured quarterly sessions pairing team members across levels to build career relationships and development pathways.',
+      owner:       'Derek',
+      timing:      'Q1 2027'
+    },
+    {
+      title:       'Intentional 1:1 Career Conversations',
+      description: 'Dedicated 1:1 format with structured career development questions — not just project updates — to address future outlook and growth concerns.',
+      owner:       'All Leaders',
+      timing:      'Ongoing from Jan 2027'
+    },
+    {
+      title:       'January Deselection Session',
+      description: 'Facilitated session to surface and formally commit to work we are intentionally not doing in 2027, to manage workload manageability.',
+      owner:       'Derek',
+      timing:      'January 2027'
+    },
+    {
+      title:       'Monthly Bravo Recognition',
+      description: 'Reinstate consistent monthly Bravo nominations to ensure visible, frequent recognition across the team.',
+      owner:       'All Team',
+      timing:      'Monthly from Jan 2027'
+    },
+    {
+      title:       'Pay & Market Review',
+      description: 'Escalate pay appropriateness findings to HR and the band review cycle; communicate transparently on what can and cannot change.',
+      owner:       'Derek',
+      timing:      'Q1 2027'
+    },
+    {
+      title:       'Cross-Functional Own.It Alignment',
+      description: 'Quarterly sync with cross-functional partners to align on shared priorities and reduce coordination friction contributing to workload pressure.',
+      owner:       'Derek + Leads',
+      timing:      'Quarterly from Q1 2027'
+    }
+  ]
+};
+
+// Returns Pulsecheck 2026 data: Script Properties override → constant fallback.
+// Results are cached for 6 hours to minimise cold-start latency.
+function getPulsecheck2026Data() {
+  var cache = CacheService.getScriptCache();
+  try {
+    var hit = cache.get('pulsecheck_2026_v1');
+    if (hit) return JSON.parse(hit);
+  } catch (e) {}
+
+  var props  = PropertiesService.getScriptProperties();
+  var stored = props.getProperty('PULSECHECK_2026_DATA');
+  var data   = stored ? JSON.parse(stored) : PULSECHECK_2026_DATA;
+
+  try { cache.put('pulsecheck_2026_v1', JSON.stringify(data), 21600); } catch (e) {}
+  return data;
+}
+
+// Run once from the Apps Script editor after editing PULSECHECK_2026_DATA above.
+// Stores the constant into Script Properties so live overrides are picked up
+// without redeploying. Also clears the cache so the next page load is fresh.
+function seedPulsecheck2026Data() {
+  PropertiesService.getScriptProperties()
+    .setProperty('PULSECHECK_2026_DATA', JSON.stringify(PULSECHECK_2026_DATA));
+  try { CacheService.getScriptCache().remove('pulsecheck_2026_v1'); } catch (e) {}
+  Logger.log('Pulsecheck 2026 data seeded to Script Properties and cache cleared.');
+  Logger.log('Redeploy the web app (Deploy → New deployment or Manage deployments) so doGet() injects the updated values.');
 }
 
 
