@@ -57,7 +57,7 @@ function doGet(e) {
   tmpl.tasksData     = getTasksData();
   var _sheetId = props.getProperty('TEAM_SHEET_ID') || props.getProperty('TASKS_SHEET_ID');
   tmpl.tasksSheetUrl = _sheetId ? 'https://docs.google.com/spreadsheets/d/' + _sheetId : '';
-  tmpl.pulsecheck2026Data = JSON.stringify(getPulsecheck2026Data()).replace(/<\/script/gi, '<\\/script');
+  tmpl.pulsecheck2026Data = JSON.stringify(PULSECHECK_2026_DATA).replace(/<\/script/gi, '<\\/script');
   return tmpl.evaluate()
     .setTitle('EPB Team Site')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
@@ -890,15 +890,10 @@ function _formatEngDate(raw) {
 
 
 // ─── Pulsecheck 2026 Survey Results ──────────────────────────────────────────
-// Annual survey data for the 2026 TELUS Pulsecheck (CPB/EPB team).
-//
-// TO UPDATE NUMBERS:
-//   1. Edit PULSECHECK_2026_DATA below with values from the PDF report.
-//   2. Run seedPulsecheck2026Data() once from the Apps Script editor.
-//   3. Create a new web app deployment so doGet() picks up the fresh data.
-//
-// All "favorable" and "rate" values are whole-number percentages (e.g. 72 = 72%).
-// Delta fields are pp (percentage-point) differences (positive = higher/better).
+// Static annual survey data injected into the page at load time via doGet().
+// To update numbers, edit this constant and redeploy the web app.
+// All "favorable"/"rate" values are whole-number percentages (72 = 72%).
+// Delta fields are signed pp (percentage-point) differences.
 
 var PULSECHECK_2026_DATA = {
   cycle:      '2026',
@@ -1016,35 +1011,6 @@ var PULSECHECK_2026_DATA = {
     }
   ]
 };
-
-// Returns Pulsecheck 2026 data: Script Properties override → constant fallback.
-// Results are cached for 6 hours to minimise cold-start latency.
-function getPulsecheck2026Data() {
-  var cache = CacheService.getScriptCache();
-  try {
-    var hit = cache.get('pulsecheck_2026_v1');
-    if (hit) return JSON.parse(hit);
-  } catch (e) {}
-
-  var props  = PropertiesService.getScriptProperties();
-  var stored = props.getProperty('PULSECHECK_2026_DATA');
-  var data   = stored ? JSON.parse(stored) : PULSECHECK_2026_DATA;
-
-  try { cache.put('pulsecheck_2026_v1', JSON.stringify(data), 21600); } catch (e) {}
-  return data;
-}
-
-// Run once from the Apps Script editor after editing PULSECHECK_2026_DATA above.
-// Stores the constant into Script Properties so live overrides are picked up
-// without redeploying. Also clears the cache so the next page load is fresh.
-function seedPulsecheck2026Data() {
-  PropertiesService.getScriptProperties()
-    .setProperty('PULSECHECK_2026_DATA', JSON.stringify(PULSECHECK_2026_DATA));
-  try { CacheService.getScriptCache().remove('pulsecheck_2026_v1'); } catch (e) {}
-  Logger.log('Pulsecheck 2026 data seeded to Script Properties and cache cleared.');
-  Logger.log('Redeploy the web app (Deploy → New deployment or Manage deployments) so doGet() injects the updated values.');
-}
-
 
 // ─── BR Queries Pipeline ──────────────────────────────────────────────────────
 
