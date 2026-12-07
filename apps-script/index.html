@@ -18,6 +18,7 @@
 <script>window.TASKS_DATA      = <?!= tasksData     ?>;</script>
 <script>window.TASKS_SHEET_URL  = '<?!= tasksSheetUrl ?>';</script>
 <script>window.PULSECHECK_2026 = <?!= pulsecheck2026Data ?>;</script>
+<script>window.USER_EMAIL = '<?= userEmail ?>';</script>
 
 <!-- ============================== GREETER ============================== -->
 <div id="greeter">
@@ -136,6 +137,7 @@
   <i data-section="playground" data-tab="arcade"   data-label="Arcade"></i>
   <!-- Engagement -->
   <i data-section="engagement" data-tab="eng-pulsecheck" data-label="Pulsecheck 2026"></i>
+  <i data-section="engagement" data-tab="mentorship"    data-label="Mentorship"></i>
   <i data-section="engagement" data-tab="eng-dashboard" data-label="Dashboard"></i>
   <i data-section="engagement" data-tab="eng-trends"    data-label="Trends"></i>
   <i data-section="engagement" data-tab="eng-reports"   data-label="Reports"></i>
@@ -799,6 +801,24 @@
       <div class="pad">
         <div id="eng-pulsecheck-body">
           <p class="pipe-loading">Loading Pulsecheck results&hellip;</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════ ENGAGEMENT: MENTORSHIP ═══════════════════ -->
+  <div class="tabview" id="view-mentorship" hidden>
+    <header class="hero">
+      <div class="hero-in">
+        <span class="eyebrow">Engagement &middot; Mentorship</span>
+        <h1 class="hero-t">Cross-Level Mentorship Program.</h1>
+        <p class="hero-l">Sign up to mentor, be mentored, or both. Quarterly pairings across MRO &amp; CPB based on goals, skills, and location preference.</p>
+      </div>
+    </header>
+    <section class="sect">
+      <div class="pad">
+        <div id="mentorship-body">
+          <p class="pipe-loading">Loading&hellip;</p>
         </div>
       </div>
     </section>

@@ -58,6 +58,7 @@ function doGet(e) {
   var _sheetId = props.getProperty('TEAM_SHEET_ID') || props.getProperty('TASKS_SHEET_ID');
   tmpl.tasksSheetUrl = _sheetId ? 'https://docs.google.com/spreadsheets/d/' + _sheetId : '';
   tmpl.pulsecheck2026Data = JSON.stringify(PULSECHECK_2026_DATA).replace(/<\/script/gi, '<\\/script');
+  tmpl.userEmail = Session.getActiveUser().getEmail() || '';
   return tmpl.evaluate()
     .setTitle('EPB Team Site')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
@@ -2514,4 +2515,164 @@ function setupAdventDoorTrigger() {
   PropertiesService.getScriptProperties().setProperty('ADVENT_LAST_SENT_DAY', todayKey);
 
   Logger.log('setupAdventDoorTrigger: daily 2:30 PM PT trigger installed. Today (' + todayKey + ') marked as sent — trigger starts tomorrow.');
+}
+
+// ─── Mentorship Intake ────────────────────────────────────────────────────────
+
+function submitMentorshipSurvey(formDataJson) {
+  try {
+    var data    = JSON.parse(formDataJson);
+    var props   = PropertiesService.getScriptProperties();
+    var sheetId = props.getProperty('TEAM_SHEET_ID');
+    if (!sheetId) return { error: 'TEAM_SHEET_ID not configured' };
+
+    var ss  = SpreadsheetApp.openById(sheetId);
+    var tab = ss.getSheetByName('Mentorship Intake');
+    if (!tab) {
+      tab = ss.insertSheet('Mentorship Intake');
+      tab.appendRow(['Timestamp','Name','Email','Current Role','Functional Area','Manager',
+                     'Role Choice','Office Location','Format Preference','Cadence',
+                     'Career Goals','Topics to Learn','Topics to Share','Notes']);
+      var hdr = tab.getRange('1:1');
+      hdr.setBackground('#4b286d').setFontColor('#ffffff').setFontWeight('bold');
+      tab.setFrozenRows(1);
+      [1,3,11,12,13].forEach(function(c) { tab.setColumnWidth(c, c === 1 ? 180 : c === 3 ? 220 : 320); });
+    }
+
+    var email   = String(data.email || '').toLowerCase().trim();
+    var allData = tab.getDataRange().getValues();
+    var existingRow = -1;
+    for (var i = 1; i < allData.length; i++) {
+      if (String(allData[i][2] || '').toLowerCase().trim() === email) {
+        existingRow = i + 1;
+        break;
+      }
+    }
+
+    var row = [
+      new Date().toISOString(),
+      String(data.name        || ''),
+      String(data.email       || ''),
+      String(data.currentRole || ''),
+      String(data.area        || ''),
+      String(data.manager     || ''),
+      String(data.roleChoice  || ''),
+      String(data.location    || ''),
+      String(data.format      || ''),
+      String(data.cadence     || ''),
+      (data.goals        || []).join(', '),
+      (data.topicsLearn  || []).join(', '),
+      (data.topicsShare  || []).join(', '),
+      String(data.notes || '')
+    ];
+
+    if (existingRow > 0) {
+      tab.getRange(existingRow, 1, 1, row.length).setValues([row]);
+      return { ok: true, updated: true };
+    } else {
+      tab.appendRow(row);
+      return { ok: true, updated: false };
+    }
+  } catch (err) {
+    return { error: err.toString() };
+  }
+}
+
+function getMentorshipSummary() {
+  if (!_isAdminUser()) return { error: 'NOT_ADMIN' };
+  try {
+    var props    = PropertiesService.getScriptProperties();
+    var sheetId  = props.getProperty('TEAM_SHEET_ID');
+    var sheetUrl = sheetId ? 'https://docs.google.com/spreadsheets/d/' + sheetId : '';
+    if (!sheetId) return { error: 'TEAM_SHEET_ID not configured' };
+
+    var ss  = SpreadsheetApp.openById(sheetId);
+    var tab = ss.getSheetByName('Mentorship Intake');
+    if (!tab || tab.getLastRow() < 2) {
+      return { total: 0, byRole: { mentor: 0, mentee: 0, both: 0 }, entries: [], sheetUrl: sheetUrl };
+    }
+
+    var rows   = tab.getRange(2, 1, tab.getLastRow() - 1, 14).getValues();
+    var byRole = { mentor: 0, mentee: 0, both: 0 };
+    var entries = rows.map(function(r) {
+      var roleChoice = String(r[6] || '').toLowerCase().trim();
+      if      (roleChoice === 'mentor') byRole.mentor++;
+      else if (roleChoice === 'mentee') byRole.mentee++;
+      else if (roleChoice === 'both')   byRole.both++;
+      return {
+        timestamp:  r[0] ? new Date(r[0]).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }) : '',
+        name:       String(r[1] || ''),
+        email:      String(r[2] || ''),
+        roleChoice: String(r[6] || ''),
+        location:   String(r[7] || ''),
+        cadence:    String(r[9] || '')
+      };
+    });
+
+    return { total: entries.length, byRole: byRole, entries: entries, sheetUrl: sheetUrl };
+  } catch (err) {
+    return { error: err.toString() };
+  }
+}
+
+function createMentorshipGoogleForm() {
+  var form = FormApp.create('MRO/CPB Cross-Level Mentorship — Intake Survey');
+  form.setCollectEmail(true);
+  form.setDescription('Sign up for the quarterly cross-level mentorship program. All sign-ups are used to create pairings each quarter.');
+
+  form.addTextItem().setTitle('Full Name').setRequired(true);
+  form.addTextItem().setTitle('Current Role / Title').setRequired(true);
+  form.addListItem().setTitle('Functional Area / Sub-Team').setRequired(true)
+    .setChoiceValues(['Strategy & Planning','Pricing & Proposals','Marketing',
+                      'Contracting & Commercial Terms','Mobility / Partner Hub & NSI','Other']);
+  form.addTextItem().setTitle('Current Reporting Line / Manager').setRequired(true);
+
+  form.addPageBreakItem().setTitle('Role Selection');
+  form.addMultipleChoiceItem().setTitle('I want to participate as…').setRequired(true)
+    .setChoiceValues(['Mentor — I want to share experience, coach peers, and help others grow.',
+                      'Mentee — I\'m looking for guidance, fresh perspective, and career development.',
+                      'Both — I\'d like to mentor someone while also being paired with a mentor of my own.']);
+
+  form.addPageBreakItem().setTitle('Location & Format');
+  form.addListItem().setTitle('Primary Office Location').setRequired(true)
+    .setChoiceValues(['Vancouver','Toronto','Montreal','Calgary','Ottawa','Edmonton','Other / Remote']);
+  form.addMultipleChoiceItem().setTitle('Collaboration Format Preference').setRequired(true)
+    .setChoiceValues(['Prefer in-city match','Open to virtual mentoring','No preference']);
+  form.addMultipleChoiceItem().setTitle('Preferred Cadence').setRequired(true)
+    .setChoiceValues(['Quarterly (program default)','Bi-monthly','Monthly']);
+
+  form.addPageBreakItem().setTitle('Career Development Goals');
+  form.addCheckboxItem().setTitle('Primary Career Objectives (select all that apply)')
+    .setChoiceValues(['Understanding different functional areas across MRO & CPB',
+                      'Building cross-domain skill sets',
+                      'Developing leadership & people-management capabilities',
+                      'Navigating IC career progression & growth paths',
+                      'Expanding executive visibility & stakeholder influence',
+                      'Strengthening cross-functional collaboration & decision-making']);
+  form.addParagraphTextItem().setTitle('Career Focus Note (optional)')
+    .setHelpText('What\'s one career question, transition, or goal you\'d love to explore over the next 2 quarters?');
+
+  form.addPageBreakItem().setTitle('Domain-Specific Skill Sharing');
+  form.addCheckboxItem().setTitle('Topics I Want to Learn (select all that apply)')
+    .setChoiceValues(['Product building & go-to-market launches',
+                      'Contract processes, MSA resets & commercial terms',
+                      'Applying AI tools in daily workflows',
+                      'Data capabilities, BI & self-serve analytics',
+                      'Deal solutioning, pricing & margin discipline',
+                      'Cross-functional alignment & post-sales operations']);
+  form.addCheckboxItem().setTitle('Topics I Can Share / Teach (select all that apply)')
+    .setChoiceValues(['Product building & go-to-market launches',
+                      'Contract processes, MSA resets & commercial terms',
+                      'Applying AI tools in daily workflows',
+                      'Data capabilities, BI & self-serve analytics',
+                      'Deal solutioning, pricing & margin discipline',
+                      'Cross-functional alignment & post-sales operations']);
+  form.addTextItem().setTitle('Additional Topics / Notes (optional)')
+    .setHelpText('Any specific tools, workflows, or skills not listed above?');
+
+  var responseSheet = SpreadsheetApp.create('MRO/CPB Mentorship Intake — Form Responses');
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, responseSheet.getId());
+  var url = form.getPublishedUrl();
+  Logger.log('Mentorship form created: ' + url);
+  return url;
 }

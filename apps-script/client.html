@@ -1276,7 +1276,7 @@ function initRosterMap() {
         var msg = 'Error loading engagement data: ' + String(e);
         var cbs = _engCbs.slice(); _engCbs = [];
         cbs.forEach(function () {
-          ['eng-pulsecheck-body','eng-dashboard-body','eng-trends-body','eng-reports-body','eng-archive-body'].forEach(function (id) {
+          ['mentorship-body','eng-pulsecheck-body','eng-dashboard-body','eng-trends-body','eng-reports-body','eng-archive-body'].forEach(function (id) {
             var el = document.getElementById(id);
             if (el && el.innerHTML.indexOf('Loading') > -1)
               el.innerHTML = '<p class="pipe-error">' + esc(msg) + '</p>';
@@ -2656,6 +2656,339 @@ function initRosterMap() {
 
   tick();
   setInterval(tick, 1000);
+})();
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MENTORSHIP INTAKE SURVEY
+// ═══════════════════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+
+  function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  var _rendered = false;
+
+  observeTab('view-mentorship', function () {
+    if (_rendered) return;
+    _rendered = true;
+    renderMentorshipForm();
+  });
+
+  function renderMentorshipForm() {
+    var el = document.getElementById('mentorship-body');
+    if (!el) return;
+    el.innerHTML = buildFormHTML();
+    wireFormEvents(el);
+    if (window.IS_ADMIN) loadAdminSummary(el);
+  }
+
+  // ── Data ──────────────────────────────────────────────────────────────
+  var GOALS = [
+    'Understanding different functional areas across MRO & CPB',
+    'Building cross-domain skill sets',
+    'Developing leadership & people-management capabilities',
+    'Navigating IC career progression & growth paths',
+    'Expanding executive visibility & stakeholder influence',
+    'Strengthening cross-functional collaboration & decision-making'
+  ];
+  var TOPICS = [
+    'Product building & go-to-market launches',
+    'Contract processes, MSA resets & commercial terms',
+    'Applying AI tools in daily workflows',
+    'Data capabilities, BI & self-serve analytics',
+    'Deal solutioning, pricing & margin discipline',
+    'Cross-functional alignment & post-sales operations'
+  ];
+  var AREAS     = ['Strategy & Planning','Pricing & Proposals','Marketing','Contracting & Commercial Terms','Mobility / Partner Hub & NSI','Other'];
+  var LOCATIONS = ['Vancouver','Toronto','Montreal','Calgary','Ottawa','Edmonton','Other / Remote'];
+
+  function multiPills(items, group) {
+    return items.map(function(it) {
+      return '<button type="button" class="mf-pill" data-group="' + group + '" data-value="' + esc(it) + '" role="checkbox" aria-checked="false">' + esc(it) + '</button>';
+    }).join('');
+  }
+
+  function radioPills(items, group) {
+    return items.map(function(it, i) {
+      return '<button type="button" class="mf-pill' + (i === 0 ? ' on' : '') + '" data-radio="' + group + '" data-value="' + esc(it) + '" role="radio" aria-checked="' + (i === 0 ? 'true' : 'false') + '">' + esc(it) + '</button>';
+    }).join('');
+  }
+
+  // ── Build HTML ────────────────────────────────────────────────────────
+  function buildFormHTML() {
+    var emailVal = esc(window.USER_EMAIL || '');
+    return (
+      '<div class="mf-wrap">' +
+
+      // Section 1: Participant Info & Role
+      '<div class="mf-sec">' +
+        '<p class="mf-sec-title">Participant Info & Role</p>' +
+        '<p class="mf-sec-sub">Basic details so we can pair you thoughtfully. Manager name helps us ensure pairings are outside direct reporting lines.</p>' +
+        '<div class="mf-row">' +
+          '<div class="mf-field"><label class="mf-label">Full Name<span class="mf-req">*</span></label><input class="mf-input" id="mf-name" type="text" placeholder="Your full name"></div>' +
+          '<div class="mf-field"><label class="mf-label">Email<span class="mf-req">*</span></label><input class="mf-input" id="mf-email" type="email" placeholder="your.name@telus.com" value="' + emailVal + '"></div>' +
+        '</div>' +
+        '<div class="mf-row" style="margin-top:14px">' +
+          '<div class="mf-field"><label class="mf-label">Current Role / Title<span class="mf-req">*</span></label><input class="mf-input" id="mf-current-role" type="text" placeholder="e.g. Senior Manager, Pricing"></div>' +
+          '<div class="mf-field"><label class="mf-label">Current Manager</label><input class="mf-input" id="mf-manager" type="text" placeholder="Manager\'s name"></div>' +
+        '</div>' +
+        '<div class="mf-field" style="margin-top:14px"><label class="mf-label">Functional Area / Sub-Team</label>' +
+          '<select class="mf-select" id="mf-area"><option value="">Select your area…</option>' +
+          AREAS.map(function(a) { return '<option value="' + esc(a) + '">' + esc(a) + '</option>'; }).join('') +
+        '</select></div>' +
+        '<div class="mf-field" style="margin-top:22px"><label class="mf-label" style="margin-bottom:12px">I want to participate as…<span class="mf-req">*</span></label>' +
+          '<div class="mf-role-cards" id="mf-role-cards">' +
+            '<div class="mf-role-card" data-role="mentor"><div class="mf-role-icon">&#x1F4AC;</div><div class="mf-role-name">Mentor</div><div class="mf-role-desc">I want to share experience, coach peers, and help others grow.</div></div>' +
+            '<div class="mf-role-card" data-role="mentee"><div class="mf-role-icon">&#x1F331;</div><div class="mf-role-name">Mentee</div><div class="mf-role-desc">I\'m looking for guidance, fresh perspective, and career development.</div></div>' +
+            '<div class="mf-role-card" data-role="both"><div class="mf-role-icon">&#x1F501;</div><div class="mf-role-name">Both</div><div class="mf-role-desc">I\'d like to mentor someone while also being paired with a mentor.</div></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      // Section 2: Location & Format
+      '<div class="mf-sec">' +
+        '<p class="mf-sec-title">Location & Format</p>' +
+        '<p class="mf-sec-sub">Help us prioritize in-city pairings where possible, while keeping skills and goals as the primary match criteria.</p>' +
+        '<div class="mf-row">' +
+          '<div class="mf-field"><label class="mf-label">Primary Office Location</label>' +
+            '<select class="mf-select" id="mf-location"><option value="">Select location…</option>' +
+            LOCATIONS.map(function(l) { return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="mf-field"><label class="mf-label" style="margin-bottom:8px">Preferred Cadence</label>' +
+            '<div class="mf-pills">' + radioPills(['Quarterly (default)','Bi-monthly','Monthly'], 'cadence') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mf-field" style="margin-top:16px"><label class="mf-label" style="margin-bottom:8px">Collaboration Format</label>' +
+          '<div class="mf-pills">' + radioPills(['Prefer in-city match','Open to virtual mentoring','No preference'], 'format') + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      // Section 3: Career Goals
+      '<div class="mf-sec">' +
+        '<p class="mf-sec-title">Career Development Goals</p>' +
+        '<p class="mf-sec-sub">Select all that apply. These help us identify mentors and mentees whose goals are complementary.</p>' +
+        '<div class="mf-field"><label class="mf-label" style="margin-bottom:8px">Primary Career Objectives</label>' +
+          '<div class="mf-pills">' + multiPills(GOALS, 'goals') + '</div>' +
+        '</div>' +
+        '<div class="mf-field" style="margin-top:16px"><label class="mf-label">Career Focus Note <span style="font-weight:400;color:var(--grey-l)">(optional)</span></label>' +
+          '<textarea class="mf-textarea" id="mf-career-note" placeholder="What\'s one career question, transition, or goal you\'d love to explore over the next 2 quarters?"></textarea>' +
+        '</div>' +
+      '</div>' +
+
+      // Section 4: Domain Skills (panels shown/hidden by role selection)
+      '<div class="mf-sec">' +
+        '<p class="mf-sec-title">Domain-Specific Skill Sharing</p>' +
+        '<p class="mf-sec-sub" id="mf-skills-sub">Select your role above to see relevant skill topics.</p>' +
+        '<div id="mf-topics-share" class="mf-topics-wrap" style="display:none">' +
+          '<div><div class="mf-topics-col-label">Topics I Can Share / Teach</div>' +
+          '<div class="mf-pills">' + multiPills(TOPICS, 'share') + '</div></div>' +
+        '</div>' +
+        '<div id="mf-topics-learn" class="mf-topics-wrap" style="display:none">' +
+          '<div><div class="mf-topics-col-label">Topics I Want to Learn</div>' +
+          '<div class="mf-pills">' + multiPills(TOPICS, 'learn') + '</div></div>' +
+        '</div>' +
+        '<div id="mf-topics-both" class="mf-topics-both" style="display:none">' +
+          '<div><div class="mf-topics-col-label">Topics I Want to Learn</div>' +
+          '<div class="mf-pills">' + multiPills(TOPICS, 'learn') + '</div></div>' +
+          '<div><div class="mf-topics-col-label">Topics I Can Share / Teach</div>' +
+          '<div class="mf-pills">' + multiPills(TOPICS, 'share') + '</div></div>' +
+        '</div>' +
+        '<div class="mf-field" style="margin-top:16px"><label class="mf-label">Additional Topics / Notes <span style="font-weight:400;color:var(--grey-l)">(optional)</span></label>' +
+          '<input class="mf-input" id="mf-notes" type="text" placeholder="Any specific tools, workflows, or skills not listed above?">' +
+        '</div>' +
+      '</div>' +
+
+      // Submit row
+      '<div class="mf-submit-row">' +
+        '<button class="btn-primary" id="mf-submit-btn" type="button">Save Preferences</button>' +
+        '<span class="mf-submit-msg" id="mf-submit-msg"></span>' +
+      '</div>' +
+
+      // Confirm strip
+      '<div class="confirm-strip" id="mf-confirm">' +
+        '<p><strong>You\'re signed up!</strong> Your preferences have been saved. Pairings will be announced each quarter by Derek. Want to make changes?</p>' +
+        '<div class="confirm-btns"><button class="btn-ghost" id="mf-edit-btn" type="button">Edit Preferences</button></div>' +
+      '</div>' +
+
+      // Admin section placeholder (populated if IS_ADMIN)
+      (window.IS_ADMIN ? '<div class="mf-admin-sec" id="mf-admin-sec"><p class="pipe-loading">Loading sign-up summary&hellip;</p></div>' : '') +
+
+      '</div>'
+    );
+  }
+
+  // ── Wire events ───────────────────────────────────────────────────────
+  function wireFormEvents(el) {
+
+    // Role cards — single select
+    var roleCards = Array.prototype.slice.call(el.querySelectorAll('.mf-role-card'));
+    roleCards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        roleCards.forEach(function(c) { c.classList.remove('on'); });
+        card.classList.add('on');
+        updateTopicPanels(card.getAttribute('data-role'));
+      });
+    });
+
+    // Pills — radio or multi-select via event delegation
+    el.addEventListener('click', function(e) {
+      var pill = e.target.closest ? e.target.closest('.mf-pill') : null;
+      if (!pill) return;
+      if (pill.hasAttribute('data-radio')) {
+        var group = pill.getAttribute('data-radio');
+        Array.prototype.slice.call(el.querySelectorAll('[data-radio="' + group + '"]')).forEach(function(p) {
+          p.classList.remove('on');
+          p.setAttribute('aria-checked', 'false');
+        });
+        pill.classList.add('on');
+        pill.setAttribute('aria-checked', 'true');
+      } else if (pill.hasAttribute('data-group')) {
+        var isOn = pill.classList.toggle('on');
+        pill.setAttribute('aria-checked', isOn ? 'true' : 'false');
+      }
+    });
+
+    // Submit
+    var submitBtn = el.querySelector('#mf-submit-btn');
+    var submitMsg = el.querySelector('#mf-submit-msg');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        var data   = collectFormData(el);
+        var errors = validateForm(data);
+        if (errors.length) {
+          submitMsg.textContent = errors[0];
+          submitMsg.style.color = '#c0392b';
+          return;
+        }
+        submitMsg.textContent = 'Saving…';
+        submitMsg.style.color = 'var(--grey-l)';
+        submitBtn.disabled = true;
+        google.script.run
+          .withSuccessHandler(function(res) {
+            submitBtn.disabled = false;
+            if (res && res.ok) {
+              var confirm = el.querySelector('#mf-confirm');
+              if (confirm) confirm.classList.add('on');
+              submitMsg.textContent = '';
+              if (window._epbToast) window._epbToast(res.updated ? 'Preferences updated.' : 'You\'re signed up!');
+            } else {
+              submitMsg.textContent = 'Error: ' + (res && res.error ? res.error : 'Please try again.');
+              submitMsg.style.color = '#c0392b';
+            }
+          })
+          .withFailureHandler(function() {
+            submitBtn.disabled = false;
+            submitMsg.textContent = 'Error saving — please try again.';
+            submitMsg.style.color = '#c0392b';
+          })
+          .submitMentorshipSurvey(JSON.stringify(data));
+      });
+    }
+
+    // Edit button in confirm strip
+    var editBtn = el.querySelector('#mf-edit-btn');
+    if (editBtn) {
+      editBtn.addEventListener('click', function() {
+        var confirm = el.querySelector('#mf-confirm');
+        if (confirm) confirm.classList.remove('on');
+        if (submitMsg) submitMsg.textContent = '';
+      });
+    }
+  }
+
+  function updateTopicPanels(role) {
+    var shareEl = document.getElementById('mf-topics-share');
+    var learnEl = document.getElementById('mf-topics-learn');
+    var bothEl  = document.getElementById('mf-topics-both');
+    var subEl   = document.getElementById('mf-skills-sub');
+    if (!shareEl || !learnEl || !bothEl) return;
+    shareEl.style.display = (role === 'mentor') ? '' : 'none';
+    learnEl.style.display = (role === 'mentee') ? '' : 'none';
+    bothEl.style.display  = (role === 'both')   ? '' : 'none';
+    if (subEl) {
+      subEl.textContent =
+        role === 'mentor' ? 'What topics can you offer to a mentee?' :
+        role === 'mentee' ? 'What topics are you looking to develop?' :
+        role === 'both'   ? 'Select what you want to learn and what you can share.' :
+        'Select your role above to see relevant skill topics.';
+    }
+  }
+
+  // ── Collect & validate ────────────────────────────────────────────────
+  function collectFormData(el) {
+    function val(id) { var n = el.querySelector('#' + id); return n ? n.value.trim() : ''; }
+    function radioVal(group) { var on = el.querySelector('[data-radio="' + group + '"].on'); return on ? on.getAttribute('data-value') : ''; }
+    function multiVals(group) {
+      return Array.prototype.slice.call(el.querySelectorAll('[data-group="' + group + '"].on')).filter(function(p) {
+        var panel = p.parentNode;
+        while (panel && panel !== el) {
+          if (panel.id && panel.id.indexOf('mf-topics-') === 0 && panel.style.display === 'none') return false;
+          panel = panel.parentNode;
+        }
+        return true;
+      }).map(function(p) { return p.getAttribute('data-value'); });
+    }
+    var roleCard = el.querySelector('.mf-role-card.on');
+    return {
+      name:        val('mf-name'),
+      email:       val('mf-email'),
+      currentRole: val('mf-current-role'),
+      area:        val('mf-area'),
+      manager:     val('mf-manager'),
+      roleChoice:  roleCard ? roleCard.getAttribute('data-role') : '',
+      location:    val('mf-location'),
+      format:      radioVal('format'),
+      cadence:     radioVal('cadence'),
+      goals:       multiVals('goals'),
+      topicsLearn: multiVals('learn'),
+      topicsShare: multiVals('share'),
+      notes:       val('mf-notes') || val('mf-career-note')
+    };
+  }
+
+  function validateForm(data) {
+    var errors = [];
+    if (!data.name)       errors.push('Please enter your full name.');
+    if (!data.email)      errors.push('Please enter your email address.');
+    if (!data.roleChoice) errors.push('Please select a role (Mentor, Mentee, or Both).');
+    return errors;
+  }
+
+  // ── Admin summary ─────────────────────────────────────────────────────
+  function loadAdminSummary(el) {
+    google.script.run
+      .withSuccessHandler(function(d) {
+        var sec = el.querySelector('#mf-admin-sec');
+        if (!sec) return;
+        if (d.error) { sec.innerHTML = '<p class="pipe-error">Admin summary error: ' + esc(d.error) + '</p>'; return; }
+        var rows = (d.entries || []).map(function(e) {
+          var roleCls = e.roleChoice === 'mentor' ? 'ok' : e.roleChoice === 'mentee' ? 'warn' : 'todo';
+          return '<tr><td>' + esc(e.name) + '</td><td>' + esc(e.email) + '</td>' +
+            '<td><span class="pbadge ' + roleCls + '">' + esc(e.roleChoice) + '</span></td>' +
+            '<td>' + esc(e.location) + '</td><td>' + esc(e.cadence) + '</td><td>' + esc(e.timestamp) + '</td></tr>';
+        }).join('');
+        sec.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">' +
+            '<h2 class="h3" style="margin:0">Sign-up Summary</h2>' +
+            '<a href="' + esc(d.sheetUrl) + '" target="_blank" class="btn-ghost" style="font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px">&#x1F517; Open Sheet</a>' +
+          '</div>' +
+          '<div class="gstats" style="margin-bottom:24px">' +
+            '<div class="gstat"><b>' + (d.total || 0) + '</b><span>Total Sign-ups</span></div>' +
+            '<div class="gstat"><b>' + (d.byRole.mentor || 0) + '</b><span>Mentors</span></div>' +
+            '<div class="gstat"><b>' + (d.byRole.mentee || 0) + '</b><span>Mentees</span></div>' +
+            '<div class="gstat"><b>' + (d.byRole.both   || 0) + '</b><span>Both</span></div>' +
+          '</div>' +
+          (rows
+            ? '<div class="gt-wrap"><table class="gt"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Location</th><th>Cadence</th><th>Signed Up</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+            : '<p style="color:var(--grey-l);font-size:14px">No sign-ups yet.</p>');
+      })
+      .withFailureHandler(function() {
+        var sec = el.querySelector('#mf-admin-sec');
+        if (sec) sec.innerHTML = '<p class="pipe-error">Admin summary failed to load.</p>';
+      })
+      .getMentorshipSummary();
+  }
+
 })();
 
 </script>
