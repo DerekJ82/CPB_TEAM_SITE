@@ -1504,43 +1504,30 @@ function initRosterMap() {
         '</div>' +
       '</div>';
 
-    // ── SECTION 2: Engagement Distribution ────────────────────────────────
-    function distRow(label, key, color) {
-      var cur  = (dist.current    || {})[key] || 0;
-      var prev = (dist.priorYear  || {})[key] || 0;
-      var top  = (dist.globalTop25|| {})[key] || 0;
-      function bar(pct, clr, lbl) {
-        return '<div class="pc-dist-bar-group">' +
-          '<div class="pc-dist-bar-track">' +
-            '<div class="pc-dist-bar-fill" style="width:' + pct + '%;background:' + clr + '"></div>' +
-          '</div>' +
-          '<div class="pc-dist-pct">' + pct + '%</div>' +
-          '<div class="pc-dist-year">' + lbl + '</div>' +
-        '</div>';
-      }
-      return '<div class="pc-dist-row reveal">' +
-        '<div class="pc-dist-label"><span class="pc-dist-dot" style="background:' + color + '"></span>' + label + '</div>' +
-        '<div class="pc-dist-bars">' +
-          bar(cur,  color,       '2026') +
-          bar(prev, 'rgba(75,40,109,.35)', '2025') +
-          bar(top,  'rgba(102,204,0,.55)', 'Top 25%') +
-        '</div>' +
-      '</div>';
-    }
+    // ── SECTION 2: Benchmark Comparison ───────────────────────────────────────
+    var companyScore = d.overall.favorable - d.overall.vsCompany;
+    var top25Score   = d.overall.favorable - d.overall.vsTop25;
     var distHTML =
-      '<div class="sect-head reveal"><h2 class="h3">Engagement Distribution</h2>' +
-      '<p class="sect-sub">Share of respondents in each engagement zone — 2026 vs. 2025 vs. Global Top 25% benchmark.</p></div>' +
-      '<div class="pc-dist-wrap">' +
-        distRow('Highly Engaged',       'highlyEngaged',       '#2f9e44') +
-        distRow('Moderately Engaged',   'moderatelyEngaged',   '#4B286D') +
-        distRow('Passive',              'passive',             '#E4A80B') +
-        distRow('Actively Disengaged',  'activelyDisengaged',  '#c92a2a') +
+      '<div class="sect-head reveal"><h2 class="h3">Benchmark Comparison</h2>' +
+      '<p class="sect-sub">Overall engagement score compared to TELUS Company and the Global Top 25% benchmark.</p></div>' +
+      '<div class="gstats reveal">' +
+        '<div class="gstat" style="border-top:3px solid var(--purple)">' +
+          '<b style="color:var(--purple)">' + d.overall.favorable + '%</b>' +
+          '<span>Overall Engagement<br><strong>EPB Team</strong></span>' +
+        '</div>' +
+        '<div class="gstat">' +
+          '<b>' + companyScore + '%</b>' +
+          '<span>Company Overall<br><strong>TELUS Company</strong></span>' +
+        '</div>' +
+        '<div class="gstat">' +
+          '<b>' + top25Score + '%</b>' +
+          '<span>Benchmark<br><strong>Global Top 25%</strong></span>' +
+        '</div>' +
       '</div>' +
-      '<div class="pc-dist-legend reveal">' +
-        '<span><span class="pc-dist-swatch" style="background:#4B286D"></span>2026</span>' +
-        '<span><span class="pc-dist-swatch" style="background:rgba(75,40,109,.35)"></span>2025</span>' +
-        '<span><span class="pc-dist-swatch" style="background:rgba(102,204,0,.55)"></span>Global Top 25%</span>' +
-      '</div>';
+      '<p class="sect-sub reveal" style="margin-top:16px">' +
+        'Team sits in the <strong>' + (d.overall.zone || '—') + '</strong> — ' +
+        'full distribution breakdown not shown to protect respondent anonymity (n=13).' +
+      '</p>';
 
     // ── SECTION 3: Cultural Themes ─────────────────────────────────────────
     var themeTableRows = themes.map(function(t) {
