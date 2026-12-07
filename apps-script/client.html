@@ -2987,7 +2987,9 @@ function initRosterMap() {
         sec.innerHTML =
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">' +
             '<h2 class="h3" style="margin:0">Sign-up Summary</h2>' +
-            '<a href="' + esc(d.sheetUrl) + '" target="_blank" class="btn-ghost" style="font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px">&#x1F517; Open Sheet</a>' +
+            ((window.USER_EMAIL || '').toLowerCase() === 'derek.johnson@telus.com'
+              ? '<a href="' + esc(d.sheetUrl) + '" target="_blank" class="btn-ghost" style="font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px">&#x1F517; Open Sheet</a>'
+              : '') +
           '</div>' +
           '<div class="gstats" style="margin-bottom:24px">' +
             '<div class="gstat"><b>' + (d.total || 0) + '</b><span>Total Sign-ups</span></div>' +
