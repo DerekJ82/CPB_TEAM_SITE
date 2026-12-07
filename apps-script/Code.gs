@@ -901,27 +901,27 @@ var PULSECHECK_2026_DATA = {
 
   // ── Overall KPIs ──────────────────────────────────────────────────────────
   overall: {
-    favorable:     72,   // % favorable overall engagement score
-    prevFavorable: 70,   // prior year (2025)
-    yoyDelta:      2,    // pp change year-over-year (positive = improvement)
-    vsCompany:     -3,   // pp vs. TELUS Company Overall
-    vsTop25:       -8,   // pp vs. Global Top 25% benchmark
-    zone: 'Moderate Zone' // 'Bottom Quartile' | 'Moderate Zone' | 'Top Quartile'
+    favorable:     77,   // % favorable overall engagement score
+    prevFavorable: 93,   // prior year (2025)
+    yoyDelta:      -16,  // pp change year-over-year (positive = improvement)
+    vsCompany:     -2,   // pp vs. TELUS Company Overall
+    vsTop25:       -1,   // pp vs. Global Top 25% benchmark
+    zone: 'Top Quartile' // 'Bottom Quartile' | 'Moderate Zone' | 'Top Quartile'
   },
 
   participation: {
-    rate:      85,  // % participation
-    completed: 34,  // number of completed responses
-    invited:   40,  // total invited
+    rate:      100, // % participation
+    completed: 13,  // number of completed responses
+    invited:   13,  // total invited
     prevRate:  82   // prior year participation %
   },
 
   // ── Engagement Distribution ───────────────────────────────────────────────
   // Values represent % of respondents in each zone (should sum to 100 each row).
   distribution: {
-    current:    { highlyEngaged: 28, moderatelyEngaged: 44, passive: 20, activelyDisengaged:  8 },
-    priorYear:  { highlyEngaged: 25, moderatelyEngaged: 45, passive: 22, activelyDisengaged:  8 },
-    globalTop25:{ highlyEngaged: 42, moderatelyEngaged: 38, passive: 15, activelyDisengaged:  5 }
+    current:    { highlyEngaged: 46, moderatelyEngaged: 31, passive: 15, activelyDisengaged:  8 },
+    priorYear:  { highlyEngaged: 36, moderatelyEngaged: 57, passive:  7, activelyDisengaged:  0 },
+    globalTop25:{ highlyEngaged: 38, moderatelyEngaged: 40, passive: 15, activelyDisengaged:  7 }
   },
 
   // ── Cultural Themes (14 dimensions) ──────────────────────────────────────
@@ -930,45 +930,45 @@ var PULSECHECK_2026_DATA = {
   // vsCompany  : pp vs. TELUS Company Overall (signed)
   // vsBenchmark: pp vs. Global Top 25% benchmark (signed, typically negative = below benchmark)
   themes: [
-    { name: 'Customer/Client',                favorable: 88, yoy:  5, vsCompany:  6, vsBenchmark:  -2 },
-    { name: 'Diversity & Inclusion',          favorable: 85, yoy:  4, vsCompany:  5, vsBenchmark:  -3 },
-    { name: 'Leadership',                     favorable: 83, yoy:  3, vsCompany:  4, vsBenchmark:  -4 },
-    { name: 'Smart Collaboration',            favorable: 81, yoy:  2, vsCompany:  3, vsBenchmark:  -5 },
-    { name: 'Everyday Innovation',            favorable: 79, yoy:  3, vsCompany:  2, vsBenchmark:  -6 },
-    { name: 'Employment Brand',               favorable: 76, yoy:  2, vsCompany:  1, vsBenchmark:  -8 },
-    { name: 'Work Tasks & Influence',         favorable: 76, yoy:  1, vsCompany:  1, vsBenchmark:  -7 },
-    { name: 'Focus on What Matters Most',     favorable: 72, yoy:  2, vsCompany:  1, vsBenchmark:  -8 },
-    { name: 'Work Effectiveness',             favorable: 71, yoy:  1, vsCompany:  0, vsBenchmark:  -9 },
-    { name: 'Appetite for Risk',              favorable: 68, yoy:  1, vsCompany: -2, vsBenchmark: -12 },
-    { name: 'Health & Well-Being',            favorable: 65, yoy: -2, vsCompany: -4, vsBenchmark: -13 },
-    { name: 'Enabling Work',                  favorable: 63, yoy: -2, vsCompany: -3, vsBenchmark: -11 },
-    { name: 'Career, Development & Learning', favorable: 58, yoy: -1, vsCompany: -6, vsBenchmark: -18 },
-    { name: 'Performance, Pay & Recognition', favorable: 50, yoy: -3, vsCompany:-10, vsBenchmark: -22 }
+    { name: 'Customer/Client',                favorable:  79, yoy:  -2, vsCompany:  -3, vsBenchmark:  -2 },
+    { name: 'Diversity & Inclusion',          favorable:  90, yoy:  -8, vsCompany:   3, vsBenchmark:   5 },
+    { name: 'Leadership',                     favorable:  86, yoy:  -4, vsCompany:   3, vsBenchmark:   8 },
+    { name: 'Smart Collaboration',            favorable:  81, yoy:   2, vsCompany:   6, vsBenchmark:   3 },
+    { name: 'Everyday Innovation',            favorable: 100, yoy:   0, vsCompany:  18, vsBenchmark:  20 },
+    { name: 'Employment Brand',               favorable:  92, yoy:  -7, vsCompany:   8, vsBenchmark:   5 },
+    { name: 'Work Tasks & Influence',         favorable:  83, yoy: -13, vsCompany:   2, vsBenchmark:  -1 },
+    { name: 'Focus on What Matters Most',     favorable:  77, yoy:  -5, vsCompany:  -4, vsBenchmark:  -8 },
+    { name: 'Work Effectiveness',             favorable:  74, yoy: -12, vsCompany:  -8, vsBenchmark: -27 },
+    { name: 'Appetite for Risk',              favorable: 100, yoy:   7, vsCompany:  26, vsBenchmark:  24 },
+    { name: 'Health & Well-Being',            favorable:  79, yoy: -14, vsCompany:  -4, vsBenchmark: -13 },
+    { name: 'Enabling Work',                  favorable:  75, yoy:  -8, vsCompany:  -1, vsBenchmark:   4 },
+    { name: 'Career, Development & Learning', favorable:  71, yoy: -10, vsCompany:  -8, vsBenchmark:  -5 },
+    { name: 'Performance, Pay & Recognition', favorable:  60, yoy:  -9, vsCompany: -14, vsBenchmark:  -3 }
   ],
 
-  // ── Top Strengths (100% and 90%+ favorable items) ────────────────────────
+  // ── Top Strengths ─────────────────────────────────────────────────────────
   strengths: [
-    { pct: 100, label: 'My manager treats me with dignity and respect.',              dimension: 'Leadership' },
-    { pct: 100, label: 'I feel psychologically safe speaking up without fear.',       dimension: 'Leadership' },
-    { pct:  97, label: 'My teammates and I work well together.',                      dimension: 'Smart Collaboration' },
-    { pct:  95, label: 'I am encouraged to try new approaches to improve how we work.', dimension: 'Everyday Innovation' },
-    { pct:  94, label: 'I believe my team makes a positive difference for TELUS customers.', dimension: 'Customer/Client' },
-    { pct:  92, label: 'People of diverse backgrounds and identities are valued on our team.', dimension: 'Diversity & Inclusion' },
-    { pct:  91, label: 'I find ways to make my work processes more productive.',      dimension: 'Everyday Innovation' },
-    { pct:  90, label: 'I feel included as a member of this team.',                   dimension: 'Diversity & Inclusion' }
+    { pct:  92, label: 'My manager treats me with dignity and respect.',              dimension: 'Leadership' },
+    { pct:  85, label: 'I feel psychologically safe speaking up without fear.',       dimension: 'Leadership' },
+    { pct:  85, label: 'My teammates and I work well together.',                      dimension: 'Smart Collaboration' },
+    { pct: 100, label: 'I am encouraged to try new approaches to improve how we work.', dimension: 'Everyday Innovation' },
+    { pct:  92, label: 'I believe my team makes a positive difference for TELUS customers.', dimension: 'Customer/Client' },
+    { pct:  85, label: 'People of diverse backgrounds and identities are valued on our team.', dimension: 'Diversity & Inclusion' },
+    { pct: 100, label: 'I find ways to make my work processes more productive.',      dimension: 'Everyday Innovation' },
+    { pct:  77, label: 'I feel included as a member of this team.',                   dimension: 'Diversity & Inclusion' }
   ],
 
   // ── Focus & Opportunity Areas ─────────────────────────────────────────────
   // dimkey: used for client-side filter pill matching
   //   'pay' | 'career' | 'health' | 'focus'
   focusAreas: [
-    { label: 'Pay appropriateness',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 42, unfavorable: 36, yoy: -3, vsBenchmark: -28, priority: 'high'   },
-    { label: 'Pay program clarity',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 46, unfavorable: 32, yoy: -2, vsBenchmark: -24, priority: 'high'   },
-    { label: 'Career development & mentoring',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 51, unfavorable: 26, yoy: -1, vsBenchmark: -22, priority: 'high'   },
-    { label: 'Future career outlook at TELUS',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 55, unfavorable: 22, yoy:  0, vsBenchmark: -18, priority: 'medium' },
-    { label: 'Workload manageability',           dimension: 'Health & Well-Being',            dimkey: 'health', favorable: 57, unfavorable: 24, yoy: -2, vsBenchmark: -15, priority: 'medium' },
-    { label: 'Corporate strategy communication', dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 60, unfavorable: 20, yoy:  1, vsBenchmark: -12, priority: 'medium' },
-    { label: 'Deliberate deprioritization',      dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 62, unfavorable: 18, yoy:  2, vsBenchmark: -10, priority: 'medium' }
+    { label: 'Pay appropriateness',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 38, unfavorable: 62, yoy:   2, vsBenchmark: -28, priority: 'high'   },
+    { label: 'Pay program clarity',              dimension: 'Performance, Pay & Recognition', dimkey: 'pay',    favorable: 38, unfavorable: 62, yoy: -12, vsBenchmark: -24, priority: 'high'   },
+    { label: 'Career development & mentoring',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 54, unfavorable: 46, yoy:  -3, vsBenchmark: -22, priority: 'high'   },
+    { label: 'Future career outlook at TELUS',   dimension: 'Career, Development & Learning', dimkey: 'career', favorable: 54, unfavorable: 46, yoy: -17, vsBenchmark: -14, priority: 'medium' },
+    { label: 'Workload manageability',           dimension: 'Health & Well-Being',            dimkey: 'health', favorable: 54, unfavorable: 46, yoy:  -3, vsBenchmark: -27, priority: 'medium' },
+    { label: 'Corporate strategy communication', dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 54, unfavorable: 46, yoy: -32, vsBenchmark: -12, priority: 'medium' },
+    { label: 'Deliberate deprioritization',      dimension: 'Focus on What Matters Most',     dimkey: 'focus',  favorable: 62, unfavorable: 38, yoy:  -9, vsBenchmark: -10, priority: 'medium' }
   ],
 
   // ── Action Commitments ────────────────────────────────────────────────────
