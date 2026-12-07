@@ -1609,7 +1609,17 @@ function initRosterMap() {
 
     // ── SECTION 6: Action Commitments ──────────────────────────────────────
     var bentoCards = actions.map(function(a, i) {
+      var isBooked = a.title === 'January Deselection Session';
+      var bookedBadge = isBooked
+        ? '<div title="Booked: January 18, 2027" style="position:absolute;top:16px;right:16px;display:flex;flex-direction:column;align-items:center;gap:3px">' +
+            '<div style="width:34px;height:34px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center">' +
+              '<span style="font-size:16px;line-height:1;color:var(--purple)">&#9733;</span>' +
+            '</div>' +
+            '<span style="font-size:10px;font-weight:700;color:var(--grey-l);letter-spacing:.03em;white-space:nowrap">Jan 18</span>' +
+          '</div>'
+        : '';
       return '<div class="gbento">' +
+        bookedBadge +
         '<div class="gbento-n">0' + (i + 1) + '</div>' +
         '<div>' +
           '<p><strong>' + esc(a.title) + '</strong><br>' + esc(a.description) +
