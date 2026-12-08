@@ -18,6 +18,7 @@
 <script>window.TASKS_DATA      = <?!= tasksData     ?>;</script>
 <script>window.TASKS_SHEET_URL  = '<?!= tasksSheetUrl ?>';</script>
 <script>window.PULSECHECK_2026 = <?!= pulsecheck2026Data ?>;</script>
+<script>window.ACCOUNTABILITY_DATA = <?!= accountabilityData ?>;</script>
 <script>window.USER_EMAIL = '<?= userEmail ?>';</script>
 
 <!-- ============================== GREETER ============================== -->
@@ -186,6 +187,27 @@
             <div id="roster-map-east"></div>
           </div>
           <button id="roster-map-reset" aria-label="Show all team members">&#x2715; Show all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Who Owns What? chat ── -->
+    <section class="sect tint">
+      <div class="pad">
+        <div class="acct-chat-wrap reveal" id="acctChatInline">
+          <div class="acct-chat-hd">
+            <span class="acct-chat-title">Ask S&amp;P &mdash; Who Owns What?</span>
+            <button class="btn-ghost acct-chat-clear" id="acctChatClear"
+              style="font-size:12px;padding:6px 14px">Clear</button>
+          </div>
+          <div class="acct-thread" id="acctThreadInline" role="log" aria-live="polite"></div>
+          <div class="acct-chips" id="acctChipsInline"></div>
+          <div class="acct-input-row">
+            <input class="acct-input" id="acctInputInline" type="text"
+              placeholder="e.g. Who handles equipment margin?" maxlength="200"
+              autocomplete="off" aria-label="Ask a question about team accountability">
+            <button class="btn-primary acct-send" id="acctSendInline">Send</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1008,6 +1030,30 @@
   </script>
 
 
+  <!-- ── Floating accountability launcher ── -->
+  <button class="acct-float-pill" id="acctFloatPill" aria-label="Open accountability chat">
+    &#x1F4AC; Who owns what?
+  </button>
+
+  <div class="acct-float-panel" id="acctFloatPanel" hidden>
+    <div class="acct-fp-hd">
+      <span class="acct-chat-title">Ask S&amp;P</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn-ghost acct-chat-clear" id="acctFloatClear"
+          style="font-size:11px;padding:5px 12px;color:#fff;border-color:rgba(255,255,255,.4)">Clear</button>
+        <button class="acct-fp-close" id="acctFloatClose" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="acct-thread" id="acctThreadFloat" role="log" aria-live="polite"></div>
+    <div class="acct-chips" id="acctChipsFloat"></div>
+    <div class="acct-input-row">
+      <input class="acct-input" id="acctInputFloat" type="text"
+        placeholder="Who handles equipment margin?" maxlength="200"
+        autocomplete="off" aria-label="Ask a question">
+      <button class="btn-primary acct-send" id="acctSendFloat">Send</button>
+    </div>
+  </div>
+
   <button class="scroll-btn" id="scrollBtn" aria-label="Back to top">
     <i>&uarr;</i> Back to top
   </button>
@@ -1072,7 +1118,7 @@
 </div>
 
 <!-- ============================== TOAST ============================== -->
-<div class="cpb-toast" id="cpbToast"></div>
+<div class="epb-toast" id="epbToast"></div>
 
 <?!= include('client') ?>
 </body>

@@ -58,6 +58,7 @@ function doGet(e) {
   var _sheetId = props.getProperty('TEAM_SHEET_ID') || props.getProperty('TASKS_SHEET_ID');
   tmpl.tasksSheetUrl = _sheetId ? 'https://docs.google.com/spreadsheets/d/' + _sheetId : '';
   tmpl.pulsecheck2026Data = JSON.stringify(PULSECHECK_2026_DATA).replace(/<\/script/gi, '<\\/script');
+  tmpl.accountabilityData = JSON.stringify(getAccountabilityData()).replace(/<\/script/gi, '<\\/script');
   tmpl.userEmail = Session.getActiveUser().getEmail() || '';
   return tmpl.evaluate()
     .setTitle('EPB Team Site')
@@ -2675,4 +2676,150 @@ function createMentorshipGoogleForm() {
   var url = form.getPublishedUrl();
   Logger.log('Mentorship form created: ' + url);
   return url;
+}
+
+// ─── Accountability Matrix ─────────────────────────────────────────────────────
+
+function getAccountabilityData() {
+  var cache    = CacheService.getScriptCache();
+  var cacheKey = 'acct_matrix_v1';
+  try {
+    var hit = cache.get(cacheKey);
+    if (hit) return JSON.parse(hit);
+  } catch (e) {}
+
+  var props   = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('TEAM_SHEET_ID');
+  if (!sheetId) return { records: [], error: 'TEAM_SHEET_ID not configured.' };
+
+  try {
+    var ss  = SpreadsheetApp.openById(sheetId);
+    var tab = ss.getSheetByName('Accountability Matrix');
+    if (!tab) return { records: [], error: '"Accountability Matrix" tab not found. Run seedAccountabilityMatrix() first.' };
+
+    var rows = tab.getDataRange().getValues();
+    if (rows.length < 2) return { records: [], error: null };
+
+    var hdrs      = rows[0].map(function(h) { return String(h).trim().toLowerCase(); });
+    var iName     = hdrs.indexOf('employee name');
+    var iRole     = hdrs.indexOf('role');
+    var iMgr      = hdrs.indexOf('reporting manager');
+    var iPortfolio= hdrs.indexOf('portfolio');
+    var iPrimary  = hdrs.indexOf('primary accountabilities');
+    var iTasks    = hdrs.indexOf('key tasks/deliverables');
+    var iKeywords = hdrs.indexOf('contact keywords');
+    var iBackup   = hdrs.indexOf('backup/delegate');
+
+    var records = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r    = rows[i];
+      var name = String(r[iName] || '').trim();
+      if (!name) continue;
+      records.push({
+        name:      name,
+        role:      String(r[iRole]      || '').trim(),
+        manager:   String(r[iMgr]       || '').trim(),
+        portfolio: String(r[iPortfolio] || '').trim(),
+        primary:   String(r[iPrimary]   || '').trim(),
+        tasks:     String(r[iTasks]     || '').trim(),
+        keywords:  String(r[iKeywords]  || '').trim(),
+        backup:    String(r[iBackup]    || '').trim()
+      });
+    }
+
+    var result = { records: records, error: null };
+    try { cache.put(cacheKey, JSON.stringify(result), 900); } catch (e) {}
+    return result;
+
+  } catch (err) {
+    Logger.log('getAccountabilityData error: ' + err);
+    return { records: [], error: String(err) };
+  }
+}
+
+function seedAccountabilityMatrix() {
+  var props   = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('TEAM_SHEET_ID');
+  if (!sheetId) { Logger.log('seedAccountabilityMatrix: TEAM_SHEET_ID not set.'); return; }
+
+  var ss  = SpreadsheetApp.openById(sheetId);
+  var tab = ss.getSheetByName('Accountability Matrix');
+  if (!tab) {
+    tab = ss.insertSheet('Accountability Matrix');
+    Logger.log('Created "Accountability Matrix" tab.');
+  } else {
+    tab.clearContents();
+  }
+
+  var H = ['Employee Name','Role','Reporting Manager','Portfolio',
+           'Primary Accountabilities','Key Tasks/Deliverables',
+           'Contact Keywords','Backup/Delegate'];
+
+  var rows = [
+    H,
+    ['Derek Johnson','Director, CPB S&P','David Kelusky',
+     'Corporate Strategy / Leadership','Overall S&P leadership, team direction, executive alignment',
+     'Team strategy, budget, stakeholder alignment, escalations',
+     'director, leadership, strategy, budget, escalation, executive',''],
+    ['Kyle Sakaguchi','Sr. Strategy Manager','Derek Johnson',
+     'Corporate Strategy / Leadership',
+     'Compensation Planning (Sales Incentive Plan (SIP) & Incentive Planning Process (IPP)), Billed Revenue targeting',
+     'Sales targets from a VP level by product, compensation review, renewal targets, billed revenue targets',
+     'SIP, IPP, CAR, BR','Derek Johnson'],
+    ['Malcolm Pilgrim','Manager, WLS Planning','Derek Johnson',
+     'WLS (Wireless)','',
+     '','WLS, Wireless',''],
+    ['Jonathan Hu','Sr. Strategy Manager','Malcolm Pilgrim',
+     'WLS (Wireless)','Revenue & KPI Forecasting for PUB WLS',
+     'Revenue & KPI Forecasting/Triage, Month-end WLS results reporting, and daily WLS KPI tracking for PUB accounts as well as WLS Direct Margin management for Large RFP accounts',
+     'Public, Wireless, Mobility, KPI, Internal, External, Network Revenue, PUB Large Direct Margin',
+     'Malcolm Pilgrim'],
+    ['Kevin Mao','Sr. Strategy Manager','Malcolm Pilgrim',
+     'WLS (Wireless)','Equipment Margin and Contra Forecasting for CPB',
+     'Equipment Margin and Contra Triage for ENT and PUB, CCA credit forecasting, ongoing support re: device and credit strategy',
+     'Equipment Margin, EM, Contra, PIRAC, CCA',''],
+    ['Simrit Singh','Sr. Product Manager','Malcolm Pilgrim',
+     'WLS (Wireless)','Revenue & KPI Forecasting for ENT WLS',
+     'Revenue & KPI forecasting/triage, month-end results reporting and daily WLS KPI tracking for Enterprise',
+     'Enterprise, Wireless, Mobility, KPI, Network Revenue','Malcolm Pilgrim'],
+    ['Tyler Makhuza','Manager, WLN Planning','Derek Johnson',
+     'WLN (Wireline)','',
+     '','WLN, Wireline',''],
+    ['Cindy Ma','Sr. Market Intelligence Manager','Tyler Makhuza',
+     'WLN (Wireline)','KPI Reporting and supporting data requests for external and internal stakeholders',
+     '','KPI Reporting, Market Intelligence',''],
+    ['Angie Panah','Sr. Strategy Manager','Tyler Makhuza',
+     'WLN (Wireline)','',
+     '','',''],
+    ['Kaitlyne MacPherson','Sr. Strategy Manager','Tyler Makhuza',
+     'WLN (Wireline)','GoCo Planning and RGU reporting for flash and other deliverables',
+     '','GoCo, RGU, Flash',''],
+    ['Windy Wijaya','Manager, IoT Planning','Derek Johnson',
+     'IoT','',
+     '','IoT, Internet of Things',''],
+    ['Arleen Kyle Fernandez','Sr. Strategy Manager','Windy Wijaya',
+     'IoT','Tracking the journey from the Sales Funnel through to Delivery and Revenue Recognition to ensure budget targets are met.',
+     'Tracking sales pipeline health and conversion timelines; Monitoring delivery milestones to trigger revenue recognition; Managing the budget creation process and triage planning; Financial health checks to predict budget shortfalls or surpluses.',
+     'Hospitality Wifi, Hospitality BTV, Intello Wifi, ESM, Fully Managed Services, CBS','Windy Wijaya'],
+    ['Jonathan Lum','Sr. Strategy Manager','Windy Wijaya',
+     'IoT','KPI, Revenue and Net Ops planning',
+     'KPI/Financial triage and budget submission, weekly flash update, transfers, adhoc analysis (e.g. 3G)',
+     'Fleet, CoreCDs, Worker Safety, Smart Transportation, Intelligent Spaces','Sapna Datta'],
+    ['Sapna Datta','Sr. Strategy Manager','Windy Wijaya',
+     'IoT','KPI, Revenue and Net Ops planning',
+     'KPI/Financial triage and budget submission, weekly flash update, transfers, adhoc analysis (e.g. 3G)',
+     'Connectivity, PWN, DAS','Jonathan Lum']
+  ];
+
+  tab.getRange(1, 1, rows.length, H.length).setValues(rows);
+
+  var hdrRange = tab.getRange(1, 1, 1, H.length);
+  hdrRange.setBackground('#4b286d').setFontColor('#ffffff').setFontWeight('bold');
+  tab.setFrozenRows(1);
+  for (var c = 1; c <= H.length; c++) { tab.autoResizeColumn(c); }
+
+  // Clear the cache so the next page load reads the fresh data
+  try { CacheService.getScriptCache().remove('acct_matrix_v1'); } catch (e) {}
+
+  Logger.log('seedAccountabilityMatrix: wrote ' + (rows.length - 1) + ' records.');
 }

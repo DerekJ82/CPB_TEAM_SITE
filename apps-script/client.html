@@ -3010,4 +3010,314 @@ function initRosterMap() {
 
 })();
 
+/* --- Accountability Chat -------------------------------------------------- */
+(function () {
+  'use strict';
+
+  var QUICK_CHIPS = [
+    'Who handles equipment margin?',
+    'Who owns IoT fleet?',
+    'Who do I contact about KPI reporting?',
+    'Who manages wireline planning?',
+    'Who owns GoCo and RGU?',
+    'Who is responsible for SIP and IPP?'
+  ];
+
+  var WEIGHTS = { name: 12, keywords: 8, primary: 5, tasks: 3, portfolio: 4, role: 2 };
+
+  var _records = [];
+  var _loaded  = false;
+
+  /* ── Helpers ────────────────────────────────────────────────────────── */
+  function _esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function _email(name) {
+    if (!name) return '';
+    var parts = name.trim().split(/\s+/);
+    if (parts.length < 2) return parts[0].toLowerCase() + '@telus.com';
+    return parts[0].toLowerCase() + '.' + parts[parts.length - 1].toLowerCase() + '@telus.com';
+  }
+
+  function _initials(name) {
+    if (!name) return '?';
+    var parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  }
+
+  function _tokens(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+
+  /* ── Scoring engine ─────────────────────────────────────────────────── */
+  function _score(record, queryTokens) {
+    var score = 0;
+    var fields = {
+      name:      record.name,
+      keywords:  record.keywords,
+      primary:   record.primary,
+      tasks:     record.tasks,
+      portfolio: record.portfolio,
+      role:      record.role
+    };
+    for (var field in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, field)) continue;
+      var fieldTokens = _tokens(fields[field]);
+      var w = WEIGHTS[field] || 1;
+      queryTokens.forEach(function (tok) {
+        if (tok.length < 2) return;
+        if (fieldTokens.indexOf(tok) !== -1) {
+          score += w;
+        } else {
+          // partial: check if any field token starts with this query token (acronym matching)
+          fieldTokens.forEach(function (ft) {
+            if (ft.indexOf(tok) === 0 && tok.length >= 3) score += Math.floor(w / 2);
+          });
+        }
+      });
+    }
+    return score;
+  }
+
+  function _search(query, maxResults) {
+    maxResults = maxResults || 3;
+    var queryTokens = _tokens(query);
+    if (!queryTokens.length) return [];
+
+    var scored = _records.map(function (r) {
+      return { record: r, score: _score(r, queryTokens) };
+    }).filter(function (x) { return x.score > 0; });
+
+    // Manager roll-up fallback
+    if (!scored.length) {
+      var q = query.toLowerCase();
+      var fallbackName = null;
+      if (/\bwls\b|wireless/.test(q)) fallbackName = 'Malcolm Pilgrim';
+      else if (/\bwln\b|wireline/.test(q)) fallbackName = 'Tyler Makhuza';
+      else if (/\biot\b/.test(q)) fallbackName = 'Windy Wijaya';
+      if (fallbackName) {
+        var mgr = _records.filter(function (r) { return r.name === fallbackName; });
+        return mgr;
+      }
+      return [];
+    }
+
+    scored.sort(function (a, b) { return b.score - a.score; });
+    return scored.slice(0, maxResults).map(function (x) { return x.record; });
+  }
+
+  /* ── Card & message HTML ────────────────────────────────────────────── */
+  function _buildCard(r) {
+    var email = _email(r.name);
+    var kws = r.keywords
+      ? r.keywords.split(/[,|]+/).map(function (k) { return k.trim(); }).filter(Boolean).slice(0, 6)
+      : [];
+    var kwHtml = kws.map(function (k) {
+      return '<span class="acct-kw">' + _esc(k) + '</span>';
+    }).join('');
+    return '<div class="acct-card">' +
+      '<div class="acct-card-hd">' +
+        '<div class="acct-initials">' + _esc(_initials(r.name)) + '</div>' +
+        '<div>' +
+          '<div class="acct-card-name">' + _esc(r.name) + '</div>' +
+          '<div class="acct-card-role">' + _esc(r.role) + '</div>' +
+        '</div>' +
+      '</div>' +
+      (r.portfolio ? '<span class="acct-card-port">' + _esc(r.portfolio) + '</span>' : '') +
+      (r.primary ? '<div class="acct-card-row"><strong>Owns:</strong> ' + _esc(r.primary) + '</div>' : '') +
+      (r.backup ? '<div class="acct-card-row"><strong>Backup:</strong> ' + _esc(r.backup) + '</div>' : '') +
+      (kwHtml ? '<div class="acct-keywords">' + kwHtml + '</div>' : '') +
+      '<a class="acct-card-email" href="mailto:' + _esc(email) + '">' + _esc(email) + '</a>' +
+    '</div>';
+  }
+
+  function _msgBot(html) {
+    return '<div class="acct-msg acct-msg-bot"><div class="acct-bubble">' + html + '</div></div>';
+  }
+
+  function _msgUser(text) {
+    return '<div class="acct-msg acct-msg-user"><div class="acct-bubble">' + _esc(text) + '</div></div>';
+  }
+
+  /* ── Chat engine ────────────────────────────────────────────────────── */
+  function _appendMsg(threadEl, html) {
+    var div = document.createElement('div');
+    div.innerHTML = html;
+    while (div.firstChild) threadEl.appendChild(div.firstChild);
+  }
+
+  function _scrollThread(threadEl) {
+    requestAnimationFrame(function () { threadEl.scrollTop = threadEl.scrollHeight; });
+  }
+
+  function _buildChips(chipsEl, threadEl) {
+    chipsEl.innerHTML = QUICK_CHIPS.map(function (q) {
+      return '<button class="acct-chip" data-q="' + _esc(q) + '">' + _esc(q) + '</button>';
+    }).join('');
+    Array.prototype.slice.call(chipsEl.querySelectorAll('.acct-chip')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var q = btn.getAttribute('data-q');
+        chipsEl.innerHTML = '';
+        _ask(q, threadEl);
+      });
+    });
+  }
+
+  function _seedWelcome(threadEl, chipsEl) {
+    threadEl.innerHTML = '';
+    _appendMsg(threadEl, _msgBot('Hi! Ask me who handles any topic in CPB S&amp;P — equipment margin, IoT fleet, GoCo, KPIs, SIP, and more.'));
+    _buildChips(chipsEl, threadEl);
+  }
+
+  function _clearThread(threadEl, chipsEl) {
+    _seedWelcome(threadEl, chipsEl);
+  }
+
+  function _ask(query, threadEl) {
+    if (!query.trim()) return;
+    _appendMsg(threadEl, _msgUser(query));
+    _scrollThread(threadEl);
+
+    var results = _search(query);
+    if (!results.length) {
+      _appendMsg(threadEl, _msgBot(
+        "I didn’t find a specific owner for that. Try a keyword like a product name, " +
+        "portfolio area (WLS, WLN, IoT), or person’s name."
+      ));
+    } else {
+      var intro = results.length === 1 ? 'Here’s the best match:' : 'Here are the top ' + results.length + ' matches:';
+      _appendMsg(threadEl, _msgBot(intro));
+      results.forEach(function (r) {
+        _appendMsg(threadEl, '<div class="acct-msg acct-msg-bot">' + _buildCard(r) + '</div>');
+      });
+    }
+    _scrollThread(threadEl);
+  }
+
+  /* ── Wire a chat surface ────────────────────────────────────────────── */
+  function _wireChat(inputId, sendId, threadId, chipsId, clearId) {
+    var inputEl  = document.getElementById(inputId);
+    var sendEl   = document.getElementById(sendId);
+    var threadEl = document.getElementById(threadId);
+    var chipsEl  = document.getElementById(chipsId);
+    var clearEl  = document.getElementById(clearId);
+    if (!inputEl || !sendEl || !threadEl || !chipsEl) return;
+
+    _seedWelcome(threadEl, chipsEl);
+
+    function submit() {
+      var q = inputEl.value.trim();
+      if (!q) return;
+      inputEl.value = '';
+      chipsEl.innerHTML = '';
+      _ask(q, threadEl);
+    }
+
+    sendEl.addEventListener('click', submit);
+    inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    if (clearEl) {
+      clearEl.addEventListener('click', function () { _clearThread(threadEl, chipsEl); });
+    }
+  }
+
+  /* ── Floating pill ──────────────────────────────────────────────────── */
+  var _floatChatWired = false;
+
+  function _wireFloatChatOnce() {
+    if (_floatChatWired) return;
+    _floatChatWired = true;
+    _wireChat('acctInputFloat', 'acctSendFloat', 'acctThreadFloat', 'acctChipsFloat', 'acctFloatClear');
+  }
+
+  function _initFloatPill() {
+    var pill  = document.getElementById('acctFloatPill');
+    var panel = document.getElementById('acctFloatPanel');
+    var close = document.getElementById('acctFloatClose');
+    if (!pill) return;
+
+    function _updatePill() {
+      var portalEl = document.getElementById('portal');
+      var portalHidden = !portalEl || portalEl.hidden;
+      pill.classList.toggle('on', !portalHidden);
+    }
+
+    var portalEl = document.getElementById('portal');
+    if (portalEl) {
+      new MutationObserver(_updatePill).observe(portalEl, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    _updatePill();
+
+    pill.addEventListener('click', function () {
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) _wireFloatChatOnce();
+    });
+
+    if (close) {
+      close.addEventListener('click', function () { if (panel) panel.hidden = true; });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel && !panel.hidden) panel.hidden = true;
+    });
+  }
+
+  /* ── Data loading ───────────────────────────────────────────────────── */
+  function _loadData(cb) {
+    if (_loaded) { if (cb) cb(null); return; }
+    var d = window.ACCOUNTABILITY_DATA;
+    if (d && d.records && d.records.length) {
+      _records = d.records;
+      _loaded  = true;
+      if (cb) cb(d.error || null);
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(function (data) {
+        _records = (data && data.records) ? data.records : [];
+        _loaded  = true;
+        if (cb) cb((data && data.error) || null);
+      })
+      .withFailureHandler(function (e) {
+        if (cb) cb(String(e));
+      })
+      .getAccountabilityData();
+  }
+
+  /* ── Local observeTab ───────────────────────────────────────────────── */
+  function observeTab(id, fn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var done = false;
+    if (!el.hidden) { done = true; fn(); return; }
+    new MutationObserver(function () {
+      if (!el.hidden && !done) { done = true; fn(); }
+    }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* ── Init ───────────────────────────────────────────────────────────── */
+  observeTab('view-roster', function () {
+    _loadData(function (err) {
+      if (err) console.warn('Accountability data:', err);
+    });
+    _wireChat('acctInputInline', 'acctSendInline', 'acctThreadInline', 'acctChipsInline', 'acctChatClear');
+  });
+
+  function _boot() {
+    _initFloatPill();
+    _loadData(null);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _boot);
+  } else {
+    _boot();
+  }
+
+})();
+
 </script>
