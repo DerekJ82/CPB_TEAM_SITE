@@ -19,6 +19,7 @@
 <script>window.TASKS_SHEET_URL  = '<?!= tasksSheetUrl ?>';</script>
 <script>window.PULSECHECK_2026 = <?!= pulsecheck2026Data ?>;</script>
 <script>window.ACCOUNTABILITY_DATA = <?!= accountabilityData ?>;</script>
+<script>window.ACCOUNTABILITY_KB   = <?!= accountabilityKb ?>;</script>
 <script>window.USER_EMAIL = '<?= userEmail ?>';</script>
 
 <!-- ============================== GREETER ============================== -->
@@ -209,6 +210,18 @@
             <button class="btn-primary acct-send" id="acctSendInline">Send</button>
           </div>
         </div>
+        <?if (isAdmin) {?>
+        <div class="gexp" id="acctAdminKb" style="margin-top:16px">
+          <button class="gexp-hd" aria-expanded="false">
+            <span class="gexp-t">Learning &amp; Knowledge Base</span>
+            <span class="gexp-s">Top unanswered queries, recently learned phrases, and KB export.</span>
+            <span class="gexp-i" aria-hidden="true"></span>
+          </button>
+          <div class="gexp-p">
+            <div id="acctKbContent"></div>
+          </div>
+        </div>
+        <?}?>
       </div>
     </section>
 

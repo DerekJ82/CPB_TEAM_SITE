@@ -3026,6 +3026,8 @@ function initRosterMap() {
   var WEIGHTS = { name: 12, keywords: 8, primary: 5, tasks: 3, portfolio: 4, role: 2 };
 
   var _records = [];
+  var _aliases = [];
+  var _gaps    = [];
   var _loaded  = false;
 
   /* ── Helpers ────────────────────────────────────────────────────────── */
@@ -3080,6 +3082,15 @@ function initRosterMap() {
         }
       });
     }
+    // Alias boost: +10 for full phrase match, +4 for partial
+    _aliases.forEach(function (a) {
+      if (a.targetName === record.name) {
+        var aTokens = _tokens(a.phrase);
+        var overlap = aTokens.filter(function (t) { return queryTokens.indexOf(t) !== -1; });
+        if (aTokens.length > 0 && overlap.length === aTokens.length) score += 10;
+        else if (overlap.length > 0) score += 4;
+      }
+    });
     return score;
   }
 
@@ -3107,11 +3118,19 @@ function initRosterMap() {
     }
 
     scored.sort(function (a, b) { return b.score - a.score; });
-    return scored.slice(0, maxResults).map(function (x) { return x.record; });
+    return scored.slice(0, maxResults).map(function (x) {
+      x.record._score = x.score;
+      return x.record;
+    });
+  }
+
+  /* ── Interaction logging (fire-and-forget) ──────────────────────────── */
+  function _logInteraction(payload) {
+    try { google.script.run.logChatbotInteraction(payload); } catch (e) {}
   }
 
   /* ── Card & message HTML ────────────────────────────────────────────── */
-  function _buildCard(r) {
+  function _buildCard(r, query) {
     var email = _email(r.name);
     var kws = r.keywords
       ? r.keywords.split(/[,|]+/).map(function (k) { return k.trim(); }).filter(Boolean).slice(0, 6)
@@ -3132,6 +3151,10 @@ function initRosterMap() {
       (r.backup ? '<div class="acct-card-row"><strong>Backup:</strong> ' + _esc(r.backup) + '</div>' : '') +
       (kwHtml ? '<div class="acct-keywords">' + kwHtml + '</div>' : '') +
       '<a class="acct-card-email" href="mailto:' + _esc(email) + '">' + _esc(email) + '</a>' +
+      '<div class="acct-feedback">' +
+        '<button class="acct-fb-btn helpful">👍 Helpful</button>' +
+        '<button class="acct-fb-btn wrong">👎 Wrong owner</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -3177,6 +3200,42 @@ function initRosterMap() {
     _seedWelcome(threadEl, chipsEl);
   }
 
+  /* ── Feedback wiring ────────────────────────────────────────────────── */
+  function _showTeachDropdown(containerEl, query, currentOwner) {
+    var teach = document.createElement('div');
+    teach.className = 'acct-teach';
+    var opts = _records.map(function (r) {
+      return '<option value="' + _esc(r.name) + '">' + _esc(r.name) + '</option>';
+    }).join('');
+    teach.innerHTML =
+      '<span class="acct-teach-lbl">Who actually handles this?</span>' +
+      '<select class="acct-teach-sel"><option value="">-- select person --</option>' + opts + '</select>' +
+      '<button class="btn-primary acct-teach-save">Save &amp; Teach</button>';
+    containerEl.appendChild(teach);
+
+    teach.querySelector('.acct-teach-save').addEventListener('click', function () {
+      var sel = teach.querySelector('.acct-teach-sel').value;
+      if (!sel) return;
+      _logInteraction({ query: query, matchedOwner: sel, score: 0, feedback: 'taught', phrase: query });
+      _aliases.push({ phrase: query.toLowerCase().trim(), targetName: sel, confirmations: 1 });
+      teach.innerHTML = '<span class="acct-fb-thanks">Thanks! The bot will learn this for everyone.</span>';
+    });
+  }
+
+  function _wireFeedback(containerEl, query, ownerName) {
+    var fb = containerEl.querySelector('.acct-feedback');
+    if (!fb) return;
+    fb.querySelector('.helpful').addEventListener('click', function () {
+      _logInteraction({ query: query, matchedOwner: ownerName, score: 0, feedback: 'helpful', phrase: query });
+      fb.innerHTML = '<span class="acct-fb-thanks">Thanks! Noted.</span>';
+    });
+    fb.querySelector('.wrong').addEventListener('click', function () {
+      _logInteraction({ query: query, matchedOwner: ownerName, score: 0, feedback: 'wrong', phrase: query });
+      fb.innerHTML = '';
+      _showTeachDropdown(containerEl, query, ownerName);
+    });
+  }
+
   function _ask(query, threadEl) {
     if (!query.trim()) return;
     _appendMsg(threadEl, _msgUser(query));
@@ -3188,12 +3247,16 @@ function initRosterMap() {
         "I didn’t find a specific owner for that. Try a keyword like a product name, " +
         "portfolio area (WLS, WLN, IoT), or person’s name."
       ));
+      _showTeachDropdown(threadEl.lastElementChild, query, ‘’);
+      _logInteraction({ query: query, matchedOwner: ‘’, score: 0, feedback: ‘unanswered’, phrase: query });
     } else {
-      var intro = results.length === 1 ? 'Here’s the best match:' : 'Here are the top ' + results.length + ' matches:';
+      var intro = results.length === 1 ? ‘Here’s the best match:’ : ‘Here are the top ‘ + results.length + ‘ matches:’;
       _appendMsg(threadEl, _msgBot(intro));
       results.forEach(function (r) {
-        _appendMsg(threadEl, '<div class="acct-msg acct-msg-bot">' + _buildCard(r) + '</div>');
+        _appendMsg(threadEl, ‘<div class="acct-msg acct-msg-bot">’ + _buildCard(r, query) + ‘</div>’);
+        _wireFeedback(threadEl.lastElementChild, query, r.name);
       });
+      _logInteraction({ query: query, matchedOwner: results[0].name, score: results[0]._score || 0, feedback: ‘shown’, phrase: query });
     }
     _scrollThread(threadEl);
   }
@@ -3273,6 +3336,9 @@ function initRosterMap() {
     if (d && d.records && d.records.length) {
       _records = d.records;
       _loaded  = true;
+      var kb = window.ACCOUNTABILITY_KB;
+      if (kb && kb.aliases) _aliases = kb.aliases;
+      if (kb && kb.gaps)    _gaps    = kb.gaps;
       if (cb) cb(d.error || null);
       return;
     }
@@ -3280,12 +3346,77 @@ function initRosterMap() {
       .withSuccessHandler(function (data) {
         _records = (data && data.records) ? data.records : [];
         _loaded  = true;
+        var kb = window.ACCOUNTABILITY_KB;
+        if (kb && kb.aliases) _aliases = kb.aliases;
+        if (kb && kb.gaps)    _gaps    = kb.gaps;
         if (cb) cb((data && data.error) || null);
       })
       .withFailureHandler(function (e) {
         if (cb) cb(String(e));
       })
       .getAccountabilityData();
+  }
+
+  /* ── Admin KB drawer ────────────────────────────────────────────────── */
+  function _renderAdminKb(el) {
+    var html = '';
+
+    html += '<div class="acct-kb-section">';
+    html += '<h4>Recently Learned Phrases</h4>';
+    if (_aliases.length) {
+      _aliases.slice(0, 20).forEach(function (a) {
+        html += '<span class="acct-kb-alias">' + _esc(a.phrase) + ' → ' + _esc(a.targetName) + '</span>';
+      });
+    } else {
+      html += '<p class="acct-kb-empty">No phrases learned yet.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="acct-kb-section">';
+    html += '<h4>Top Unanswered Queries</h4>';
+    if (_gaps.length) {
+      _gaps.forEach(function (g) {
+        html += '<div class="acct-kb-gap"><span>' + _esc(g.query) + '</span><span>' + g.count + 'x</span></div>';
+      });
+    } else {
+      html += '<p class="acct-kb-empty">No gaps recorded yet.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="acct-kb-section">';
+    html += '<button class="btn-ghost" id="acctKbExport" style="font-size:12px;padding:6px 14px">Copy Updated ACCOUNTABILITY_KB.md</button>';
+    html += '</div>';
+
+    el.innerHTML = html;
+
+    var exportBtn = el.querySelector('#acctKbExport');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        exportBtn.textContent = 'Exporting…';
+        exportBtn.disabled = true;
+        google.script.run
+          .withSuccessHandler(function (res) {
+            if (res && res.markdown) {
+              try {
+                navigator.clipboard.writeText(res.markdown).then(function () {
+                  if (window._epbToast) window._epbToast('KB copied to clipboard!');
+                });
+              } catch (e) {
+                if (window._epbToast) window._epbToast('Export done — check console.');
+                console.log(res.markdown);
+              }
+            }
+            exportBtn.textContent = 'Copy Updated ACCOUNTABILITY_KB.md';
+            exportBtn.disabled = false;
+          })
+          .withFailureHandler(function () {
+            if (window._epbToast) window._epbToast('Export failed.');
+            exportBtn.textContent = 'Copy Updated ACCOUNTABILITY_KB.md';
+            exportBtn.disabled = false;
+          })
+          .exportAccountabilityKbMarkdown();
+      });
+    }
   }
 
   /* ── Local observeTab ───────────────────────────────────────────────── */
@@ -3305,6 +3436,16 @@ function initRosterMap() {
       if (err) console.warn('Accountability data:', err);
     });
     _wireChat('acctInputInline', 'acctSendInline', 'acctThreadInline', 'acctChipsInline', 'acctChatClear');
+
+    if (window.IS_ADMIN) {
+      var kbEl = document.getElementById('acctKbContent');
+      if (kbEl) _renderAdminKb(kbEl);
+      var gexpEl = document.getElementById('acctAdminKb');
+      if (gexpEl) {
+        var hd = gexpEl.querySelector('.gexp-hd');
+        if (hd) hd.addEventListener('click', function () { expandTo('acctAdminKb'); });
+      }
+    }
   });
 
   function _boot() {

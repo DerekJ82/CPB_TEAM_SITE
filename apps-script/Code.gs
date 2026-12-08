@@ -59,6 +59,7 @@ function doGet(e) {
   tmpl.tasksSheetUrl = _sheetId ? 'https://docs.google.com/spreadsheets/d/' + _sheetId : '';
   tmpl.pulsecheck2026Data = JSON.stringify(PULSECHECK_2026_DATA).replace(/<\/script/gi, '<\\/script');
   tmpl.accountabilityData = JSON.stringify(getAccountabilityData()).replace(/<\/script/gi, '<\\/script');
+  tmpl.accountabilityKb   = JSON.stringify(getAccountabilityKnowledge()).replace(/<\/script/gi, '<\\/script');
   tmpl.userEmail = Session.getActiveUser().getEmail() || '';
   return tmpl.evaluate()
     .setTitle('EPB Team Site')
@@ -2822,4 +2823,273 @@ function seedAccountabilityMatrix() {
   try { CacheService.getScriptCache().remove('acct_matrix_v1'); } catch (e) {}
 
   Logger.log('seedAccountabilityMatrix: wrote ' + (rows.length - 1) + ' records.');
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   getAccountabilityKnowledge — matrix + live aliases + gap queries
+   Cache key: acct_kb_v1, TTL 900 s
+───────────────────────────────────────────────────────────────────────────── */
+function getAccountabilityKnowledge() {
+  var cache = CacheService.getScriptCache();
+  var cached = cache.get('acct_kb_v1');
+  if (cached) {
+    try { return JSON.parse(cached); } catch (e) {}
+  }
+
+  var result = { matrix: [], aliases: [], gaps: [] };
+
+  // Matrix — reuse existing cached accountability data if available
+  var matrixData = getAccountabilityData();
+  result.matrix = matrixData.records || [];
+
+  var props   = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('TEAM_SHEET_ID');
+
+  if (sheetId) {
+    try {
+      var ss = SpreadsheetApp.openById(sheetId);
+
+      // Aliases — Learned Aliases tab, Status = 'active' rows only
+      var aliasTab = ss.getSheetByName('Learned Aliases');
+      if (aliasTab) {
+        var aliasData = aliasTab.getDataRange().getValues();
+        // Headers: Phrase | Target Name | Confirmations | Status | Updated At
+        for (var i = 1; i < aliasData.length; i++) {
+          if (String(aliasData[i][3]).toLowerCase() === 'active') {
+            result.aliases.push({
+              phrase:        String(aliasData[i][0] || '').toLowerCase().trim(),
+              targetName:    String(aliasData[i][1] || ''),
+              confirmations: Number(aliasData[i][2]) || 1
+            });
+          }
+        }
+      }
+
+      // Gaps — Chatbot Learning Log tab, Feedback = 'unanswered'
+      var logTab = ss.getSheetByName('Chatbot Learning Log');
+      if (logTab) {
+        var logData = logTab.getDataRange().getValues();
+        // Headers: Timestamp | User Email | Raw Query | Matched Owner | Match Score | Feedback
+        var gapMap = {};
+        for (var j = 1; j < logData.length; j++) {
+          if (String(logData[j][5]).toLowerCase() === 'unanswered') {
+            var qNorm = String(logData[j][2] || '').toLowerCase().trim();
+            if (!qNorm) continue;
+            if (!gapMap[qNorm]) {
+              gapMap[qNorm] = { query: qNorm, count: 0, firstAsked: logData[j][0] };
+            }
+            gapMap[qNorm].count++;
+          }
+        }
+        var gaps = Object.keys(gapMap).map(function (k) { return gapMap[k]; });
+        gaps.sort(function (a, b) { return b.count - a.count; });
+        result.gaps = gaps.slice(0, 10);
+      }
+    } catch (e) {
+      Logger.log('getAccountabilityKnowledge error: ' + e);
+    }
+  }
+
+  try { cache.put('acct_kb_v1', JSON.stringify(result), 900); } catch (e) {}
+  return result;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   logChatbotInteraction — append to log tab; promote aliases on helpful/taught
+   payload: { query, matchedOwner, score, feedback, phrase }
+   feedback values: 'shown' | 'helpful' | 'wrong' | 'taught' | 'unanswered'
+───────────────────────────────────────────────────────────────────────────── */
+function logChatbotInteraction(payload) {
+  payload = payload || {};
+  try {
+    var props   = PropertiesService.getScriptProperties();
+    var sheetId = props.getProperty('TEAM_SHEET_ID');
+    if (!sheetId) return { ok: false, error: 'NO_SHEET' };
+
+    var ss    = SpreadsheetApp.openById(sheetId);
+    var email = '';
+    try { email = Session.getActiveUser().getEmail() || ''; } catch (e) {}
+
+    // ── Chatbot Learning Log ──────────────────────────────────────────────
+    var logTab = ss.getSheetByName('Chatbot Learning Log');
+    if (!logTab) {
+      logTab = ss.insertSheet('Chatbot Learning Log');
+      var logHdrs = [['Timestamp','User Email','Raw Query','Matched Owner','Match Score','Feedback']];
+      var logHdrRange = logTab.getRange(1, 1, 1, logHdrs[0].length);
+      logHdrRange.setValues(logHdrs)
+        .setBackground('#4b286d').setFontColor('#ffffff').setFontWeight('bold');
+      logTab.setFrozenRows(1);
+      logTab.setColumnWidths(1, logHdrs[0].length, 150);
+    }
+    logTab.appendRow([
+      new Date(), email,
+      payload.query || '', payload.matchedOwner || '',
+      payload.score  || 0, payload.feedback     || ''
+    ]);
+
+    // ── Learned Aliases ───────────────────────────────────────────────────
+    var aliasTab = ss.getSheetByName('Learned Aliases');
+    if (!aliasTab) {
+      aliasTab = ss.insertSheet('Learned Aliases');
+      var aliasHdrs = [['Phrase','Target Name','Confirmations','Status','Updated At']];
+      var aliasHdrRange = aliasTab.getRange(1, 1, 1, aliasHdrs[0].length);
+      aliasHdrRange.setValues(aliasHdrs)
+        .setBackground('#4b286d').setFontColor('#ffffff').setFontWeight('bold');
+      aliasTab.setFrozenRows(1);
+      aliasTab.setColumnWidths(1, aliasHdrs[0].length, 160);
+    }
+
+    var fb = String(payload.feedback || '').toLowerCase();
+    if (fb === 'helpful' || fb === 'taught') {
+      var phrase     = String(payload.phrase || payload.query || '').toLowerCase().trim();
+      var targetName = String(payload.matchedOwner || '');
+      if (phrase && targetName) {
+        var aliasData = aliasTab.getDataRange().getValues();
+        var found = false;
+        for (var i = 1; i < aliasData.length; i++) {
+          if (String(aliasData[i][0]).toLowerCase().trim() === phrase &&
+              aliasData[i][1] === targetName) {
+            aliasTab.getRange(i + 1, 3).setValue((Number(aliasData[i][2]) || 0) + 1);
+            aliasTab.getRange(i + 1, 4).setValue('active');
+            aliasTab.getRange(i + 1, 5).setValue(new Date());
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          aliasTab.appendRow([phrase, targetName, 1, 'active', new Date()]);
+        }
+        try { CacheService.getScriptCache().remove('acct_kb_v1'); } catch (e) {}
+      }
+    }
+
+    return { ok: true };
+  } catch (e) {
+    Logger.log('logChatbotInteraction error: ' + e);
+    return { ok: false, error: String(e) };
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   exportAccountabilityKbMarkdown — admin-only; returns full KB as Markdown
+───────────────────────────────────────────────────────────────────────────── */
+function exportAccountabilityKbMarkdown() {
+  if (!_isAdminUser()) return { error: 'NOT_ADMIN' };
+
+  var kb   = getAccountabilityKnowledge();
+  var lines = [];
+
+  lines.push('# CPB S&P Accountability Knowledge Base');
+  lines.push('');
+  lines.push('## 1. Usage Rules');
+  lines.push('');
+  lines.push('Scoring weight order (highest wins):');
+  lines.push('- **Exact name match** → 12 pts per token');
+  lines.push('- **Canonical keyword match** → 8 pts per token');
+  lines.push('- **Learned alias full-phrase match** → +10 pts');
+  lines.push('- **Primary accountability match** → 5 pts per token');
+  lines.push('- **Portfolio match** → 4 pts per token');
+  lines.push('- **Task/deliverable match** → 3 pts per token');
+  lines.push('- **Role match** → 2 pts per token');
+  lines.push('- **Learned alias partial match** → +4 pts');
+  lines.push('');
+  lines.push('Manager roll-up fallbacks: WLS → Malcolm Pilgrim · WLN → Tyler Makhuza · IoT → Windy Wijaya');
+  lines.push('');
+  lines.push('## 2. Team Ownership Directory');
+  lines.push('');
+
+  (kb.matrix || []).forEach(function (m) {
+    lines.push('### ' + m.name);
+    lines.push('- **Role:** '                     + (m.role      || '—'));
+    lines.push('- **Manager:** '                  + (m.manager   || '—'));
+    lines.push('- **Portfolio:** '                + (m.portfolio || '—'));
+    lines.push('- **Primary Accountabilities:** ' + (m.primary   || '—'));
+    lines.push('- **Key Tasks:** '                + (m.tasks     || '—'));
+    lines.push('- **Canonical Keywords:** '       + (m.keywords  || '—'));
+    lines.push('- **Backup/Delegate:** '          + (m.backup    || '—'));
+    lines.push('');
+  });
+
+  lines.push('## 3. Learned Synonyms Table');
+  lines.push('');
+  lines.push('| User Phrase | Mapped Owner | Confirmations | Last Seen |');
+  lines.push('|---|---|---|---|');
+  (kb.aliases || []).forEach(function (a) {
+    lines.push('| ' + a.phrase + ' | ' + a.targetName + ' | ' + (a.confirmations || '—') + ' | — |');
+  });
+  if (!(kb.aliases || []).length) lines.push('| *(no learned synonyms yet)* | — | — | — |');
+
+  lines.push('');
+  lines.push('## 4. Unanswered Queries Queue');
+  lines.push('');
+  lines.push('| Query Text | Ask Count | First Asked | Suggested Owner | Status |');
+  lines.push('|---|---|---|---|---|');
+  (kb.gaps || []).forEach(function (g) {
+    var d = g.firstAsked ? new Date(g.firstAsked).toLocaleDateString() : '—';
+    lines.push('| ' + g.query + ' | ' + g.count + ' | ' + d + ' | — | open |');
+  });
+  if (!(kb.gaps || []).length) lines.push('| *(no unanswered queries yet)* | — | — | — | — |');
+
+  lines.push('');
+  lines.push('*Exported: ' + new Date().toLocaleString() + '*');
+
+  return { markdown: lines.join('\n') };
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   seedLearnedAliases — one-time setup: pre-populate 19 known synonym rows
+   Run once from the Apps Script editor; safe to re-run (skips existing rows)
+───────────────────────────────────────────────────────────────────────────── */
+function seedLearnedAliases() {
+  var props   = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('TEAM_SHEET_ID');
+  if (!sheetId) { Logger.log('seedLearnedAliases: no TEAM_SHEET_ID'); return; }
+
+  var ss = SpreadsheetApp.openById(sheetId);
+  var aliasTab = ss.getSheetByName('Learned Aliases');
+  if (!aliasTab) {
+    aliasTab = ss.insertSheet('Learned Aliases');
+    var hdrs = [['Phrase','Target Name','Confirmations','Status','Updated At']];
+    var hdrRange = aliasTab.getRange(1, 1, 1, hdrs[0].length);
+    hdrRange.setValues(hdrs)
+      .setBackground('#4b286d').setFontColor('#ffffff').setFontWeight('bold');
+    aliasTab.setFrozenRows(1);
+    aliasTab.setColumnWidths(1, hdrs[0].length, 160);
+  }
+
+  var seeds = [
+    ['sales comp',            'Kyle Sakaguchi'],
+    ['commissions',           'Kyle Sakaguchi'],
+    ['incentives',            'Kyle Sakaguchi'],
+    ['handset margin',        'Kevin Mao'],
+    ['device credits',        'Kevin Mao'],
+    ['pirac',                 'Kevin Mao'],
+    ['public sector wireless','Jonathan Hu'],
+    ['gov mobility',          'Jonathan Hu'],
+    ['enterprise wireless',   'Simrit Singh'],
+    ['goco',                  'Kaitlyne MacPherson'],
+    ['rgu flash',             'Kaitlyne MacPherson'],
+    ['hospitality',           'Arleen Kyle Fernandez'],
+    ['intello',               'Arleen Kyle Fernandez'],
+    ['multisuite',            'Arleen Kyle Fernandez'],
+    ['3g shutdown',           'Jonathan Lum'],
+    ['fleet',                 'Jonathan Lum'],
+    ['private wireless',      'Sapna Datta'],
+    ['pwn',                   'Sapna Datta'],
+    ['das',                   'Sapna Datta']
+  ];
+
+  var now      = new Date();
+  var existing = aliasTab.getDataRange().getValues();
+  var seen     = {};
+  for (var i = 1; i < existing.length; i++) {
+    seen[String(existing[i][0]).toLowerCase().trim()] = true;
+  }
+
+  seeds.forEach(function (s) {
+    if (!seen[s[0]]) aliasTab.appendRow([s[0], s[1], 1, 'active', now]);
+  });
+
+  try { CacheService.getScriptCache().remove('acct_kb_v1'); } catch (e) {}
+  Logger.log('seedLearnedAliases: done');
 }
