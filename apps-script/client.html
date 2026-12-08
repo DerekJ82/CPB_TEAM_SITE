@@ -3244,19 +3244,19 @@ function initRosterMap() {
     var results = _search(query);
     if (!results.length) {
       _appendMsg(threadEl, _msgBot(
-        "I didn’t find a specific owner for that. Try a keyword like a product name, " +
-        "portfolio area (WLS, WLN, IoT), or person’s name."
+        "I didn't find a specific owner for that. Try a keyword like a product name, " +
+        "portfolio area (WLS, WLN, IoT), or person's name."
       ));
-      _showTeachDropdown(threadEl.lastElementChild, query, ‘’);
-      _logInteraction({ query: query, matchedOwner: ‘’, score: 0, feedback: ‘unanswered’, phrase: query });
+      _showTeachDropdown(threadEl.lastElementChild, query, '');
+      _logInteraction({ query: query, matchedOwner: '', score: 0, feedback: 'unanswered', phrase: query });
     } else {
-      var intro = results.length === 1 ? "Here’s the best match:" : ‘Here are the top ‘ + results.length + ‘ matches:’;
+      var intro = results.length === 1 ? "Here's the best match:" : 'Here are the top ' + results.length + ' matches:';
       _appendMsg(threadEl, _msgBot(intro));
       results.forEach(function (r) {
-        _appendMsg(threadEl, ‘<div class="acct-msg acct-msg-bot">’ + _buildCard(r, query) + ‘</div>’);
+        _appendMsg(threadEl, '<div class="acct-msg acct-msg-bot">' + _buildCard(r, query) + '</div>');
         _wireFeedback(threadEl.lastElementChild, query, r.name);
       });
-      _logInteraction({ query: query, matchedOwner: results[0].name, score: results[0]._score || 0, feedback: ‘shown’, phrase: query });
+      _logInteraction({ query: query, matchedOwner: results[0].name, score: results[0]._score || 0, feedback: 'shown', phrase: query });
     }
     _scrollThread(threadEl);
   }
