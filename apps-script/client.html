@@ -3250,7 +3250,7 @@ function initRosterMap() {
       _showTeachDropdown(threadEl.lastElementChild, query, ‘’);
       _logInteraction({ query: query, matchedOwner: ‘’, score: 0, feedback: ‘unanswered’, phrase: query });
     } else {
-      var intro = results.length === 1 ? ‘Here’s the best match:’ : ‘Here are the top ‘ + results.length + ‘ matches:’;
+      var intro = results.length === 1 ? "Here’s the best match:" : ‘Here are the top ‘ + results.length + ‘ matches:’;
       _appendMsg(threadEl, _msgBot(intro));
       results.forEach(function (r) {
         _appendMsg(threadEl, ‘<div class="acct-msg acct-msg-bot">’ + _buildCard(r, query) + ‘</div>’);
